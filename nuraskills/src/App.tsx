@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { motion, AnimatePresence, type MotionStyle } from 'framer-motion';
 import VortexCanvas from './VortexCanvas';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Cloud, Command, Cpu, ExternalLink, Github, Layers, Menu, Moon, Search, Sun, Terminal, X, Zap } from 'lucide-react';
 import { technologies, projects, resources, stageFor, type Tech, type Project } from './data/content';
@@ -187,18 +188,9 @@ function Home() {
             {['AI', 'ML', 'KUBERNETES', 'CLOUD', 'GIT', 'LINUX'].map(x => <span key={x}>{x}</span>)}
           </div>
         </div>
+
         <VortexCanvas/>
-          <div className="orbit orbit-one"/>
-          <div className="orbit orbit-two"/>
-          <div className="orbit orbit-three"/>
-          <div className="core"><div className="core-inner"><span>n.</span></div></div>
-          <div className="orb-label label-ai"><span/>NEURAL SYSTEMS</div>
-          <div className="orb-label label-cloud"><span/>CLOUD NATIVE</div>
-          <div className="orb-label label-data"><span/>INTELLIGENCE / 01</div>
-          <div className="art-cross cross-one">✳</div>
-          <div className="art-cross cross-two">✧</div>
-          <div className="art-caption">FIG 01 — THE ENGINEERING FRONTIER</div>
-        </div>
+
         <div className="hero-bottom">
           <span>SCROLL TO EXPLORE <ArrowDown size={13}/></span>
           <span>BUILT FOR THE CURIOUS. DESIGNED FOR THE DOERS.</span>
@@ -293,7 +285,7 @@ function ProjectCard({ project, index = 0 }: { project: Project; index?: number 
       <h3>{project.title}</h3>
       <p>{project.description}</p>
       <div className="stack-list">{project.stack.map(s => <span key={s}>{s}</span>)}</div>
-      <Link to={`/project/${project.id}`} className="card-link">View project brief <ArrowUpRight size={15}/></Link>
+      <Link to={`/project/${project.id}`} className="card-link">View project brief <ArrowUpRight size={16}/></Link>
     </div>
   </motion.article>;
 }
