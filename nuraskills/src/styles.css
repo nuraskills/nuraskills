@@ -501,3 +501,31 @@ select:focus, input:focus { border-color: rgba(169,155,255,.6); }
 .nura-type-word {
   font-family: 'Geist Pixel', sans-serif;
 }
+
+
+
+/* =========================================
+   NURASKILLS — GLOBAL TYPOGRAPHY
+========================================= */
+
+/* Comfortaa throughout the entire website */
+body,
+body * {
+  font-family: 'Comfortaa', sans-serif;
+}
+
+/* Logo: only "nura" uses Pixelify Sans */
+.logo-nura {
+  font-family: 'Pixelify Sans', sans-serif !important;
+}
+
+/* Hero's changing words: Geist Pixel */
+.nura-type-word {
+  font-family: 'Geist Pixel', sans-serif !important;
+}
+
+/* Slightly larger logo */
+.logo {
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
