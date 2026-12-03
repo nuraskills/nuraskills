@@ -887,3 +887,84 @@ svg *,
     animation: none !important;
   }
 }
+
+
+
+/* ==========================================
+   NURASKILLS — FLOATING COSMIC PARTICLES
+   Drifting stars • Violet orbs • Energy dust
+========================================== */
+
+/* Floating particle layer */
+.nuraskills-hero .hero-grid {
+  position: absolute;
+  pointer-events: none;
+}
+
+.nuraskills-hero .hero-grid::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 8% 35%, rgba(255,255,255,.95) 50%, transparent 100%),
+    radial-gradient(3px 3px at 18% 65%, rgba(183,155,255,.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 28% 18%, rgba(255,255,255,.85) 50%, transparent 100%),
+    radial-gradient(2px 2px at 38% 78%, rgba(172,148,255,.9) 50%, transparent 100%),
+    radial-gradient(3px 3px at 48% 28%, rgba(255,255,255,.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 58% 62%, rgba(190,165,255,.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 68% 15%, rgba(255,255,255,.9) 50%, transparent 100%),
+    radial-gradient(3px 3px at 78% 72%, rgba(177,150,255,.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 88% 38%, rgba(255,255,255,.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 95% 85%, rgba(190,170,255,.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 12% 90%, rgba(255,255,255,.8) 50%, transparent 100%),
+    radial-gradient(3px 3px at 72% 48%, rgba(255,255,255,.85) 50%, transparent 100%);
+
+  opacity: .65;
+  animation: nura-particle-drift 18s ease-in-out infinite alternate;
+}
+
+/* Add soft floating energy around the hero */
+.nuraskills-hero {
+  --particle-purple: rgba(139, 105, 255, .22);
+}
+
+.nuraskills-hero .nura-hero-content {
+  animation: nura-content-float 8s ease-in-out infinite;
+}
+
+/* Gentle drifting motion */
+@keyframes nura-particle-drift {
+  0% {
+    transform: translate3d(-12px, 12px, 0);
+    opacity: .35;
+    filter: brightness(.8);
+  }
+  50% {
+    opacity: .85;
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: translate3d(15px, -22px, 0);
+    opacity: .55;
+    filter: brightness(1.15);
+  }
+}
+
+/* Very subtle content floating */
+@keyframes nura-content-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .nuraskills-hero .hero-grid::before,
+  .nuraskills-hero .nura-hero-content {
+    animation: none !important;
+  }
+}
