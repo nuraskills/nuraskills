@@ -719,3 +719,12 @@ svg *,
     drop-shadow(0 0 8px rgba(189,164,255,.65))
     drop-shadow(0 0 24px rgba(129,100,255,.4));
 }
+
+
+
+/* FORCE PIXELIFY SANS ON ROTATING HERO WORDS */
+#root .nura-hero-content .nura-type-line .nura-type-word {
+  font-family: 'Pixelify Sans', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.04em;
+}
