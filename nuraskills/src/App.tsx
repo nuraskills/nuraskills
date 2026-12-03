@@ -17,7 +17,7 @@ function Home(){return <><main><section className="hero container nuraskills-her
   <div className="nura-hero-content">
     <Eyebrow>THE NEXT GENERATION OF ENGINEERING</Eyebrow>
     <h1>
-      <span className="nura-hero-static">SHAPE YOUR</span>
+      <span className="nura-hero-static">BUILD</span>
       <VortexTypewriter />
     </h1>
     <p className="nura-hero-lead">
