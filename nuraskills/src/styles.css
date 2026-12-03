@@ -479,3 +479,25 @@ select:focus, input:focus { border-color: rgba(169,155,255,.6); }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* =========================================
+   NURASKILLS — PIXEL TYPOGRAPHY
+========================================= */
+
+/* Slightly larger logo */
+.logo {
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+
+/* Pixelify Sans for "nura" */
+.logo-nura {
+  font-family: 'Pixelify Sans', sans-serif;
+}
+
+/* Geist Pixel for hero headline and rotating words */
+.nura-hero-content h1,
+.nura-type-line,
+.nura-type-word {
+  font-family: 'Geist Pixel', sans-serif;
+}
