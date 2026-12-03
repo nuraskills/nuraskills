@@ -1,9 +1,10 @@
+import { VortexTypewriter } from './VortexCanvas';
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence, type MotionStyle } from 'framer-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Cloud, Command, Cpu, ExternalLink, Github, Layers, Menu, Moon, Search, Sun, Terminal, X, Zap } from 'lucide-react';
 import { technologies, projects, resources, stageFor, type Tech, type Project } from './data/content';
-import { VortexTypewriter } from './VortexCanvas';
+
 
 function Logo(){return <Link to="/" className="brand" aria-label="nuraskills home"><span className="brand-mark"><span/><span/><span/></span><span>nura<span className="brand-light">skills</span><small>ENGINEER THE NEXT.</small></span></Link>}
 function Header(){const [menu,setMenu]=useState(false),[search,setSearch]=useState(false),[theme,setTheme]=useState(()=>localStorage.getItem('nura-theme')||'dark');const loc=useLocation();useEffect(()=>{setMenu(false);window.scrollTo(0,0)},[loc.pathname]);useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('nura-theme',theme)},[theme]);useEffect(()=>{const onKey=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSearch(true)}if(e.key==='Escape')setSearch(false)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[]);return <><header className="header"><div className="nav-wrap"><Logo/><nav className={menu?'nav open':'nav'}><NavLink to="/" end>Home</NavLink><NavLink to="/paths">Learning paths</NavLink><NavLink to="/roadmaps">Roadmaps</NavLink><NavLink to="/projects">Projects</NavLink><NavLink to="/resources">Resources</NavLink><NavLink to="/about">About</NavLink></nav><div className="nav-actions"><button className="icon-btn search-trigger" onClick={()=>setSearch(true)} aria-label="Search"><Search size={17}/><kbd>⌘ K</kbd></button><button className="icon-btn theme-btn" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label="Toggle theme">{theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}</button><Link className="button button-small" to="/paths">Explore <ArrowUpRight size={14}/></Link><button className="icon-btn mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button></div></div></header><AnimatePresence>{search&&<SearchDialog close={()=>setSearch(false)}/>}</AnimatePresence></>}
@@ -13,7 +14,6 @@ function SectionHead({eyebrow,title,desc,link}:{eyebrow:string;title:string;desc
 function TechCard({tech,index}:{tech:Tech;index:number}){return <motion.article className="tech-card" initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.16}} transition={{delay:index*.06,duration:.5}} style={{'--tech':tech.color} as unknown as MotionStyle}><div className="card-top"><span className="tech-icon">{tech.icon}</span><span className="card-index">0{index+1}</span></div><div className="card-tag">{tech.tag}</div><h3>{tech.name}</h3><p>{tech.description}</p><div className="card-meta"><span>{tech.level}</span><span>{tech.modules.length} MODULES</span></div><div className="module-preview">{tech.modules.slice(0,3).map(m=><span key={m}>{m}</span>)}<span>+{tech.modules.length-3} more</span></div><Link to={`/paths/${tech.id}`} className="card-link">Explore learning path <ArrowUpRight size={16}/></Link></motion.article>}
 function Home(){return <><main><section className="hero container nuraskills-hero">
   <div className="hero-grid" />
-  <VortexCanvas />
   <div className="nura-hero-content">
     <Eyebrow>THE NEXT GENERATION OF ENGINEERING</Eyebrow>
     <h1>
