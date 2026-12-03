@@ -567,3 +567,144 @@ svg *,
 [class*=" lucide"] {
   font-family: inherit;
 }
+
+
+/* ==========================================
+   NURASKILLS — COSMIC HERO ENHANCEMENTS
+   Premium glow • Stars • Orbit • Shimmer
+========================================== */
+
+.nuraskills-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Atmospheric nebula glow */
+.nuraskills-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(85vw, 1050px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 36%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(111, 79, 255, 0.19),
+      rgba(71, 91, 255, 0.09) 35%,
+      rgba(150, 77, 255, 0.045) 55%,
+      transparent 72%);
+  filter: blur(35px);
+  animation: nura-nebula 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Starfield */
+.nuraskills-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 12% 23%, rgba(255,255,255,.8), transparent),
+    radial-gradient(2px 2px at 25% 68%, rgba(177,160,255,.9), transparent),
+    radial-gradient(1.5px 1.5px at 79% 19%, rgba(255,255,255,.8), transparent),
+    radial-gradient(2px 2px at 88% 53%, rgba(170,155,255,.8), transparent),
+    radial-gradient(1.5px 1.5px at 68% 78%, rgba(255,255,255,.7), transparent),
+    radial-gradient(2px 2px at 34% 39%, rgba(177,160,255,.7), transparent),
+    radial-gradient(1px 1px at 92% 83%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1px 1px at 8% 84%, rgba(255,255,255,.6), transparent);
+  animation: nura-stars 5s ease-in-out infinite alternate;
+}
+
+/* Keep hero content above decorative layers */
+.nuraskills-hero .nura-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Headline glow */
+.nura-hero-content h1 {
+  text-shadow:
+    0 0 22px rgba(151, 126, 255, .12),
+    0 0 65px rgba(107, 83, 255, .10);
+}
+
+/* Rotating word glow */
+.nura-type-word {
+  filter: drop-shadow(0 0 15px rgba(151, 126, 255, .38));
+}
+
+/* CTA light and hover effects */
+.nura-hero-content a {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+.nura-hero-content a:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 30px rgba(106, 83, 255, .25),
+    0 0 35px rgba(142, 117, 255, .13);
+}
+
+/* Shimmer across CTA buttons */
+.nura-hero-content a::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 45%;
+  height: 200%;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.22),
+    transparent
+  );
+  transition: left .7s ease;
+  pointer-events: none;
+}
+
+.nura-hero-content a:hover::after {
+  left: 140%;
+}
+
+/* Animations */
+@keyframes nura-nebula {
+  from {
+    opacity: .65;
+    scale: .94;
+  }
+  to {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+
+@keyframes nura-stars {
+  from { opacity: .35; }
+  to { opacity: .9; }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .nuraskills-hero::before,
+  .nuraskills-hero::after {
+    animation: none;
+  }
+
+  .nura-hero-content a {
+    transition: none;
+  }
+}
+
