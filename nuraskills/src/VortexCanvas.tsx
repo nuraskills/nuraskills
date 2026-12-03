@@ -1,64 +1,133 @@
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './VortexCanvas.css';
 
-const TAU = Math.PI * 2;
 const FIN_COUNT = 196;
 const POINT_COUNT = 41;
 
-type Point = {
-  x: number;
-  y: number;
-  width: number;
-};
+const WORDS = ['Skills', 'Systems', 'Future'];
+
+export function VortexTypewriter() {
+  const [word, setWord] = useState('Skills');
+
+  useEffect(() => {
+    let frame = 0;
+    let previous = '';
+    let start = performance.now();
+
+    const durations = WORDS.map(value => ({
+      hold: 2200,
+      erase: value.length * 65,
+      blank: 260,
+      type: value.length * 105,
+      pause: 180
+    }));
+
+    const cycle = durations.reduce(
+      (sum, item) => sum + item.hold + item.erase + item.blank + item.type + item.pause,
+      0
+    );
+
+    const animate = (now: number) => {
+      let elapsed = (now - start) % cycle;
+      let visible = '';
+
+      for (let i = 0; i < WORDS.length; i++) {
+        const value = WORDS[i];
+        const timing = durations[i];
+        const total = timing.hold + timing.erase + timing.blank + timing.type + timing.pause;
+
+        if (elapsed >= total) {
+          elapsed -= total;
+          continue;
+        }
+
+        if (elapsed < timing.hold) {
+          visible = value;
+        } else if (elapsed < timing.hold + timing.erase) {
+          const removed = Math.floor((elapsed - timing.hold) / 65) + 1;
+          visible = value.slice(0, Math.max(0, value.length - removed));
+        } else if (elapsed < timing.hold + timing.erase + timing.blank) {
+          visible = '';
+        } else if (elapsed < timing.hold + timing.erase + timing.blank + timing.type) {
+          const typed = Math.floor(
+            (elapsed - timing.hold - timing.erase - timing.blank) / 105
+          ) + 1;
+          visible = value.slice(0, Math.min(value.length, typed));
+        } else {
+          visible = value;
+        }
+        break;
+      }
+
+      if (visible !== previous) {
+        previous = visible;
+        setWord(visible);
+      }
+
+      frame = requestAnimationFrame(animate);
+    };
+
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <span className="nura-type-line">
+      <span className="nura-type-word">{word}</span>
+      <span className="nura-type-caret" aria-hidden="true" />
+    </span>
+  );
+}
 
 export default function VortexCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const container = containerRef.current;
+    const wrap = wrapRef.current;
     const ctx = canvas?.getContext('2d');
+    if (!canvas || !wrap || !ctx) return;
 
-    if (!canvas || !container || !ctx) return;
-
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    );
-
-    let width = 0;
-    let height = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let width = 1;
+    let height = 1;
     let dpr = 1;
-    let frame = 0;
-    let startTime = 0;
+    let raf = 0;
+    let start = performance.now();
     let pointerX = 0;
     let pointerY = 0;
     let smoothX = 0;
     let smoothY = 0;
     let visible = !document.hidden;
 
-    const resize = () => {
-      const rect = container.getBoundingClientRect();
+    const clamp = (v: number, min: number, max: number) =>
+      Math.max(min, Math.min(max, v));
 
+    const smoothstep = (a: number, b: number, x: number) => {
+      const t = clamp((x - a) / (b - a), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+
+    const resize = () => {
+      const rect = wrap.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw(0, true);
+      draw(performance.now(), true);
+
+      if (!reducedMotion.matches && visible) startLoop();
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
-
-      pointerX = ((event.clientX - rect.left) / width - 0.5) * 2;
-      pointerY = ((event.clientY - rect.top) / height - 0.5) * 2;
+      const rect = wrap.getBoundingClientRect();
+      pointerX = clamp(((event.clientX - rect.left) / width - 0.5) * 2, -1, 1);
+      pointerY = clamp(((event.clientY - rect.top) / height - 0.5) * 2, -1, 1);
     };
 
     const onPointerLeave = () => {
@@ -66,311 +135,186 @@ export default function VortexCanvas() {
       pointerY = 0;
     };
 
-    const smoothstep = (a: number, b: number, value: number) => {
-      const x = Math.max(0, Math.min(1, (value - a) / (b - a)));
-      return x * x * (3 - 2 * x);
-    };
+    function draw(now: number, still = false) {
+      if (!ctx) return;
 
-    function draw(time: number, still = false) {
-      if (!ctx || !width || !height) return;
+      const u = Math.min(width / 1440, height / 960);
+      const inner = 435 * u;
+      const outer = 652 * u;
+      const elapsed = still ? 0 : (now - start) / 1000;
+      const spin = elapsed * 0.06;
+      const curl = 0.42 * (1 + 0.12 * Math.sin(elapsed * 0.55));
 
-      const unit = Math.min(width, height) / 1304;
-      const outerRadius = Math.min(width, height) * 0.47;
-      const innerRadius = outerRadius * (435 / 652);
+      smoothX += (pointerX - smoothX) * 0.035;
+      smoothY += (pointerY - smoothY) * 0.035;
 
-      const cx = width / 2 + smoothX * 14 * unit;
-      const cy = height * 0.49 + smoothY * 10 * unit;
-
-      const elapsed = still ? 0 : time / 1000;
-      const spin = 0.06 * elapsed;
-      const curl = 0.42 * (1 + 0.12 * Math.sin(0.55 * elapsed));
+      const cx = width / 2 + 34 * u + smoothX * 14 * u;
+      const cy = -212 * u + smoothY * 10 * u;
 
       ctx.clearRect(0, 0, width, height);
 
-      // Deep blue ambient light in the annulus.
-      const ambient = ctx.createRadialGradient(
-        cx, cy, innerRadius,
-        cx, cy, outerRadius
-      );
-
-      ambient.addColorStop(0, 'rgba(6,59,130,0.35)');
-      ambient.addColorStop(0.4, 'rgba(2,20,55,0.48)');
-      ambient.addColorStop(0.75, 'rgba(7,95,229,0.24)');
-      ambient.addColorStop(1, 'rgba(22,139,255,0.12)');
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, outerRadius, 0, TAU);
-      ctx.arc(cx, cy, innerRadius, 0, TAU, true);
+      // Warm ambient light in the ring.
+      const ambient = ctx.createRadialGradient(cx, cy, inner * 0.88, cx, cy, outer * 1.12);
+      ambient.addColorStop(0, 'rgba(80, 5, 23, 0)');
+      ambient.addColorStop(0.28, 'rgba(170, 18, 53, 0.23)');
+      ambient.addColorStop(0.62, 'rgba(245, 58, 79, 0.17)');
+      ambient.addColorStop(0.86, 'rgba(255, 119, 69, 0.12)');
+      ambient.addColorStop(1, 'rgba(255, 119, 69, 0)');
       ctx.fillStyle = ambient;
-      ctx.fill('evenodd');
+      ctx.fillRect(0, 0, width, height);
 
-      // Outer electric-blue halo.
-      const outerGlow = ctx.createRadialGradient(
-        cx, cy, outerRadius * 0.91,
-        cx, cy, outerRadius * 1.2
-      );
-
-      outerGlow.addColorStop(0, 'rgba(7,95,229,0)');
-      outerGlow.addColorStop(0.56, 'rgba(22,139,255,0.18)');
-      outerGlow.addColorStop(0.78, 'rgba(22,139,255,0.09)');
-      outerGlow.addColorStop(1, 'rgba(7,95,229,0)');
-
-      ctx.fillStyle = outerGlow;
-      ctx.beginPath();
-      ctx.arc(cx, cy, outerRadius * 1.2, 0, TAU);
-      ctx.fill();
-
-      // Soft inner metallic reflection.
-      const innerGlow = ctx.createRadialGradient(
-        cx, cy, innerRadius * 0.83,
-        cx, cy, innerRadius * 1.18
-      );
-
-      innerGlow.addColorStop(0, 'rgba(2,11,27,0)');
-      innerGlow.addColorStop(0.78, 'rgba(140,207,255,0.08)');
-      innerGlow.addColorStop(1, 'rgba(140,207,255,0)');
-
-      ctx.fillStyle = innerGlow;
-      ctx.beginPath();
-      ctx.arc(cx, cy, innerRadius * 1.18, 0, TAU);
-      ctx.fill();
-
-      // Metallic radial colour gradients.
-      const bodyGradient = ctx.createRadialGradient(
-        cx, cy, innerRadius,
-        cx, cy, outerRadius
-      );
-
-      bodyGradient.addColorStop(0, '#063B82');
-      bodyGradient.addColorStop(0.12, '#075FE5');
-      bodyGradient.addColorStop(0.4, '#063B82');
-      bodyGradient.addColorStop(0.7, '#075FE5');
-      bodyGradient.addColorStop(0.9, '#168BFF');
-      bodyGradient.addColorStop(1, '#8CCFFF');
-
-      const edgeGradient = ctx.createRadialGradient(
-        cx, cy, innerRadius,
-        cx, cy, outerRadius
-      );
-
-      edgeGradient.addColorStop(0, 'rgba(140,207,255,0.45)');
-      edgeGradient.addColorStop(0.12, 'rgba(22,139,255,0.95)');
-      edgeGradient.addColorStop(0.28, 'rgba(7,95,229,0.9)');
-      edgeGradient.addColorStop(0.55, 'rgba(22,139,255,0.96)');
-      edgeGradient.addColorStop(0.8, 'rgba(140,207,255,0.95)');
-      edgeGradient.addColorStop(1, 'rgba(190,230,255,0.95)');
-
-      // Draw a subtle outer metallic rim.
+      // Soft outer bloom.
       ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.shadowColor = '#ff315f';
+      ctx.shadowBlur = 34 * u;
+      const halo = ctx.createRadialGradient(cx, cy, outer * 0.78, cx, cy, outer * 1.14);
+      halo.addColorStop(0, 'rgba(255, 55, 91, 0)');
+      halo.addColorStop(0.6, 'rgba(255, 54, 95, 0.15)');
+      halo.addColorStop(0.82, 'rgba(255, 130, 72, 0.12)');
+      halo.addColorStop(1, 'rgba(255, 130, 72, 0)');
+      ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(cx, cy, outerRadius, 0, TAU);
-      ctx.strokeStyle = 'rgba(22,139,255,0.48)';
-      ctx.lineWidth = 1.6 * unit;
-      ctx.shadowColor = '#168BFF';
-      ctx.shadowBlur = 18 * unit;
-      ctx.stroke();
+      ctx.arc(cx, cy, outer * 1.14, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
 
-      // Draw 196 curved turbine fins.
+      // The dark centre keeps the vortex hollow.
+      const hole = ctx.createRadialGradient(cx, cy, inner * 0.04, cx, cy, inner * 1.02);
+      hole.addColorStop(0, '#030204');
+      hole.addColorStop(0.78, '#050205');
+      hole.addColorStop(0.94, '#100309');
+      hole.addColorStop(1, 'rgba(35, 4, 17, 0)');
+      ctx.fillStyle = hole;
+      ctx.beginPath();
+      ctx.arc(cx, cy, inner * 1.04, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Draw each curved metallic fin.
       for (let i = 0; i < FIN_COUNT; i++) {
-        const baseAngle = (TAU * i) / FIN_COUNT + spin;
-        const points: Point[] = [];
-
-        for (let j = 0; j < POINT_COUNT; j++) {
-          const q = j / (POINT_COUNT - 1);
-          const radius = innerRadius + (outerRadius - innerRadius) * q;
-
-          const angle =
-            baseAngle +
-            curl * Math.pow(1 - q, 4.2) +
-            0.05 * curl * q * q +
-            0.02 * Math.sin(Math.PI * q) *
-            Math.sin(3 * baseAngle + 0.4 * elapsed);
-
-          const taper = smoothstep(0, 0.28, q);
-          const halfWidth =
-            (0.15 + 3.3 * taper * (1 - 0.25 * q)) * unit;
-
-          points.push({
-            x: cx + Math.cos(angle) * radius,
-            y: cy + Math.sin(angle) * radius * 1.03,
-            width: halfWidth
-          });
-        }
-
-        // Build the ribbon around its centreline.
+        const base = (i / FIN_COUNT) * Math.PI * 2 + spin;
+        const phase = i * 0.17;
         const left: { x: number; y: number }[] = [];
         const right: { x: number; y: number }[] = [];
 
-        for (let j = 0; j < points.length; j++) {
-          const p = points[j];
-          const before = points[Math.max(0, j - 1)];
-          const after = points[Math.min(points.length - 1, j + 1)];
+        for (let j = 0; j < POINT_COUNT; j++) {
+          const q = j / (POINT_COUNT - 1);
+          const eased = smoothstep(0, 0.28, q);
+          const radius = inner + (outer - inner) * q;
+          const bend = curl * Math.sin(q * Math.PI) + 0.035 * Math.sin(phase + q * 5);
+          const angle = base + bend;
+          const r = radius + Math.sin(phase + q * 8) * 2.5 * u;
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * r * 1.03;
+          const half = (0.18 + 3.25 * eased * (1 - 0.24 * q)) * u;
 
-          const dx = after.x - before.x;
-          const dy = after.y - before.y;
-          const length = Math.hypot(dx, dy) || 1;
+          const tangentX = -Math.sin(angle);
+          const tangentY = Math.cos(angle) * 1.03;
+          const normalLength = Math.hypot(tangentX, tangentY) || 1;
+          const nx = tangentX / normalLength;
+          const ny = tangentY / normalLength;
 
-          const nx = -dy / length;
-          const ny = dx / length;
-
-          left.push({
-            x: p.x + nx * p.width,
-            y: p.y + ny * p.width
-          });
-
-          right.push({
-            x: p.x - nx * p.width,
-            y: p.y - ny * p.width
-          });
+          left.push({ x: x + nx * half, y: y + ny * half });
+          right.push({ x: x - nx * half, y: y - ny * half });
         }
 
-        ctx.beginPath();
+        const path = new Path2D();
+        path.moveTo(left[0].x, left[0].y);
+        for (let j = 1; j < left.length; j++) path.lineTo(left[j].x, left[j].y);
+        for (let j = right.length - 1; j >= 0; j--) path.lineTo(right[j].x, right[j].y);
+        path.closePath();
 
-        left.forEach((p, j) => {
-          if (j === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        });
+        const grad = ctx.createLinearGradient(
+          left[0].x, left[0].y,
+          left[left.length - 1].x, left[left.length - 1].y
+        );
 
-        for (let j = right.length - 1; j >= 0; j--) {
-          ctx.lineTo(right[j].x, right[j].y);
-        }
+        grad.addColorStop(0, '#3b0718');
+        grad.addColorStop(0.18, '#9d123b');
+        grad.addColorStop(0.43, '#f04470');
+        grad.addColorStop(0.68, '#ff795c');
+        grad.addColorStop(0.88, '#ffb16d');
+        grad.addColorStop(1, '#5d1029');
 
-        ctx.closePath();
-        ctx.fillStyle = bodyGradient;
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.fill();
+        ctx.fillStyle = grad;
+        ctx.globalAlpha = 0.82 + 0.18 * Math.sin(phase);
+        ctx.fill(path);
 
-        // Luminous leading edge.
-        ctx.beginPath();
-
-        left.forEach((p, j) => {
-          if (j === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        });
-
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.strokeStyle = edgeGradient;
-        ctx.lineWidth = Math.max(0.65, 1.15 * unit);
-        ctx.shadowColor = '#168BFF';
-        ctx.shadowBlur = 7 * unit;
-        ctx.stroke();
-
-        ctx.shadowBlur = 0;
-        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 0.4;
+        ctx.strokeStyle = i % 3 === 0 ? '#ffb2a1' : '#ff5579';
+        ctx.lineWidth = 0.55 * u;
+        ctx.stroke(path);
       }
 
-      // Re-establish the bright outer ring.
+      ctx.globalAlpha = 1;
+
+      // Fine luminous inner rim.
       ctx.save();
       ctx.beginPath();
-      ctx.arc(cx, cy, outerRadius, 0, TAU);
-      ctx.strokeStyle = 'rgba(140,207,255,0.72)';
-      ctx.lineWidth = 1.3 * unit;
-      ctx.shadowColor = '#168BFF';
-      ctx.shadowBlur = 12 * unit;
+      ctx.ellipse(cx, cy, inner, inner * 1.03, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 91, 119, 0.32)';
+      ctx.lineWidth = 1.2 * u;
+      ctx.shadowColor = '#ff315f';
+      ctx.shadowBlur = 16 * u;
       ctx.stroke();
       ctx.restore();
-
-      // Dark central opening.
-      const hole = ctx.createRadialGradient(
-        cx, cy, innerRadius * 0.05,
-        cx, cy, innerRadius * 1.02
-      );
-
-      hole.addColorStop(0, '#020B1B');
-      hole.addColorStop(0.72, '#020B1B');
-      hole.addColorStop(0.94, 'rgba(2,11,27,0.96)');
-      hole.addColorStop(1, 'rgba(2,11,27,0)');
-
-      ctx.fillStyle = hole;
-      ctx.beginPath();
-      ctx.arc(cx, cy, innerRadius * 1.02, 0, TAU);
-      ctx.fill();
-
-      // Fine icy-blue inner rim.
-      ctx.beginPath();
-      ctx.arc(cx, cy, innerRadius, 0, TAU);
-      ctx.strokeStyle = 'rgba(140,207,255,0.58)';
-      ctx.lineWidth = 1.5 * unit;
-      ctx.shadowColor = '#8CCFFF';
-      ctx.shadowBlur = 12 * unit;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.globalCompositeOperation = 'source-over';
     }
 
-    const animate = (time: number) => {
-      if (!startTime) startTime = time;
+    function animate(now: number) {
+      if (!visible || reducedMotion.matches) return;
+      draw(now);
+      raf = requestAnimationFrame(animate);
+    }
 
-      smoothX += (pointerX - smoothX) * 0.05;
-      smoothY += (pointerY - smoothY) * 0.05;
+    function startLoop() {
+      cancelAnimationFrame(raf);
+      if (!visible || reducedMotion.matches) return;
+      raf = requestAnimationFrame(animate);
+    }
 
-      draw(time - startTime);
-      frame = window.requestAnimationFrame(animate);
-    };
-
-    const start = () => {
-      if (!visible || reducedMotion.matches || frame) return;
-      frame = window.requestAnimationFrame(animate);
-    };
-
-    const stop = () => {
-      if (frame) {
-        window.cancelAnimationFrame(frame);
-        frame = 0;
-      }
-    };
-
-    const onVisibilityChange = () => {
+    const onVisibility = () => {
       visible = !document.hidden;
-
-      if (visible) start();
-      else stop();
+      if (visible) {
+        start = performance.now();
+        if (reducedMotion.matches) draw(start, true);
+        else startLoop();
+      } else {
+        cancelAnimationFrame(raf);
+      }
     };
 
     const onMotionChange = () => {
-      if (reducedMotion.matches) {
-        stop();
-        draw(0, true);
-      } else {
-        start();
+      cancelAnimationFrame(raf);
+      if (reducedMotion.matches) draw(performance.now(), true);
+      else if (visible) {
+        start = performance.now();
+        startLoop();
       }
     };
 
-    const resizeObserver = new ResizeObserver(resize);
-
-    resizeObserver.observe(container);
-    container.addEventListener('pointermove', onPointerMove);
-    container.addEventListener('pointerleave', onPointerLeave);
-    document.addEventListener('visibilitychange', onVisibilityChange);
+    const observer = new ResizeObserver(resize);
+    observer.observe(wrap);
+    wrap.addEventListener('pointermove', onPointerMove);
+    wrap.addEventListener('pointerleave', onPointerLeave);
+    document.addEventListener('visibilitychange', onVisibility);
     reducedMotion.addEventListener('change', onMotionChange);
-    window.addEventListener('resize', resize);
 
     resize();
-
-    if (reducedMotion.matches) draw(0, true);
-    else start();
+    if (!reducedMotion.matches && visible) startLoop();
 
     return () => {
-      stop();
-      resizeObserver.disconnect();
-      container.removeEventListener('pointermove', onPointerMove);
-      container.removeEventListener('pointerleave', onPointerLeave);
-      document.removeEventListener('visibilitychange', onVisibilityChange);
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      wrap.removeEventListener('pointermove', onPointerMove);
+      wrap.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
       reducedMotion.removeEventListener('change', onMotionChange);
-      window.removeEventListener('resize', resize);
     };
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      className="hero-art vortex-art"
-      aria-label="Rotating deep electric metallic blue energy vortex"
-      role="img"
-    >
-      <canvas ref={canvasRef} className="vortex-canvas" />
-      <span className="vortex-caption">NURASKILLS / ENGINEERING THE FRONTIER</span>
+    <div className="hero-vortex" ref={wrapRef} aria-hidden="true">
+      <canvas className="vortex-canvas" ref={canvasRef} />
     </div>
   );
 }
