@@ -728,3 +728,14 @@ svg *,
   font-weight: 600 !important;
   letter-spacing: -0.04em;
 }
+
+
+/* SHAPE YOUR — refined typography */
+.nura-hero-content h1 .nura-hero-static {
+  display: block;
+  font-size: 0.72em !important;
+  letter-spacing: 0.015em !important;
+  line-height: 1.2;
+  font-weight: 600;
+  word-spacing: 0.08em;
+}
