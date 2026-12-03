@@ -79,7 +79,7 @@ button { color: inherit; }
 .icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 36px; height: 36px; padding: 0; border: 1px solid transparent; border-radius: 9px; color: #a7accb; background: transparent; cursor: pointer; transition: .2s; }
 .icon-btn:hover { border-color: var(--line); color: white; background: rgba(255,255,255,.045); }
 .search-trigger { width: auto; padding: 0 9px; border-color: var(--line); }
-kbd { padding: 3px 5px; border: 1px solid rgba(180,185,255,.18); border-radius: 4px; color: #969dbd; background: rgba(255,255,255,.04); font: 10px 'DM Mono', monospace; }
+kbd { padding: 3px 5px; border: 1px solid rgba(180,185,255,.18); border-radius: 4px; color: #969dbd; background: rgba(255,255,255,.04); font: 10px 'DM Mono',monospace; }
 .mobile-menu { display: none; }
 .button {
   min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 11px;
@@ -104,6 +104,28 @@ kbd { padding: 3px 5px; border: 1px solid rgba(180,185,255,.18); border-radius: 
 .nura-hero-content > .eyebrow { justify-content: center; }
 .nura-hero-content h1 { margin: 22px 0 20px; font: 600 clamp(52px,8.5vw,104px)/.98 'Space Grotesk',sans-serif; letter-spacing: -.075em; }
 .nura-hero-static { display: block; color: #f5f3ff; }
+
+/* Reserve a constant line box for the changing word.
+   This prevents the paragraph below the headline from jumping. */
+.nura-type-line {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  min-height: 1.05em;
+  vertical-align: baseline;
+}
+.nura-type-word {
+  display: inline-block;
+  width: 7ch;
+  min-height: 1.05em;
+  white-space: nowrap;
+  text-align: left;
+  color: transparent;
+  background: linear-gradient(100deg,#d8ceff,#879eff 48%,#c18cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
 .vortex-typewriter, .typewriter-text { display: inline-block; min-height: 1.05em; color: transparent; background: linear-gradient(100deg,#d8ceff,#879eff 48%,#c18cff); -webkit-background-clip: text; background-clip: text; }
 .nura-hero-lead { max-width: 650px; margin: 0 auto; color: #b5bad4; font-size: 16px; line-height: 1.85; }
 .nura-hero-support { margin: 14px 0 0; color: #888eaf; font: 11px 'DM Mono',monospace; letter-spacing: 1px; }
