@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { motion, AnimatePresence, type MotionStyle } from 'framer-motion';
+import VortexCanvas from './VortexCanvas';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Cloud, Command, Cpu, ExternalLink, Github, Layers, Menu, Moon, Search, Sun, Terminal, X, Zap } from 'lucide-react';
 import { technologies, projects, resources, stageFor, type Tech, type Project } from './data/content';
 
