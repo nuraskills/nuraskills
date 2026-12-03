@@ -529,3 +529,41 @@ body * {
   font-size: 1.35rem;
   letter-spacing: -0.04em;
 }
+
+
+
+/* =========================================
+   NURASKILLS — FINAL GLOBAL FONT OVERRIDE
+========================================= */
+
+/* Comfortaa across the entire website */
+html,
+body,
+#root,
+#root * {
+  font-family: 'Comfortaa', sans-serif !important;
+}
+
+/* Keep nura in Pixelify Sans */
+.logo-nura {
+  font-family: 'Pixelify Sans', sans-serif !important;
+}
+
+/* Keep the rotating hero words in Geist Pixel */
+.nura-type-word {
+  font-family: 'Geist Pixel', sans-serif !important;
+}
+
+/* Keep the logo slightly bigger */
+.logo {
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+
+/* Preserve icon fonts and icon rendering */
+svg,
+svg *,
+[class^="lucide"],
+[class*=" lucide"] {
+  font-family: inherit;
+}
