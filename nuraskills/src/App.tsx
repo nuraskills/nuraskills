@@ -187,7 +187,7 @@ function Home() {
             {['AI', 'ML', 'KUBERNETES', 'CLOUD', 'GIT', 'LINUX'].map(x => <span key={x}>{x}</span>)}
           </div>
         </div>
-        <div className="hero-art" aria-label="Abstract glowing orbital technology illustration">
+        <VortexCanvas/>
           <div className="orbit orbit-one"/>
           <div className="orbit orbit-two"/>
           <div className="orbit orbit-three"/>
