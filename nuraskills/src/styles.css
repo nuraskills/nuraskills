@@ -740,3 +740,9 @@ svg *,
   font-weight: 600;
   word-spacing: 0.08em;
 }
+
+/* Apply Bitcount ONLY to BUILD */
+#root .nura-hero-content h1 > .nura-hero-static {
+  font-family: 'Bitcount Grid Double', sans-serif !important;
+  font-weight: 100 !important;
+}
