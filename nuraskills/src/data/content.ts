@@ -1,4 +1,5 @@
-export type Tech = {id:string;name:string;short:string;description:string;level:string;modules:string[];icon:string;color:string;tag:string};
+import { additionalTechnologies } from './additionalTechnologies';
+export type Tech = {id:string;name:string;short:string;description:string;level:string;modules:string[];icon:string;color:string;tag:string;category?:string;kind?:'ROLE'|'SKILL'|'BEGINNER'|'PRACTICE'};
 export const technologies:Tech[] = [
 {id:'ai',name:'Artificial Intelligence',short:'AI',description:'Understand and build intelligent systems using modern AI technologies.',level:'Beginner → Advanced',icon:'✳',color:'#72e7ff',tag:'INTELLIGENCE',modules:['AI Fundamentals','Generative AI','Large Language Models','Prompt Engineering','AI Agents','Retrieval Augmented Generation (RAG)','Vector Databases','AI Automation','Model Deployment','Responsible AI']},
 {id:'ml',name:'Machine Learning',short:'ML',description:'Learn how machines identify patterns, make predictions, and solve complex problems.',level:'Beginner → Advanced',icon:'◈',color:'#a99aff',tag:'PREDICTION',modules:['Python for Machine Learning','Mathematics and Statistics','Data Preprocessing','Supervised Learning','Unsupervised Learning','Regression','Classification','Decision Trees','Neural Networks','Deep Learning','Model Evaluation','MLOps']},
@@ -7,6 +8,7 @@ export const technologies:Tech[] = [
 {id:'git',name:'Git & GitHub',short:'GIT',description:'Master version control and collaborative development workflows.',level:'Beginner → Intermediate',icon:'⌘',color:'#ffad79',tag:'COLLABORATION',modules:['Version Control Fundamentals','Git Installation','Git Configuration','Git Init','Git Add and Commit','Branching','Merging','Rebasing','Resolving Conflicts','Pull Requests','GitHub Actions','Git Workflows','Advanced Git Techniques']},
 {id:'linux',name:'Linux & System Engineering',short:'LINUX',description:'Understand operating systems, automate workflows, and become confident with Linux environments.',level:'Beginner → Advanced',icon:'⌁',color:'#e8d27b',tag:'SYSTEMS',modules:['Linux Fundamentals','Linux Distributions','Filesystem Hierarchy','File Management','File Permissions','Users and Groups','Process Management','Package Management','Shell Scripting','Bash Automation','Networking','System Administration','Logs and Troubleshooting','System Monitoring']}
 ];
+technologies.push(...additionalTechnologies);
 export const stages = ['BEGINNER','INTERMEDIATE','ADVANCED'];
 export function stageFor(index:number,total:number){const p=index/Math.max(total-1,1);return p<.34?stages[0]:p<.68?stages[1]:stages[2]}
 export type Project={id:string;title:string;description:string;tech:string;difficulty:string;stack:string[];outcome:string;steps:string[];url:string};
