@@ -256,18 +256,666 @@ function Resources(){const [q,setQ]=useState(''),[cat,setCat]=useState('All cate
 
 type ResearchPaper={id:string;title:string;authors:string;year:number;category:string;summary:string;url:string;venue:string};
 const researchPapers:ResearchPaper[]=[
- {id:'attention-is-all-you-need',title:'Attention Is All You Need',authors:'Ashish Vaswani et al.',year:2017,category:'AI & Machine Learning',venue:'NeurIPS',summary:'Introduces the Transformer architecture, using attention instead of recurrence to process sequences efficiently.',url:'https://arxiv.org/abs/1706.03762'},
- {id:'bert',title:'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding',authors:'Jacob Devlin et al.',year:2018,category:'AI & Machine Learning',venue:'NAACL',summary:'Presents bidirectional pre-training that became a foundation for language understanding and transfer learning.',url:'https://arxiv.org/abs/1810.04805'},
- {id:'gpt3',title:'Language Models are Few-Shot Learners',authors:'Tom B. Brown et al.',year:2020,category:'AI & Machine Learning',venue:'NeurIPS',summary:'Studies how scaling language models enables strong task performance from instructions and a small number of examples.',url:'https://arxiv.org/abs/2005.14165'},
- {id:'rag',title:'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks',authors:'Patrick Lewis et al.',year:2020,category:'AI & Machine Learning',venue:'NeurIPS',summary:'Combines parametric generation with retrieved external knowledge to improve factual, knowledge-intensive responses.',url:'https://arxiv.org/abs/2005.11401'},
- {id:'lora',title:'LoRA: Low-Rank Adaptation of Large Language Models',authors:'Edward J. Hu et al.',year:2021,category:'AI & Machine Learning',venue:'ICLR',summary:'Introduces a parameter-efficient approach that adapts large models by training low-rank matrices while keeping base weights frozen.',url:'https://arxiv.org/abs/2106.09685'},
- {id:'react',title:'ReAct: Synergizing Reasoning and Acting in Language Models',authors:'Shunyu Yao et al.',year:2022,category:'AI & Machine Learning',venue:'ICLR',summary:'Interleaves reasoning traces with actions so language models can interact with tools and external environments.',url:'https://arxiv.org/abs/2210.03629'},
- {id:'dpo',title:'Direct Preference Optimization: Your Language Model is Secretly a Reward Model',authors:'Rafael Rafailov et al.',year:2023,category:'AI & Machine Learning',venue:'NeurIPS',summary:'Presents a simpler objective for aligning language models with preferences without separately fitting a reward model.',url:'https://arxiv.org/abs/2305.18290'},
- {id:'mapreduce',title:'MapReduce: Simplified Data Processing on Large Clusters',authors:'Jeffrey Dean and Sanjay Ghemawat',year:2004,category:'Cloud & Distributed Systems',venue:'OSDI',summary:'Describes a programming model that distributes large-scale data processing across clusters while handling parallelization and failures.',url:'https://doi.org/10.1145/1327452.1327492'},
- {id:'dynamo',title:'Dynamo: Amazon’s Highly Available Key-value Store',authors:'Giuseppe DeCandia et al.',year:2007,category:'Cloud & Distributed Systems',venue:'SOSP',summary:'Explains the design choices behind a highly available distributed storage system, including partitioning and eventual consistency.',url:'https://doi.org/10.1145/1294261.1294281'},
- {id:'borg',title:'Large-scale Cluster Management at Google with Borg',authors:'Abhishek Verma et al.',year:2015,category:'Cloud & Distributed Systems',venue:'EuroSys',summary:'Describes Google’s cluster manager and the scheduling, isolation, and resource-management ideas behind large-scale workloads.',url:'https://doi.org/10.1145/2741948.2741964'},
- {id:'saltzer-schroeder',title:'The Protection of Information in Computer Systems',authors:'Jerome H. Saltzer and Michael D. Schroeder',year:1975,category:'Security & Foundations',venue:'Proceedings of the IEEE',summary:'A foundational treatment of computer-system protection, introducing design principles that continue to inform security engineering.',url:'https://doi.org/10.1109/PROC.1975.9939'},
- {id:'bitcoin',title:'Bitcoin: A Peer-to-Peer Electronic Cash System',authors:'Satoshi Nakamoto',year:2008,category:'Security & Foundations',venue:'White paper',summary:'Proposes a peer-to-peer electronic cash system using proof of work and a public transaction history to address double spending.',url:'https://bitcoin.org/bitcoin.pdf'}
+ {
+  "id": "turing",
+  "title": "Computing Machinery and Intelligence",
+  "authors": "Alan M. Turing",
+  "year": 1950,
+  "category": "Artificial Intelligence",
+  "venue": "Mind",
+  "summary": "Frames the question of machine intelligence and introduces the imitation game.",
+  "url": "https://doi.org/10.1093/mind/LIX.236.433"
+ },
+ {
+  "id": "perceptron",
+  "title": "The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain",
+  "authors": "Frank Rosenblatt",
+  "year": 1958,
+  "category": "Artificial Intelligence",
+  "venue": "Psychological Review",
+  "summary": "Introduces the perceptron, an early learning model that helped establish artificial neural networks.",
+  "url": "https://doi.org/10.1037/h0042519"
+ },
+ {
+  "id": "alphago",
+  "title": "Mastering the Game of Go with Deep Neural Networks and Tree Search",
+  "authors": "David Silver et al.",
+  "year": 2016,
+  "category": "Artificial Intelligence",
+  "venue": "Nature",
+  "summary": "Combines deep neural networks with Monte Carlo tree search to achieve superhuman Go performance.",
+  "url": "https://doi.org/10.1038/nature16961"
+ },
+ {
+  "id": "attention",
+  "title": "Attention Is All You Need",
+  "authors": "Ashish Vaswani et al.",
+  "year": 2017,
+  "category": "Artificial Intelligence",
+  "venue": "NeurIPS",
+  "summary": "Introduces the Transformer architecture and self-attention, reshaping language processing and foundation models.",
+  "url": "https://arxiv.org/abs/1706.03762"
+ },
+ {
+  "id": "bert",
+  "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+  "authors": "Jacob Devlin et al.",
+  "year": 2018,
+  "category": "Artificial Intelligence",
+  "venue": "NAACL",
+  "summary": "Introduces bidirectional Transformer pre-training for language understanding.",
+  "url": "https://arxiv.org/abs/1810.04805"
+ },
+ {
+  "id": "gpt3",
+  "title": "Language Models are Few-Shot Learners",
+  "authors": "Tom B. Brown et al.",
+  "year": 2020,
+  "category": "Artificial Intelligence",
+  "venue": "NeurIPS",
+  "summary": "Demonstrates in-context few-shot learning in large autoregressive language models.",
+  "url": "https://arxiv.org/abs/2005.14165"
+ },
+ {
+  "id": "rag",
+  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "authors": "Patrick Lewis et al.",
+  "year": 2020,
+  "category": "Artificial Intelligence",
+  "venue": "NeurIPS",
+  "summary": "Combines retrieval with generation to ground model outputs in external knowledge.",
+  "url": "https://arxiv.org/abs/2005.11401"
+ },
+ {
+  "id": "clip",
+  "title": "Learning Transferable Visual Models From Natural Language Supervision",
+  "authors": "Alec Radford et al.",
+  "year": 2021,
+  "category": "Artificial Intelligence",
+  "venue": "ICML",
+  "summary": "Learns joint image-text representations from natural language supervision, enabling zero-shot visual recognition.",
+  "url": "https://arxiv.org/abs/2103.00020"
+ },
+ {
+  "id": "ddpm",
+  "title": "Denoising Diffusion Probabilistic Models",
+  "authors": "Jonathan Ho, Ajay Jain and Pieter Abbeel",
+  "year": 2020,
+  "category": "Artificial Intelligence",
+  "venue": "NeurIPS",
+  "summary": "Establishes a diffusion-based generative modeling approach central to modern image generation.",
+  "url": "https://arxiv.org/abs/2006.11239"
+ },
+ {
+  "id": "latent-diffusion",
+  "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+  "authors": "Robin Rombach et al.",
+  "year": 2022,
+  "category": "Artificial Intelligence",
+  "venue": "CVPR",
+  "summary": "Moves diffusion into a compressed latent space for efficient high-resolution image synthesis.",
+  "url": "https://arxiv.org/abs/2112.10752"
+ },
+ {
+  "id": "whisper",
+  "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+  "authors": "Alec Radford et al.",
+  "year": 2022,
+  "category": "Artificial Intelligence",
+  "venue": "arXiv",
+  "summary": "Studies multilingual speech recognition trained on large-scale weakly supervised audio.",
+  "url": "https://arxiv.org/abs/2212.04356"
+ },
+ {
+  "id": "react",
+  "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "authors": "Shunyu Yao et al.",
+  "year": 2022,
+  "category": "Artificial Intelligence",
+  "venue": "ICLR",
+  "summary": "Interleaves reasoning traces and actions so language models can use tools and interact with environments.",
+  "url": "https://arxiv.org/abs/2210.03629"
+ },
+ {
+  "id": "instructgpt",
+  "title": "Training Language Models to Follow Instructions with Human Feedback",
+  "authors": "Long Ouyang et al.",
+  "year": 2022,
+  "category": "Artificial Intelligence",
+  "venue": "NeurIPS",
+  "summary": "Presents instruction tuning and reinforcement learning from human feedback for language-model alignment.",
+  "url": "https://arxiv.org/abs/2203.02155"
+ },
+ {
+  "id": "gpt4",
+  "title": "GPT-4 Technical Report",
+  "authors": "OpenAI",
+  "year": 2023,
+  "category": "Artificial Intelligence",
+  "venue": "arXiv",
+  "summary": "Reports capabilities and evaluation results for a large-scale multimodal language model.",
+  "url": "https://arxiv.org/abs/2303.08774"
+ },
+ {
+  "id": "llama",
+  "title": "LLaMA: Open and Efficient Foundation Language Models",
+  "authors": "Hugo Touvron et al.",
+  "year": 2023,
+  "category": "Artificial Intelligence",
+  "venue": "arXiv",
+  "summary": "Describes foundation language models and training choices that broadened open research access.",
+  "url": "https://arxiv.org/abs/2302.13971"
+ },
+ {
+  "id": "dpo",
+  "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+  "authors": "Rafael Rafailov et al.",
+  "year": 2023,
+  "category": "Artificial Intelligence",
+  "venue": "NeurIPS",
+  "summary": "Introduces direct preference optimization as an alternative to a separate reward-model-and-RL pipeline.",
+  "url": "https://arxiv.org/abs/2305.18290"
+ },
+ {
+  "id": "mamba",
+  "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+  "authors": "Albert Gu and Tri Dao",
+  "year": 2023,
+  "category": "Artificial Intelligence",
+  "venue": "COLM",
+  "summary": "Introduces selective state-space modeling as an efficient approach to long-sequence modeling.",
+  "url": "https://arxiv.org/abs/2312.00752"
+ },
+ {
+  "id": "deepseek-r1",
+  "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+  "authors": "DeepSeek-AI",
+  "year": 2025,
+  "category": "Artificial Intelligence",
+  "venue": "arXiv",
+  "summary": "Explores reinforcement-learning approaches for eliciting reasoning behavior in large language models.",
+  "url": "https://arxiv.org/abs/2501.12948"
+ },
+ {
+  "id": "backprop",
+  "title": "Learning representations by back-propagating errors",
+  "authors": "David E. Rumelhart, Geoffrey E. Hinton and Ronald J. Williams",
+  "year": 1986,
+  "category": "Machine Learning",
+  "venue": "Nature",
+  "summary": "Popularizes backpropagation as an effective method for training multilayer neural networks.",
+  "url": "https://doi.org/10.1038/323533a0"
+ },
+ {
+  "id": "lenet",
+  "title": "Gradient-Based Learning Applied to Document Recognition",
+  "authors": "Yann LeCun et al.",
+  "year": 1998,
+  "category": "Machine Learning",
+  "venue": "Proceedings of the IEEE",
+  "summary": "Presents convolutional neural networks for document recognition and an end-to-end learning system.",
+  "url": "https://doi.org/10.1109/5.726791"
+ },
+ {
+  "id": "svm",
+  "title": "Support-Vector Networks",
+  "authors": "Corinna Cortes and Vladimir Vapnik",
+  "year": 1995,
+  "category": "Machine Learning",
+  "venue": "Machine Learning",
+  "summary": "Introduces support-vector networks and margin-based classification with kernel methods.",
+  "url": "https://doi.org/10.1007/BF00994018"
+ },
+ {
+  "id": "random-forest",
+  "title": "Random Forests",
+  "authors": "Leo Breiman",
+  "year": 2001,
+  "category": "Machine Learning",
+  "venue": "Machine Learning",
+  "summary": "Introduces an ensemble of randomized decision trees for classification and regression.",
+  "url": "https://doi.org/10.1023/A:1010933404324"
+ },
+ {
+  "id": "word2vec",
+  "title": "Efficient Estimation of Word Representations in Vector Space",
+  "authors": "Tomas Mikolov et al.",
+  "year": 2013,
+  "category": "Machine Learning",
+  "venue": "arXiv",
+  "summary": "Introduces efficient neural methods for learning continuous vector representations of words.",
+  "url": "https://arxiv.org/abs/1301.3781"
+ },
+ {
+  "id": "dropout",
+  "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+  "authors": "Nitish Srivastava et al.",
+  "year": 2014,
+  "category": "Machine Learning",
+  "venue": "JMLR",
+  "summary": "Presents dropout regularization, reducing overfitting by randomly omitting units during training.",
+  "url": "https://jmlr.org/papers/v15/srivastava14a.html"
+ },
+ {
+  "id": "adam",
+  "title": "Adam: A Method for Stochastic Optimization",
+  "authors": "Diederik P. Kingma and Jimmy Ba",
+  "year": 2014,
+  "category": "Machine Learning",
+  "venue": "ICLR",
+  "summary": "Introduces an adaptive stochastic optimization algorithm widely used to train neural networks.",
+  "url": "https://arxiv.org/abs/1412.6980"
+ },
+ {
+  "id": "gan",
+  "title": "Generative Adversarial Nets",
+  "authors": "Ian Goodfellow et al.",
+  "year": 2014,
+  "category": "Machine Learning",
+  "venue": "NeurIPS",
+  "summary": "Introduces adversarial training between generator and discriminator networks for generative modeling.",
+  "url": "https://arxiv.org/abs/1406.2661"
+ },
+ {
+  "id": "vae",
+  "title": "Auto-Encoding Variational Bayes",
+  "authors": "Diederik P. Kingma and Max Welling",
+  "year": 2014,
+  "category": "Machine Learning",
+  "venue": "ICLR",
+  "summary": "Develops variational autoencoders, combining neural networks and variational inference for generative learning.",
+  "url": "https://arxiv.org/abs/1312.6114"
+ },
+ {
+  "id": "batchnorm",
+  "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+  "authors": "Sergey Ioffe and Christian Szegedy",
+  "year": 2015,
+  "category": "Machine Learning",
+  "venue": "ICML",
+  "summary": "Introduces batch normalization to stabilize and accelerate deep neural network training.",
+  "url": "https://arxiv.org/abs/1502.03167"
+ },
+ {
+  "id": "resnet",
+  "title": "Deep Residual Learning for Image Recognition",
+  "authors": "Kaiming He et al.",
+  "year": 2015,
+  "category": "Machine Learning",
+  "venue": "CVPR",
+  "summary": "Introduces residual connections that enable effective optimization of very deep neural networks.",
+  "url": "https://arxiv.org/abs/1512.03385"
+ },
+ {
+  "id": "dqn",
+  "title": "Human-level Control Through Deep Reinforcement Learning",
+  "authors": "Volodymyr Mnih et al.",
+  "year": 2015,
+  "category": "Machine Learning",
+  "venue": "Nature",
+  "summary": "Combines deep neural networks with Q-learning to learn control policies directly from pixels.",
+  "url": "https://doi.org/10.1038/nature14236"
+ },
+ {
+  "id": "xgboost",
+  "title": "XGBoost: A Scalable Tree Boosting System",
+  "authors": "Tianqi Chen and Carlos Guestrin",
+  "year": 2016,
+  "category": "Machine Learning",
+  "venue": "KDD",
+  "summary": "Describes a scalable, regularized gradient-boosted tree system for applied machine learning.",
+  "url": "https://arxiv.org/abs/1603.02754"
+ },
+ {
+  "id": "a3c",
+  "title": "Asynchronous Methods for Deep Reinforcement Learning",
+  "authors": "Volodymyr Mnih et al.",
+  "year": 2016,
+  "category": "Machine Learning",
+  "venue": "ICML",
+  "summary": "Introduces asynchronous actor-learner methods, including A3C, for efficient deep reinforcement learning.",
+  "url": "https://arxiv.org/abs/1602.01783"
+ },
+ {
+  "id": "gae",
+  "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+  "authors": "John Schulman et al.",
+  "year": 2016,
+  "category": "Machine Learning",
+  "venue": "ICLR",
+  "summary": "Introduces generalized advantage estimation to balance bias and variance in policy-gradient methods.",
+  "url": "https://arxiv.org/abs/1506.02438"
+ },
+ {
+  "id": "ppo",
+  "title": "Proximal Policy Optimization Algorithms",
+  "authors": "John Schulman et al.",
+  "year": 2017,
+  "category": "Machine Learning",
+  "venue": "arXiv",
+  "summary": "Presents a practical policy-optimization algorithm using a clipped objective to constrain policy updates.",
+  "url": "https://arxiv.org/abs/1707.06347"
+ },
+ {
+  "id": "gcn",
+  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+  "authors": "Thomas N. Kipf and Max Welling",
+  "year": 2017,
+  "category": "Machine Learning",
+  "venue": "ICLR",
+  "summary": "Introduces graph convolutional networks for semi-supervised learning on graph-structured data.",
+  "url": "https://arxiv.org/abs/1609.02907"
+ },
+ {
+  "id": "vit",
+  "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+  "authors": "Alexey Dosovitskiy et al.",
+  "year": 2021,
+  "category": "Machine Learning",
+  "venue": "ICLR",
+  "summary": "Shows that pure Transformer architectures can classify images by treating patches as tokens.",
+  "url": "https://arxiv.org/abs/2010.11929"
+ },
+ {
+  "id": "chinchilla",
+  "title": "Training Compute-Optimal Large Language Models",
+  "authors": "Jordan Hoffmann et al.",
+  "year": 2022,
+  "category": "Machine Learning",
+  "venue": "NeurIPS",
+  "summary": "Studies compute-optimal scaling and the balance between model size and training tokens.",
+  "url": "https://arxiv.org/abs/2203.15556"
+ },
+ {
+  "id": "lora",
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "authors": "Edward J. Hu et al.",
+  "year": 2021,
+  "category": "Machine Learning",
+  "venue": "ICLR",
+  "summary": "Introduces parameter-efficient fine-tuning by learning low-rank updates while freezing pretrained weights.",
+  "url": "https://arxiv.org/abs/2106.09685"
+ },
+ {
+  "id": "deutsch",
+  "title": "Quantum theory, the Church–Turing principle and the universal quantum computer",
+  "authors": "David Deutsch",
+  "year": 1985,
+  "category": "Quantum Computing",
+  "venue": "Proceedings of the Royal Society A",
+  "summary": "Establishes a theoretical model of a universal quantum computer.",
+  "url": "https://doi.org/10.1098/rspa.1985.0070"
+ },
+ {
+  "id": "deutsch-jozsa",
+  "title": "Rapid Solution of Problems by Quantum Computation",
+  "authors": "David Deutsch and Richard Jozsa",
+  "year": 1992,
+  "category": "Quantum Computing",
+  "venue": "Proceedings of the Royal Society A",
+  "summary": "Presents an early quantum algorithm demonstrating query advantages over deterministic classical computation.",
+  "url": "https://doi.org/10.1098/rspa.1992.0167"
+ },
+ {
+  "id": "shor",
+  "title": "Algorithms for quantum computation: discrete logarithms and factoring",
+  "authors": "Peter W. Shor",
+  "year": 1994,
+  "category": "Quantum Computing",
+  "venue": "FOCS",
+  "summary": "Introduces polynomial-time quantum algorithms for integer factoring and discrete logarithms.",
+  "url": "https://arxiv.org/abs/quant-ph/9508027"
+ },
+ {
+  "id": "grover",
+  "title": "A fast quantum mechanical algorithm for database search",
+  "authors": "Lov K. Grover",
+  "year": 1996,
+  "category": "Quantum Computing",
+  "venue": "STOC",
+  "summary": "Introduces amplitude amplification for unstructured search, yielding a quadratic query speedup.",
+  "url": "https://arxiv.org/abs/quant-ph/9605043"
+ },
+ {
+  "id": "bernstein-vazirani",
+  "title": "Quantum Complexity Theory",
+  "authors": "Ethan Bernstein and Umesh Vazirani",
+  "year": 1997,
+  "category": "Quantum Computing",
+  "venue": "SIAM Journal on Computing",
+  "summary": "Develops foundational complexity-theoretic ideas for quantum computation.",
+  "url": "https://doi.org/10.1137/S0097539796300921"
+ },
+ {
+  "id": "hhl",
+  "title": "Quantum algorithm for linear systems of equations",
+  "authors": "Aram W. Harrow, Avinatan Hassidim and Seth Lloyd",
+  "year": 2009,
+  "category": "Quantum Computing",
+  "venue": "Physical Review Letters",
+  "summary": "Introduces a quantum algorithm for certain linear-system problems under specific input and output assumptions.",
+  "url": "https://arxiv.org/abs/0811.3171"
+ },
+ {
+  "id": "surface-code",
+  "title": "Surface codes: Towards practical large-scale quantum computation",
+  "authors": "Austin G. Fowler et al.",
+  "year": 2012,
+  "category": "Quantum Computing",
+  "venue": "Physical Review A",
+  "summary": "Reviews surface-code error correction and its potential role in fault-tolerant quantum computers.",
+  "url": "https://arxiv.org/abs/1208.0928"
+ },
+ {
+  "id": "vqe",
+  "title": "A variational eigenvalue solver on a photonic quantum processor",
+  "authors": "Alán Aspuru-Guzik et al.",
+  "year": 2014,
+  "category": "Quantum Computing",
+  "venue": "Nature Communications",
+  "summary": "Explores variational quantum eigensolver methods for estimating molecular ground-state energies.",
+  "url": "https://arxiv.org/abs/1304.3061"
+ },
+ {
+  "id": "qaoa",
+  "title": "A Quantum Approximate Optimization Algorithm",
+  "authors": "Edward Farhi, Jeffrey Goldstone and Sam Gutmann",
+  "year": 2014,
+  "category": "Quantum Computing",
+  "venue": "arXiv",
+  "summary": "Introduces QAOA, a hybrid quantum-classical approach to approximate combinatorial optimization.",
+  "url": "https://arxiv.org/abs/1411.4028"
+ },
+ {
+  "id": "qml-survey",
+  "title": "Quantum machine learning",
+  "authors": "Jacob Biamonte et al.",
+  "year": 2017,
+  "category": "Quantum Computing",
+  "venue": "Nature",
+  "summary": "Surveys the intersection of quantum information processing and machine learning.",
+  "url": "https://arxiv.org/abs/1611.09347"
+ },
+ {
+  "id": "nisq",
+  "title": "Quantum Computing in the NISQ era and beyond",
+  "authors": "John Preskill",
+  "year": 2018,
+  "category": "Quantum Computing",
+  "venue": "Quantum",
+  "summary": "Frames the noisy intermediate-scale quantum era and its opportunities and limitations.",
+  "url": "https://arxiv.org/abs/1801.00862"
+ },
+ {
+  "id": "variational-circuits",
+  "title": "The theory of variational hybrid quantum-classical algorithms",
+  "authors": "Marco Cerezo et al.",
+  "year": 2021,
+  "category": "Quantum Computing",
+  "venue": "Nature Reviews Physics",
+  "summary": "Reviews variational quantum algorithms and their theoretical properties and challenges.",
+  "url": "https://arxiv.org/abs/2012.09265"
+ },
+ {
+  "id": "quantum-supremacy",
+  "title": "Quantum supremacy using a programmable superconducting processor",
+  "authors": "Frank Arute et al.",
+  "year": 2019,
+  "category": "Quantum Computing",
+  "venue": "Nature",
+  "summary": "Reports a random-circuit sampling experiment on a programmable superconducting processor.",
+  "url": "https://doi.org/10.1038/s41586-019-1666-5"
+ },
+ {
+  "id": "qml-framework",
+  "title": "Evaluating analytic gradients on quantum hardware",
+  "authors": "Maria Schuld et al.",
+  "year": 2019,
+  "category": "Quantum Computing",
+  "venue": "Physical Review A",
+  "summary": "Develops parameter-shift rules for evaluating gradients of variational quantum circuits.",
+  "url": "https://arxiv.org/abs/1811.11184"
+ },
+ {
+  "id": "cuda-intro",
+  "title": "Scalable Parallel Programming with CUDA",
+  "authors": "John Nickolls, Ian Buck, Michael Garland and Kevin Skadron",
+  "year": 2008,
+  "category": "CUDA & GPU Computing",
+  "venue": "ACM Queue",
+  "summary": "Introduces CUDA as a general-purpose parallel programming model for NVIDIA GPUs.",
+  "url": "https://doi.org/10.1145/1365490.1365500"
+ },
+ {
+  "id": "gpu-computing",
+  "title": "GPU Computing",
+  "authors": "John D. Owens et al.",
+  "year": 2008,
+  "category": "CUDA & GPU Computing",
+  "venue": "Proceedings of the IEEE",
+  "summary": "Surveys general-purpose GPU computing, architecture, programming approaches and applications.",
+  "url": "https://doi.org/10.1109/JPROC.2008.917757"
+ },
+ {
+  "id": "alexnet-gpu",
+  "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+  "authors": "Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton",
+  "year": 2012,
+  "category": "CUDA & GPU Computing",
+  "venue": "NeurIPS",
+  "summary": "A landmark demonstration of GPU-accelerated deep neural network training.",
+  "url": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+ },
+ {
+  "id": "cudnn",
+  "title": "cuDNN: Efficient Primitives for Deep Learning",
+  "authors": "Sharan Chetlur et al.",
+  "year": 2014,
+  "category": "CUDA & GPU Computing",
+  "venue": "arXiv",
+  "summary": "Describes GPU-optimized primitives for deep neural network operations.",
+  "url": "https://arxiv.org/abs/1410.0759"
+ },
+ {
+  "id": "horovod",
+  "title": "Horovod: fast and easy distributed deep learning in TensorFlow",
+  "authors": "Alex Sergeev and Mike Del Balso",
+  "year": 2018,
+  "category": "CUDA & GPU Computing",
+  "venue": "arXiv",
+  "summary": "Presents a distributed training framework using ring-allreduce to scale deep learning across GPUs and nodes.",
+  "url": "https://arxiv.org/abs/1802.05799"
+ },
+ {
+  "id": "gpipe",
+  "title": "GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism",
+  "authors": "Yanping Huang et al.",
+  "year": 2019,
+  "category": "CUDA & GPU Computing",
+  "venue": "NeurIPS",
+  "summary": "Introduces pipeline parallelism to train neural networks that exceed one accelerator’s memory capacity.",
+  "url": "https://arxiv.org/abs/1811.06965"
+ },
+ {
+  "id": "megatron",
+  "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+  "authors": "Mohammad Shoeybi et al.",
+  "year": 2019,
+  "category": "CUDA & GPU Computing",
+  "venue": "arXiv",
+  "summary": "Explains model-parallel techniques for training large Transformer language models across GPU clusters.",
+  "url": "https://arxiv.org/abs/1909.08053"
+ },
+ {
+  "id": "zero",
+  "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+  "authors": "Samyam Rajbhandari et al.",
+  "year": 2020,
+  "category": "CUDA & GPU Computing",
+  "venue": "SC",
+  "summary": "Presents memory-partitioning techniques for efficient large-scale distributed model training.",
+  "url": "https://arxiv.org/abs/1910.02054"
+ },
+ {
+  "id": "flashattention",
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "authors": "Tri Dao et al.",
+  "year": 2022,
+  "category": "CUDA & GPU Computing",
+  "venue": "NeurIPS",
+  "summary": "Redesigns attention around the GPU memory hierarchy to reduce data movement while computing exact attention.",
+  "url": "https://arxiv.org/abs/2205.14135"
+ },
+ {
+  "id": "flashattention2",
+  "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+  "authors": "Tri Dao",
+  "year": 2023,
+  "category": "CUDA & GPU Computing",
+  "venue": "arXiv",
+  "summary": "Improves attention-kernel parallelism and work partitioning for higher GPU utilization.",
+  "url": "https://arxiv.org/abs/2307.08691"
+ },
+ {
+  "id": "pagedattention",
+  "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+  "authors": "Woosuk Kwon et al.",
+  "year": 2023,
+  "category": "CUDA & GPU Computing",
+  "venue": "SOSP",
+  "summary": "Introduces PagedAttention and vLLM for efficient KV-cache memory management during LLM serving.",
+  "url": "https://arxiv.org/abs/2309.06180"
+ },
+ {
+  "id": "flashattention3",
+  "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+  "authors": "Jay Shah et al.",
+  "year": 2024,
+  "category": "CUDA & GPU Computing",
+  "venue": "arXiv",
+  "summary": "Explores asynchronous execution and low-precision techniques for attention on modern NVIDIA Hopper GPUs.",
+  "url": "https://arxiv.org/abs/2407.08608"
+ },
+ {
+  "id": "cutlass",
+  "title": "CUTLASS: Fast Linear Algebra in CUDA C++",
+  "authors": "NVIDIA CUTLASS contributors",
+  "year": 2024,
+  "category": "CUDA & GPU Computing",
+  "venue": "NVIDIA open-source project",
+  "summary": "A practical library and collection of abstractions for high-performance matrix multiplication and GPU kernels.",
+  "url": "https://github.com/NVIDIA/cutlass"
+ },
+ {
+  "id": "triton",
+  "title": "Triton: an intermediate language and compiler for tiled neural network computations",
+  "authors": "Philippe Tillet, H. T. Kung and David Cox",
+  "year": 2019,
+  "category": "CUDA & GPU Computing",
+  "venue": "MAPL",
+  "summary": "Presents a compiler and programming model for writing efficient tiled GPU kernels.",
+  "url": "https://github.com/triton-lang/triton"
+ }
 ];
 function Papers(){
  const [query,setQuery]=useState('');
@@ -275,7 +923,7 @@ function Papers(){
  const categories=['All papers',...Array.from(new Set(researchPapers.map(p=>p.category)))];
  const filtered=researchPapers.filter(p=>(category==='All papers'||p.category===category)&&(p.title+' '+p.authors+' '+p.summary+' '+p.category+' '+p.venue).toLowerCase().includes(query.toLowerCase().trim())).sort((a,b)=>b.year-a.year);
  return <main className="page container papers-page">
-  <PageIntro eyebrow="THE RESEARCH ARCHIVE" title={<>Ideas that<br/><span className="gradient-text">move technology forward.</span></>} desc="Explore influential research behind modern AI, machine learning, distributed systems, and security. Start with the original work, understand the ideas, and follow the links to the source."/>
+  <PageIntro eyebrow="THE RESEARCH ARCHIVE" title={<>Ideas that<br/><span className="gradient-text">move technology forward.</span></>} desc="Explore foundational and influential research across artificial intelligence, machine learning, quantum computing, and CUDA-accelerated GPU computing. Read original papers, understand the ideas, and follow the links to the source."/>
   <section className="papers-intro-strip"><div><span>CURATED READING</span><b>{researchPapers.length} PAPERS</b></div><div><span>RESEARCH AREAS</span><b>{categories.length-1} DOMAINS</b></div><div><span>READ THE SOURCE</span><b>ORIGINAL PUBLICATIONS</b></div></section>
   <div className="papers-toolbar">
    <label className="papers-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search papers, authors or topics..." aria-label="Search research papers"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label>
