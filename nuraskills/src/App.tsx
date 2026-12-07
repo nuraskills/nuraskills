@@ -68,25 +68,132 @@ function Paths(){
  </main>
 }
 function PageIntro({eyebrow,title,desc}:{eyebrow:string;title:ReactNode;desc:string}){return <div className="page-intro"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{desc}</p></div>}
+type RoadmapResource={kind:string;title:string;url:string;note?:string};
+function roadmapTopicResources(techId:string,topic:string):RoadmapResource[]{
+ const key=topic.toLowerCase();
+ if(techId==='ai'&&key.includes('context engineering'))return [
+  {kind:'ARTICLE',title:'Effective context engineering for AI agents — Anthropic',url:'https://www.anthropic.com/research/effective-context-engineering-for-ai-agents',note:'Context selection, retrieval, compaction, memory and long-horizon agents'},
+  {kind:'GUIDE',title:'Context Engineering for Agents — LangChain',url:'https://www.blog.langchain.com/context-engineering-for-agents/',note:'Practical patterns for managing context in agent systems'},
+  {kind:'DOCUMENTATION',title:'Model Context Protocol — Introduction',url:'https://modelcontextprotocol.io/docs/getting-started/intro',note:'Standard way to connect model applications to tools and context sources'},
+  {kind:'DOCUMENTATION',title:'LangChain MCP integration',url:'https://docs.langchain.com/oss/python/langchain/mcp',note:'Connect agents to MCP servers and discover tools'},
+  {kind:'VIDEO',title:'Context Engineering for AI Agents with LangChain and Manus',url:'https://www.youtube.com/watch?v=6_BcCthVvb8',note:'Talk covering context reduction, offloading and isolation'}
+ ];
+ if(techId==='ai')return [
+  {kind:'LEARNING',title:'Hugging Face Learn',url:'https://huggingface.co/learn',note:'Hands-on courses for language models and AI systems'},
+  {kind:'DOCUMENTATION',title:'OpenAI API documentation',url:'https://developers.openai.com/api/docs',note:'Model APIs, tools and application patterns'},
+  {kind:'ARTICLE',title:'Anthropic Engineering',url:'https://www.anthropic.com/engineering',note:'Practical research and engineering articles on AI systems'}
+ ];
+ if(techId==='ml')return [
+  {kind:'DOCUMENTATION',title:'Scikit-learn User Guide',url:'https://scikit-learn.org/stable/user_guide.html'},
+  {kind:'LEARNING',title:'Google Machine Learning Crash Course',url:'https://developers.google.com/machine-learning/crash-course'},
+  {kind:'DOCUMENTATION',title:'PyTorch Tutorials',url:'https://pytorch.org/tutorials/'}
+ ];
+ if(techId==='cybersecurity-engineer')return [
+  {kind:'GUIDE',title:'OWASP Top 10',url:'https://owasp.org/www-project-top-ten/'},
+  {kind:'LEARNING',title:'PortSwigger Web Security Academy',url:'https://portswigger.net/web-security'},
+  {kind:'DOCUMENTATION',title:'NIST Cybersecurity Framework',url:'https://www.nist.gov/cyberframework'}
+ ];
+ if(techId==='kubernetes')return [
+  {kind:'DOCUMENTATION',title:'Kubernetes Documentation',url:'https://kubernetes.io/docs/'},
+  {kind:'LEARNING',title:'Kubernetes Tutorials',url:'https://kubernetes.io/docs/tutorials/'}
+ ];
+ if(techId==='cloud')return [
+  {kind:'DOCUMENTATION',title:'AWS Documentation',url:'https://docs.aws.amazon.com/'},
+  {kind:'LEARNING',title:'Microsoft Learn: Azure',url:'https://learn.microsoft.com/azure/'},
+  {kind:'LEARNING',title:'Google Cloud Training',url:'https://cloud.google.com/learn'}
+ ];
+ if(techId==='frontend-developer'||techId==='javascript')return [
+  {kind:'LEARNING',title:'MDN Learn Web Development',url:'https://developer.mozilla.org/en-US/docs/Learn'},
+  {kind:'DOCUMENTATION',title:'web.dev Learn',url:'https://web.dev/learn/'}
+ ];
+ if(techId==='backend-developer')return [
+  {kind:'LEARNING',title:'MDN Server-side website programming',url:'https://developer.mozilla.org/en-US/docs/Learn/Server-side'},
+  {kind:'DOCUMENTATION',title:'Node.js Documentation',url:'https://nodejs.org/docs/latest/api/'}
+ ];
+ if(techId==='python')return [
+  {kind:'DOCUMENTATION',title:'Python Tutorial',url:'https://docs.python.org/3/tutorial/'},
+  {kind:'LEARNING',title:'Real Python Tutorials',url:'https://realpython.com/'}
+ ];
+ if(techId==='linux')return [
+  {kind:'DOCUMENTATION',title:'The Linux Kernel documentation',url:'https://www.kernel.org/doc/html/latest/'},
+  {kind:'LEARNING',title:'Linux Journey',url:'https://linuxjourney.com/'}
+ ];
+ if(techId==='git')return [
+  {kind:'DOCUMENTATION',title:'Pro Git Book',url:'https://git-scm.com/book/en/v2'},
+  {kind:'DOCUMENTATION',title:'GitHub Docs',url:'https://docs.github.com/'}
+ ];
+ return [
+  {kind:'DOCUMENTATION',title:techId==='devops-engineer'?'GitHub Actions documentation':'Official documentation and guides',url:techId==='devops-engineer'?'https://docs.github.com/en/actions':'https://developer.mozilla.org/'},
+  {kind:'LEARNING',title:'Google Cloud Skills Boost',url:'https://www.cloudskillsboost.google/'}
+ ];
+}
+function roadmapTopicBranches(tech:Tech,index:number){
+ const topic=tech.modules[index];
+ if(tech.id==='ai'&&topic.toLowerCase().includes('context engineering'))return {
+  left:['Context sources','System instructions','Conversation history','External knowledge','Model Context Protocol (MCP)'],
+  right:['Context windows','Memory systems','RAG & dynamic retrieval','Context security','Context evaluation','Compaction strategies']
+ };
+ if(tech.id==='ai'&&topic.toLowerCase().includes('prompt'))return {
+  left:['System prompts','Input formats','Roles & behavior','Constraints','Structured outputs'],
+  right:['Zero-shot & few-shot','Prompt templates','Prompt injection','Evaluation','Reusable prompt patterns']
+ };
+ if(tech.id==='ai'&&topic.toLowerCase().includes('retrieval'))return {
+  left:['Document loading','Chunking strategies','Embedding models','Metadata filters'],
+  right:['Vector search','Hybrid retrieval','Reranking','Grounded generation','RAG evaluation']
+ };
+ if(tech.id==='ai'&&topic.toLowerCase().includes('agent'))return {
+  left:['Tool definitions','Function calling','Agent state','Planning'],
+  right:['Tool orchestration','Memory','Human approval','Tracing & evaluation']
+ };
+ return {
+  left:index===0?['Prerequisites','Core terminology','Development setup']:[tech.modules[Math.max(0,index-2)],tech.modules[Math.max(0,index-1)],'Key terminology'],
+  right:[index<tech.modules.length-1?tech.modules[index+1]:'Capstone project',index<tech.modules.length-2?tech.modules[index+2]:'Applied practice','Common patterns','Hands-on exercises']
+ };
+}
 function PathDetail(){
  const {id=''}=useParams();
  const resolvedId=id==='ai-engineer'?'ai':id==='machine-learning'?'ml':id==='cyber-security'?'cybersecurity-engineer':id;
  const tech=technologies.find(t=>t.id===resolvedId);
+ const [selectedIndex,setSelectedIndex]=useState<number|null>(null);
  if(!tech)return <NotFound/>;
- const groups=[{name:'01 / FOUNDATIONS',subtitle:'Build the essential mental models and tools.',items:[] as number[]},{name:'02 / CORE KNOWLEDGE',subtitle:'Learn the core techniques and how the pieces work together.',items:[] as number[]},{name:'03 / ADVANCED PRACTICE',subtitle:'Apply the knowledge to real systems and production scenarios.',items:[] as number[]}];
- tech.modules.forEach((_,i)=>groups[i<Math.ceil(tech.modules.length/3)?0:i<Math.ceil(tech.modules.length*2/3)?1:2].items.push(i));
+ const groups=[{name:'FOUNDATIONS',items:tech.modules.slice(0,Math.ceil(tech.modules.length/3))},{name:'CORE KNOWLEDGE',items:tech.modules.slice(Math.ceil(tech.modules.length/3),Math.ceil(tech.modules.length*2/3))},{name:'ADVANCED PRACTICE',items:tech.modules.slice(Math.ceil(tech.modules.length*2/3))}];
+ const selectedTopic=selectedIndex===null?null:tech.modules[selectedIndex];
+ const selectedResources=selectedTopic?roadmapTopicResources(tech.id,selectedTopic):[];
  const projectList=projects.filter(p=>p.tech===tech.id);
- const resourceList=resources.filter(r=>r.tech===tech.id).slice(0,3);
- return <main className="page container roadmap-page">
+ const selectTopic=(topic:string)=>{const index=tech.modules.indexOf(topic);if(index>=0)setSelectedIndex(index)};
+ return <main className="page container roadmap-page roadmap-canvas-page">
   <Link to="/paths" className="back-link"><ArrowLeft size={15}/> All learning paths</Link>
   <header className="roadmap-heading" style={{'--tech':tech.color} as CSSProperties}>
    <div className="roadmap-heading-main"><span className="roadmap-mark">{tech.icon}</span><div><Eyebrow>{tech.tag} / ENGINEERING ROADMAP</Eyebrow><h1>{tech.name}<span className="gradient-text">.</span></h1><p>{tech.description}</p></div></div>
-   <div className="roadmap-heading-meta"><span>{tech.level.toUpperCase()}</span><span>{tech.modules.length} TOPICS</span><span>{groups.length} STAGES</span></div>
+   <div className="roadmap-heading-meta"><span>{tech.level.toUpperCase()}</span><span>{tech.modules.length} TOPICS</span><span>LEARNING MAP</span></div>
   </header>
-  <div className="roadmap-intro"><div><Eyebrow>YOUR LEARNING JOURNEY</Eyebrow><h2>A clear route from <span className="gradient-text">foundations to practice.</span></h2><p>Follow the recommended sequence, open any topic to study it in depth, and use the projects to turn concepts into working skills.</p></div><div className="roadmap-progress"><span>ROADMAP CONTENT</span><b>{tech.modules.length} <small>learning nodes</small></b><div className="progress-track"><i style={{width:'100%'}}/></div><small>Complete the topics at your own pace. Your progress is not saved yet.</small></div></div>
-  <div className="roadmap-stages">{groups.map((group,gi)=><section className="roadmap-stage" key={group.name}><div className="roadmap-stage-head"><span className="roadmap-stage-number">0{gi+1}</span><div><Eyebrow>{group.name}</Eyebrow><h2>{gi===0?'Start with the fundamentals':gi===1?'Build your core capability':'Go deeper and build for real'}</h2><p>{group.subtitle}</p></div><span className="roadmap-stage-count">{group.items.length} TOPICS</span></div><div className="roadmap-nodes">{group.items.map((index,ni)=>{const module=tech.modules[index];return <Link className="roadmap-node" to={`/topic/${canonicalPathId(tech.id)}/${index}`} key={module}><span className="roadmap-node-index">{String(index+1).padStart(2,'0')}</span><span className="roadmap-node-copy"><b>{module}</b><small>{index===0?'Start here':ni===group.items.length-1?'Consolidate your knowledge':'Learn the concepts, patterns and practical workflows'}</small></span><span className="roadmap-node-level">{stageFor(index,tech.modules.length)}</span><ArrowUpRight size={16}/></Link>})}</div></section>)}</div>
-  <section className="roadmap-next"><div><Eyebrow>PUT KNOWLEDGE INTO PRACTICE</Eyebrow><h2>Build something real.</h2><p>Use a project to connect the topics, make design decisions and create evidence of your skills.</p></div>{projectList.length?<div className="roadmap-projects">{projectList.slice(0,3).map(p=><Link to={`/project/${p.id}`} className="roadmap-project" key={p.id}><span>{p.difficulty.toUpperCase()} / FIELD PROJECT</span><b>{p.title}</b><small>{p.description}</small><ArrowUpRight size={16}/></Link>)}</div>:<p className="roadmap-coming">Project challenges for this path are being prepared.</p>}</section>
-  {resourceList.length>0&&<section className="roadmap-resources"><Eyebrow>CONTINUE EXPLORING</Eyebrow><h2>Documentation and learning resources.</h2><div>{resourceList.map(r=><a href={r.url} target="_blank" rel="noreferrer" key={r.title}>{r.title}<ExternalLink size={14}/></a>)}</div></section>}
+  <div className="roadmap-canvas-intro"><div><Eyebrow>INTERACTIVE LEARNING MAP</Eyebrow><h2>Explore how the concepts <span className="gradient-text">connect.</span></h2><p>Follow the central route from foundations to advanced practice. Select any concept to open its explanation and hand-picked learning resources.</p></div><div className="roadmap-map-legend"><span><i className="legend-main"/> Core topic</span><span><i className="legend-branch"/> Related concept</span><span><i className="legend-resource"/> Resources in topic panel</span></div></div>
+  <div className="roadmap-map-layout">
+   <div className="roadmap-map-canvas">
+    <div className="roadmap-map-spine"/>
+    {groups.map((group,gi)=><section className="roadmap-map-stage" key={group.name}>
+     <div className="roadmap-map-stage-title"><span>0{gi+1}</span><div><Eyebrow>{group.name}</Eyebrow><small>{gi===0?'Build the foundations':gi===1?'Understand the essential building blocks':'Connect the system and apply your skills'}</small></div></div>
+     {group.items.map(topic=>{const index=tech.modules.indexOf(topic);const branches=roadmapTopicBranches(tech,index);return <div className={`roadmap-map-row ${index%2===0?'branch-left':'branch-right'}`} key={topic}>
+      <div className="roadmap-map-branch roadmap-map-branch-left"><div className="roadmap-map-branch-box"><span>{index===0?'GET READY':'RELATED CONCEPTS'}</span><div>{branches.left.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip">{item}</button>)}</div></div></div>
+      <button className={`roadmap-map-main-node ${selectedIndex===index?'selected':''}`} onClick={()=>setSelectedIndex(index)}><small>{String(index+1).padStart(2,'0')}</small><b>{topic}</b><ArrowUpRight size={14}/></button>
+      <div className="roadmap-map-branch roadmap-map-branch-right"><div className="roadmap-map-branch-box"><span>EXPLORE NEXT</span><div>{branches.right.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip">{item}</button>)}</div></div></div>
+     </div>})}
+    </section>)}
+    <div className="roadmap-map-end">END OF CORE ROADMAP <span>↓</span> BUILD A PROJECT</div>
+   </div>
+   {selectedTopic&&<aside className="roadmap-topic-panel">
+    <div className="roadmap-panel-top"><div className="roadmap-panel-tabs"><span className="active">◉ RESOURCES</span><span>✧ LEARNING</span></div><button onClick={()=>setSelectedIndex(null)} aria-label="Close topic details"><X size={18}/></button></div>
+    <div className="roadmap-panel-content">
+     <Eyebrow>{tech.short} / TOPIC {String(selectedIndex!+1).padStart(2,'0')}</Eyebrow>
+     <h2>{selectedTopic}</h2>
+     <p className="roadmap-panel-description">{tech.id==='ai'&&selectedTopic.toLowerCase().includes('context engineering')?'Context engineering is the practice of deliberately selecting, structuring and maintaining the information an AI model receives while it works. It goes beyond writing a prompt: it includes instructions, conversation history, tools, retrieved knowledge, memory and the policies that determine what belongs in the model’s context at each step.':topicDescription(selectedTopic,tech.name)}</p>
+     <div className="roadmap-panel-section"><h3><span>✦</span> WHAT TO LEARN</h3><ul>{(tech.id==='ai'&&selectedTopic.toLowerCase().includes('context engineering')?['How context differs from a prompt and why the distinction matters','How context windows, token budgets and relevance affect model output','How to assemble instructions, tools, memory and retrieved information','How to manage long-running context with retrieval, compaction and evaluation']:['Understand the core terminology and the problem this topic solves','Learn the main components, workflows and common design choices','Practice applying the concept in a small working example']).map(x=><li key={x}>{x}</li>)}</ul></div>
+     <div className="roadmap-panel-section"><h3><span>★</span> RECOMMENDED RESOURCES</h3><div className="roadmap-resource-list">{selectedResources.map((resource,i)=><a className="roadmap-resource-link" href={resource.url} target="_blank" rel="noreferrer" key={resource.url}><span className="roadmap-resource-kind">{resource.kind}</span><b>{resource.title}</b>{resource.note&&<small>{resource.note}</small>}<ExternalLink size={14}/></a>)}</div></div>
+     <div className="roadmap-panel-footer"><span>TOPIC {selectedIndex!+1} OF {tech.modules.length}</span><div><button disabled={selectedIndex===0} onClick={()=>setSelectedIndex(v=>v===null?0:Math.max(0,v-1))}>← Previous</button><button disabled={selectedIndex===tech.modules.length-1} onClick={()=>setSelectedIndex(v=>v===null?0:Math.min(tech.modules.length-1,v+1))}>Next →</button></div></div>
+    </div>
+   </aside>}
+  </div>
+  {projectList.length>0&&<section className="roadmap-next"><div><Eyebrow>PUT KNOWLEDGE INTO PRACTICE</Eyebrow><h2>Build something real.</h2><p>Use a project to connect the topics, make design decisions and create evidence of your skills.</p></div><div className="roadmap-projects">{projectList.slice(0,3).map(p=><Link to={`/project/${p.id}`} className="roadmap-project" key={p.id}><span>{p.difficulty.toUpperCase()} / FIELD PROJECT</span><b>{p.title}</b><small>{p.description}</small><ArrowUpRight size={16}/></Link>)}</div></section>}
  </main>
 }
 function topicDescription(topic:string,tech:string){return `${topic} is an important building block in ${tech}. Understand the underlying ideas, learn the vocabulary and tools, then reinforce your knowledge with a small practical exercise.`}
