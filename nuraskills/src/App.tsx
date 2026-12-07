@@ -155,12 +155,13 @@ function PathDetail(){
  const resolvedId=id==='ai-engineer'?'ai':id==='machine-learning'?'ml':id==='cyber-security'?'cybersecurity-engineer':id;
  const tech=technologies.find(t=>t.id===resolvedId);
  const [selectedIndex,setSelectedIndex]=useState<number|null>(null);
+ const [selectedSubtopic,setSelectedSubtopic]=useState<string|null>(null);
  if(!tech)return <NotFound/>;
  const groups=[{name:'FOUNDATIONS',items:tech.modules.slice(0,Math.ceil(tech.modules.length/3))},{name:'CORE KNOWLEDGE',items:tech.modules.slice(Math.ceil(tech.modules.length/3),Math.ceil(tech.modules.length*2/3))},{name:'ADVANCED PRACTICE',items:tech.modules.slice(Math.ceil(tech.modules.length*2/3))}];
- const selectedTopic=selectedIndex===null?null:tech.modules[selectedIndex];
+ const selectedTopic=selectedIndex===null?selectedSubtopic:tech.modules[selectedIndex];
  const selectedResources=selectedTopic?roadmapTopicResources(tech.id,selectedTopic):[];
  const projectList=projects.filter(p=>p.tech===tech.id);
- const selectTopic=(topic:string)=>{const index=tech.modules.indexOf(topic);if(index>=0)setSelectedIndex(index)};
+ const selectTopic=(topic:string)=>{const index=tech.modules.indexOf(topic);if(index>=0){setSelectedIndex(index);setSelectedSubtopic(null)}else{setSelectedIndex(null);setSelectedSubtopic(topic)}};
  return <main className="page container roadmap-page roadmap-canvas-page">
   <Link to="/paths" className="back-link"><ArrowLeft size={15}/> All learning paths</Link>
   <header className="roadmap-heading" style={{'--tech':tech.color} as CSSProperties}>
@@ -175,21 +176,21 @@ function PathDetail(){
      <div className="roadmap-map-stage-title"><span>0{gi+1}</span><div><Eyebrow>{group.name}</Eyebrow><small>{gi===0?'Build the foundations':gi===1?'Understand the essential building blocks':'Connect the system and apply your skills'}</small></div></div>
      {group.items.map(topic=>{const index=tech.modules.indexOf(topic);const branches=roadmapTopicBranches(tech,index);return <div className={`roadmap-map-row ${index%2===0?'branch-left':'branch-right'}`} key={topic}>
       <div className="roadmap-map-branch roadmap-map-branch-left"><div className="roadmap-map-branch-box"><span>{index===0?'GET READY':'RELATED CONCEPTS'}</span><div>{branches.left.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip">{item}</button>)}</div></div></div>
-      <button className={`roadmap-map-main-node ${selectedIndex===index?'selected':''}`} onClick={()=>setSelectedIndex(index)}><small>{String(index+1).padStart(2,'0')}</small><b>{topic}</b><ArrowUpRight size={14}/></button>
+      <button className={`roadmap-map-main-node ${selectedIndex===index?'selected':''}`} onClick={()=>{setSelectedIndex(index);setSelectedSubtopic(null)}}><small>{String(index+1).padStart(2,'0')}</small><b>{topic}</b><ArrowUpRight size={14}/></button>
       <div className="roadmap-map-branch roadmap-map-branch-right"><div className="roadmap-map-branch-box"><span>EXPLORE NEXT</span><div>{branches.right.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip">{item}</button>)}</div></div></div>
      </div>})}
     </section>)}
     <div className="roadmap-map-end">END OF CORE ROADMAP <span>↓</span> BUILD A PROJECT</div>
    </div>
    {selectedTopic&&<aside className="roadmap-topic-panel">
-    <div className="roadmap-panel-top"><div className="roadmap-panel-tabs"><span className="active">◉ RESOURCES</span><span>✧ LEARNING</span></div><button onClick={()=>setSelectedIndex(null)} aria-label="Close topic details"><X size={18}/></button></div>
+    <div className="roadmap-panel-top"><div className="roadmap-panel-tabs"><span className="active">◉ RESOURCES</span><span>✧ LEARNING</span></div><button onClick={()=>{setSelectedIndex(null);setSelectedSubtopic(null)}} aria-label="Close topic details"><X size={18}/></button></div>
     <div className="roadmap-panel-content">
-     <Eyebrow>{tech.short} / TOPIC {String(selectedIndex!+1).padStart(2,'0')}</Eyebrow>
+     <Eyebrow>{tech.short} / {selectedIndex===null?'RELATED CONCEPT':`TOPIC ${String(selectedIndex+1).padStart(2,'0')}`}</Eyebrow>
      <h2>{selectedTopic}</h2>
      <p className="roadmap-panel-description">{tech.id==='ai'&&selectedTopic.toLowerCase().includes('context engineering')?'Context engineering is the practice of deliberately selecting, structuring and maintaining the information an AI model receives while it works. It goes beyond writing a prompt: it includes instructions, conversation history, tools, retrieved knowledge, memory and the policies that determine what belongs in the model’s context at each step.':topicDescription(selectedTopic,tech.name)}</p>
      <div className="roadmap-panel-section"><h3><span>✦</span> WHAT TO LEARN</h3><ul>{(tech.id==='ai'&&selectedTopic.toLowerCase().includes('context engineering')?['How context differs from a prompt and why the distinction matters','How context windows, token budgets and relevance affect model output','How to assemble instructions, tools, memory and retrieved information','How to manage long-running context with retrieval, compaction and evaluation']:['Understand the core terminology and the problem this topic solves','Learn the main components, workflows and common design choices','Practice applying the concept in a small working example']).map(x=><li key={x}>{x}</li>)}</ul></div>
      <div className="roadmap-panel-section"><h3><span>★</span> RECOMMENDED RESOURCES</h3><div className="roadmap-resource-list">{selectedResources.map((resource,i)=><a className="roadmap-resource-link" href={resource.url} target="_blank" rel="noreferrer" key={resource.url}><span className="roadmap-resource-kind">{resource.kind}</span><b>{resource.title}</b>{resource.note&&<small>{resource.note}</small>}<ExternalLink size={14}/></a>)}</div></div>
-     <div className="roadmap-panel-footer"><span>TOPIC {selectedIndex!+1} OF {tech.modules.length}</span><div><button disabled={selectedIndex===0} onClick={()=>setSelectedIndex(v=>v===null?0:Math.max(0,v-1))}>← Previous</button><button disabled={selectedIndex===tech.modules.length-1} onClick={()=>setSelectedIndex(v=>v===null?0:Math.min(tech.modules.length-1,v+1))}>Next →</button></div></div>
+     <div className="roadmap-panel-footer"><span>{selectedIndex===null?'RELATED CONCEPT':`TOPIC ${selectedIndex+1} OF ${tech.modules.length}`}</span><div><button disabled={selectedIndex===null||selectedIndex===0} onClick={()=>{setSelectedSubtopic(null);setSelectedIndex(v=>v===null?0:Math.max(0,v-1))}}>← Previous</button><button disabled={selectedIndex===null||selectedIndex===tech.modules.length-1} onClick={()=>{setSelectedSubtopic(null);setSelectedIndex(v=>v===null?0:Math.min(tech.modules.length-1,v+1))}}>Next →</button></div></div>
     </div>
    </aside>}
   </div>
