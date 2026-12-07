@@ -213,24 +213,8 @@ function Projects(){
  const filtered=projects.filter(p=>(category==='all'||projectCategoryLabel(p.tech)===category)&&(difficulty==='all'||p.difficulty.toLowerCase()===difficulty)&&(skill==='all'||p.stack.includes(skill))&&(`${p.title} ${p.description} ${p.tech} ${p.stack.join(' ')}`.toLowerCase().includes(query.toLowerCase().trim())));
  const featured=projects.find(p=>p.id==='enterprise-incident-response');
  return <main className="page container projects-page">
-  {featured?<Link to={`/project/${featured.id}`} className="projects-hero-banner">
-   <div className="projects-hero-copy">
-    <div className="projects-hero-kicker"><span className="projects-live-dot"/><span>FEATURED CAPSTONE</span><i/> <span>AGENTIC AI</span></div>
-    <span className="projects-hero-overline">THE BUILD LAB / REAL-WORLD ENGINEERING</span>
-    <h1>{featured.title}</h1>
-    <p>{featured.description}</p>
-    <div className="projects-hero-stack">{featured.stack.slice(0,5).map(x=><span key={x}>{x}</span>)}</div>
-    <span className="projects-hero-cta">EXPLORE THE PROJECT <ArrowUpRight size={17}/></span>
-   </div>
-   <div className="projects-hero-art" aria-hidden="true">
-    <div className="projects-hero-orbit projects-hero-orbit-one"/>
-    <div className="projects-hero-orbit projects-hero-orbit-two"/>
-    <div className="projects-hero-core"><span>⌘</span><small>AI / OPS</small></div>
-    <div className="projects-hero-panel projects-hero-panel-top"><i/> INCIDENT DETECTED <b>SEV-02</b></div>
-    <div className="projects-hero-panel projects-hero-panel-bottom"><span>RESPONSE ENGINE</span><b>ACTIVE</b><small>DETECT <i/> INVESTIGATE <i/> RESOLVE</small></div>
-    <span className="projects-hero-index">N° 001 — CAPSTONE SYSTEM</span>
-   </div>
-  </Link>:<PageIntro eyebrow="THE BUILD LAB / REAL-WORLD PROJECTS" title={<>Build systems.<br/><span className="gradient-text">Prove your skills.</span></>} desc="Move beyond isolated tutorials. Explore practical engineering briefs, understand the architecture, learn the tools, and build portfolio-ready systems one milestone at a time."/>}
+  <PageIntro eyebrow="THE BUILD LAB / REAL-WORLD PROJECTS" title={<>Build systems.<br/><span className="gradient-text">Prove your skills.</span></>} desc="Move beyond isolated tutorials. Explore practical engineering briefs, understand the architecture, learn the tools, and build portfolio-ready systems one milestone at a time."/>
+  {featured&&<Link to={`/project/${featured.id}`} className="projects-featured"><div><span>FEATURED CAPSTONE / AGENTIC AI</span><h2>{featured.title}</h2><p>{featured.description}</p><div className="stack-list">{featured.stack.slice(0,5).map(x=><span key={x}>{x}</span>)}</div><b>Explore project brief <ArrowUpRight size={16}/></b></div><div className="projects-featured-visual"><span>INCIDENT / RESPONSE</span><div>⌘</div><small>DETECT → INVESTIGATE → RESOLVE</small></div></Link>}
   <div className="projects-library-heading"><div><Eyebrow>PROJECT LIBRARY</Eyebrow><h2>Find your next build.</h2><p>Filter by domain, difficulty, or technology stack.</p></div><span>{filtered.length} PROJECTS</span></div>
   <div className="projects-controls">
    <label className="projects-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a project, tool, or skill..." aria-label="Search projects"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label>
