@@ -1310,3 +1310,20 @@ svg *,
   .project-card .card-link, .paper-card-bottom a, .blueprint-card-bottom a, .resource-card-bottom .resource-open-button,
   .project-card .card-link svg, .paper-card-bottom a svg, .blueprint-card-bottom a svg, .resource-card-bottom .resource-open-button svg { transition: none; }
 }
+
+
+/* Center and enlarge the rotating hero words */
+.nura-hero-content h1 { text-align: center; }
+.nura-type-line {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.nura-type-word {
+  width: 7ch;
+  text-align: center;
+  font-size: 1.14em;
+  line-height: 1.05;
+}
