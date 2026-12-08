@@ -1171,3 +1171,35 @@ svg *,
 :root[data-theme="light"] .blueprints-search input{color:#343954}
 @media(max-width:900px){.blueprints-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.blueprints-intro-strip{grid-template-columns:1fr}.blueprints-intro-strip>div{grid-template-columns:1fr auto;align-items:center}.blueprints-toolbar{grid-template-columns:1fr}.blueprints-grid{grid-template-columns:1fr}.blueprints-reading-note{grid-template-columns:1fr}.blueprints-reading-note>.eyebrow{grid-column:1}.blueprints-results-line span:last-child{display:none}}
+
+/* HOME OFFERINGS ECOSYSTEM */
+.offerings-section{position:relative;padding:86px 0 78px;overflow:hidden;border-block:1px solid rgba(164,174,255,.10);background:radial-gradient(ellipse at 50% 0%,rgba(105,91,230,.12),transparent 55%),linear-gradient(180deg,rgba(12,15,34,.94),rgba(8,10,25,.98))}
+.offerings-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:35px}
+.offerings-heading h2{margin:17px 0 12px;color:#f0efff;font:600 clamp(32px,4.2vw,49px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-2px}
+.offerings-heading>div>p{max-width:570px;margin:0;color:#9ba3c1;font-size:13px;line-height:1.85}
+.offerings-heading-note{display:flex;align-items:center;gap:10px;padding-bottom:5px;color:#777f9f;font:9px 'DM Mono',monospace;letter-spacing:1.2px;white-space:nowrap}
+.offerings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.offering-card{position:relative;display:flex;flex-direction:column;min-height:260px;padding:22px 23px 18px;overflow:hidden;border:1px solid rgba(153,159,226,.15);border-radius:13px;background:linear-gradient(145deg,rgba(22,26,57,.83),rgba(11,14,32,.88));text-decoration:none;transition:transform .28s,border-color .28s,box-shadow .28s}
+.offering-card:before{position:absolute;inset:0;content:"";pointer-events:none;background:radial-gradient(circle at 12% 0%,rgba(139,123,255,.13),transparent 48%);opacity:.8}
+.offering-card:hover{transform:translateY(-5px);border-color:rgba(173,158,255,.48);box-shadow:0 20px 55px rgba(0,0,0,.23),0 0 34px rgba(123,105,255,.10)}
+.offering-card-top{position:relative;display:flex;align-items:center;justify-content:space-between}
+.offering-icon{display:grid;place-items:center;width:47px;height:47px;border:1px solid rgba(164,151,255,.32);border-radius:12px;background:linear-gradient(145deg,rgba(133,116,255,.2),rgba(84,105,226,.08));color:#c9c0ff;box-shadow:inset 0 0 18px rgba(145,128,255,.08),0 0 25px rgba(119,104,255,.08)}
+.offering-icon svg{width:22px;height:22px;stroke-width:1.7}
+.offering-index{color:#70799d;font:9px 'DM Mono',monospace;letter-spacing:1px}
+.offering-count{position:relative;margin-top:20px;color:#f0edff;font:600 30px/1 'Space Grotesk',sans-serif;letter-spacing:-1.3px}
+.offering-count span{margin-left:3px;color:#9e91ff;font-size:18px}
+.offering-unit{position:relative;margin-top:6px;color:#8f96b7;font:8px 'DM Mono',monospace;letter-spacing:1.25px}
+.offering-card h3{position:relative;margin:17px 0 7px;color:#e8e9ff;font:600 17px 'Space Grotesk',sans-serif;letter-spacing:-.35px}
+.offering-card>p{position:relative;max-width:340px;margin:0 0 18px;color:#959dbb;font-size:10px;line-height:1.8}
+.offering-card-bottom{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:13px;border-top:1px solid rgba(164,174,255,.12);color:#aaa0ff}
+.offering-card-bottom span{font:8px 'DM Mono',monospace;letter-spacing:1.1px}
+.offerings-footnote{display:flex;align-items:center;gap:13px;margin-top:22px;padding:16px 19px;border:1px solid rgba(164,174,255,.11);border-radius:9px;background:rgba(19,22,47,.45)}
+.offerings-footnote>span{color:#b0a5ff;font:25px 'Space Grotesk',sans-serif}
+.offerings-footnote p{margin:0;color:#8e97b7;font-size:10px;line-height:1.7}
+:root[data-theme="light"] .offerings-section{background:linear-gradient(180deg,rgba(232,233,250,.95),rgba(245,245,253,.98))}
+:root[data-theme="light"] .offerings-heading h2,:root[data-theme="light"] .offering-card h3,:root[data-theme="light"] .offering-count{color:#252744}
+:root[data-theme="light"] .offering-card{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,240,252,.96));border-color:rgba(93,99,160,.17)}
+:root[data-theme="light"] .offering-card>p,:root[data-theme="light"] .offerings-heading>div>p{color:#646b89}
+:root[data-theme="light"] .offerings-footnote{background:rgba(255,255,255,.65)}
+@media(max-width:900px){.offerings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.offerings-section{padding:65px 0}}
+@media(max-width:600px){.offerings-grid{grid-template-columns:1fr}.offerings-heading{display:block}.offerings-heading-note{margin-top:20px}.offering-card{min-height:235px}.offerings-heading h2{letter-spacing:-1.3px}}
