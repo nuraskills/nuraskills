@@ -180,9 +180,10 @@ function roadmapTopicBranches(tech:Tech,index:number){
   left:['Tool definitions','Function calling','Agent state','Planning'],
   right:['Tool orchestration','Memory','Human approval','Tracing & evaluation']
  };
+ const unique = (items:string[]) => [...new Set(items.filter(item => item && item.toLowerCase() !== topic.toLowerCase()))];
  return {
-  left:index===0?['Prerequisites','Core terminology','Development setup']:[tech.modules[Math.max(0,index-2)],tech.modules[Math.max(0,index-1)],'Key terminology'],
-  right:[index<tech.modules.length-1?tech.modules[index+1]:'Capstone project',index<tech.modules.length-2?tech.modules[index+2]:'Applied practice','Common patterns','Hands-on exercises']
+  left:unique(index===0?['Prerequisites','Core terminology','Development setup']:index===1?[tech.modules[0],'Core terminology','Prerequisites']: [tech.modules[index-2],tech.modules[index-1],'Key terminology']),
+  right:unique([index<tech.modules.length-1?tech.modules[index+1]:'Capstone project',index<tech.modules.length-2?tech.modules[index+2]:'Applied practice','Common patterns','Hands-on exercises'])
  };
 }
 function PathDetail(){
