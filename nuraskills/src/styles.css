@@ -1275,7 +1275,7 @@ svg *,
 .project-card .card-link { width: 100%; margin-top: 22px; }
 .paper-card-bottom a,
 .blueprint-card-bottom a { flex: 0 0 auto; }
-.resource-card-bottom .resource-open-button { min-height: 38px; padding: 0 12px; }
+.resource-card-bottom .resource-open-button { width: auto; min-width: max-content; height: 40px; min-height: 40px; flex: 0 0 auto; flex-shrink: 0; white-space: nowrap; padding: 0 14px; }
 .project-card .card-link svg,
 .paper-card-bottom a svg,
 .blueprint-card-bottom a svg,
