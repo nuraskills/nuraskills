@@ -171,9 +171,37 @@ canvas { max-width: 100%; }
 .card-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; padding: 12px 0; border-block: 1px solid rgba(164,174,255,.14); color: #c2c6e0; font: 9px 'DM Mono',monospace; letter-spacing: .8px; }
 .module-preview, .stack-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .module-preview span, .stack-list span { padding: 6px 8px; border: 1px solid rgba(164,174,255,.16); border-radius: 5px; color: #aeb4d1; background: rgba(255,255,255,.025); font: 9px 'DM Mono',monospace; }
-.card-link { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 21px; padding-top: 14px; border-top: 1px solid rgba(164,174,255,.15); color: #e8e8ff; font-size: 11px; font-weight: 600; }
-.card-link svg { color: #aaa0ff; transition: transform .2s; }
-.card-link:hover svg { transform: translate(3px,-3px); }
+.tech-card .card-link {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 0 16px;
+  border: 1px solid rgba(160,145,255,.48);
+  border-radius: 9px;
+  background: linear-gradient(105deg,rgba(125,105,255,.22),rgba(91,126,255,.12));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10),0 5px 18px rgba(91,78,210,.12);
+  color: #f0edff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .1px;
+  text-decoration: none;
+  transition: background .25s,border-color .25s,box-shadow .25s,transform .25s;
+}
+.tech-card .card-link svg { flex: 0 0 auto; color: #b8aaff; transition: transform .2s; }
+.tech-card .card-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(183,169,255,.78);
+  background: linear-gradient(105deg,rgba(137,116,255,.34),rgba(104,139,255,.2));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15),0 8px 24px rgba(105,88,235,.2);
+}
+.tech-card .card-link:hover svg { transform: translate(3px,-3px); }
+.tech-card .card-link:focus-visible { outline: 2px solid #b8aaff; outline-offset: 3px; }
 
 /* Roadmap feature band */
 .roadmap-band, .why-section { position: relative; border-block: 1px solid rgba(164,174,255,.13); background: radial-gradient(ellipse at 78% 50%,rgba(95,72,185,.13),transparent 45%),linear-gradient(110deg,rgba(13,16,39,.94),rgba(8,11,27,.96)); }
