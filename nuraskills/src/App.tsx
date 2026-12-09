@@ -356,6 +356,26 @@ function roadmapTopicBranches(tech:Tech,index:number){
   right:[index<tech.modules.length-1?tech.modules[index+1]:'Capstone project',index<tech.modules.length-2?tech.modules[index+2]:'Applied practice','Common patterns','Hands-on exercises']
  };
 }
+
+function roadmapAlignedBranches(tech:Tech){
+ const modules=tech.modules;
+ const normalize=(value:string)=>value.trim().toLowerCase().replace(/\\s+/g,' ');
+ const moduleIndex=new Map(modules.map((name,index)=>[normalize(name),index]));
+ const aligned=modules.map(()=>({left:[] as string[],right:[] as string[]}));
+ modules.forEach((_,sourceIndex)=>{
+  const branches=roadmapTopicBranches(tech,sourceIndex);
+  (['left','right'] as const).forEach(side=>{
+   branches[side].forEach(label=>{
+    const targetIndex=moduleIndex.get(normalize(label));
+    const destination=targetIndex===undefined?sourceIndex:targetIndex;
+    const bucket=aligned[destination][side];
+    if(!bucket.some(existing=>normalize(existing)===normalize(label)))bucket.push(label);
+   });
+  });
+ });
+ return aligned;
+}
+
 function PathDetail(){
  const {id=''}=useParams();
  const resolvedId=id==='ai-engineer'?'ai':id==='machine-learning'?'ml':id==='cyber-security'?'cybersecurity-engineer':id;
@@ -368,6 +388,7 @@ function PathDetail(){
  const selectedLearningPath=selectedTopic?learningPathForRoadmapTopic(tech.id,selectedTopic):null;
  const selectedResources=selectedTopic?roadmapTopicResources(tech.id,selectedTopic):[];
  const projectList=projects.filter(p=>p.tech===tech.id);
+  const alignedBranches=roadmapAlignedBranches(tech);
  const selectTopic=(topic:string)=>{const index=tech.modules.indexOf(topic);if(index>=0){setSelectedIndex(index);setSelectedSubtopic(null)}else{setSelectedIndex(null);setSelectedSubtopic(topic)}};
  return <main className="page container roadmap-page roadmap-canvas-page">
   <Link to="/roadmaps" className="back-link"><ArrowLeft size={15}/> All roadmaps</Link>
@@ -382,7 +403,7 @@ function PathDetail(){
     <div className="roadmap-map-spine"/>
     {groups.map((group,gi)=><section className="roadmap-map-stage" key={group.name}>
      <div className="roadmap-map-stage-title"><span>0{gi+1}</span><div><Eyebrow>{group.name}</Eyebrow><small>{gi===0?'Build the foundations':gi===1?'Understand the essential building blocks':'Connect the system and apply your skills'}</small></div></div>
-     {group.items.map(topic=>{const index=tech.modules.indexOf(topic);const branches=roadmapTopicBranches(tech,index);return <div className={`roadmap-map-row ${index%2===0?'branch-left':'branch-right'}`} key={topic}>
+     {group.items.map(topic=>{const index=tech.modules.indexOf(topic);const branches=alignedBranches[index];return <div className={`roadmap-map-row ${index%2===0?'branch-left':'branch-right'}`} key={topic}>
       <div className="roadmap-map-branch roadmap-map-branch-left"><div className="roadmap-map-branch-box"><span>{index===0?'GET READY':'RELATED CONCEPTS'}</span><div>{branches.left.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip" title="Open detailed explanation in a new tab" aria-label={`Explore ${item} — open detailed explanation in a new tab`}>{item}<ExternalLink size={12}/></button>)}</div></div></div>
       <button className={`roadmap-map-main-node ${selectedIndex===index?'selected':''}`} onClick={()=>{setSelectedIndex(index);setSelectedSubtopic(null)}}><small>{String(index+1).padStart(2,'0')}</small><b>{topic}</b><ExternalLink size={14}/></button>
       <div className="roadmap-map-branch roadmap-map-branch-right"><div className="roadmap-map-branch-box"><span>EXPLORE NEXT</span><div>{branches.right.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip" title="Open detailed explanation in a new tab" aria-label={`Explore ${item} — open detailed explanation in a new tab`}>{item}<ExternalLink size={12}/></button>)}</div></div></div>
