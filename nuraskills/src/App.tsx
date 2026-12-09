@@ -362,20 +362,26 @@ function roadmapAlignedBranches(tech:Tech){
  const normalize=(value:string)=>value.trim().toLowerCase().replace(/\\s+/g,' ');
  const moduleIndex=new Map(modules.map((name,index)=>[normalize(name),index]));
  const aligned=modules.map(()=>({left:[] as string[],right:[] as string[]}));
+ const add=(index:number,side:'left'|'right',label:string)=>{
+  const bucket=aligned[index][side];
+  if(!bucket.some(existing=>normalize(existing)===normalize(label)))bucket.push(label);
+ };
  modules.forEach((_,sourceIndex)=>{
   const branches=roadmapTopicBranches(tech,sourceIndex);
   (['left','right'] as const).forEach(side=>{
    branches[side].forEach(label=>{
     const targetIndex=moduleIndex.get(normalize(label));
-    const destination=targetIndex===undefined?sourceIndex:targetIndex;
-    const bucket=aligned[destination][side];
-    if(!bucket.some(existing=>normalize(existing)===normalize(label)))bucket.push(label);
+    if(targetIndex===undefined){
+     add(sourceIndex,side,label);
+    }else{
+     const targetSide: 'left'|'right'=targetIndex%2===0?'left':'right';
+     add(targetIndex,targetSide,label);
+    }
    });
   });
  });
  return aligned;
 }
-
 function PathDetail(){
  const {id=''}=useParams();
  const resolvedId=id==='ai-engineer'?'ai':id==='machine-learning'?'ml':id==='cyber-security'?'cybersecurity-engineer':id;
