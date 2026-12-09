@@ -45,6 +45,10 @@ function Home(){
  {title:'Curated Resources',count:resources.length.toString().padStart(2,'0'),unit:'TRUSTED RESOURCES',description:'Find official documentation, courses, tutorials and practical references in one place.',to:'/resources',icon:'resources',index:'06'}
  ];
  return <><main><section className="hero container nuraskills-hero">
+  <video className="hero-video" autoPlay muted loop playsInline preload="metadata" tabIndex={-1} aria-hidden="true">
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4" type="video/mp4" />
+  </video>
+  <div className="hero-video-shade" aria-hidden="true" />
   <div className="hero-grid" />
   <div className="nura-hero-content">
     <Eyebrow>THE NEXT GENERATION OF ENGINEERING</Eyebrow>
