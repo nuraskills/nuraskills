@@ -158,6 +158,7 @@ function LearningPaths(){
  const [working,setWorking]=useState('');
  const [error,setError]=useState('');
  const loc=useLocation();
+ const nav=useNavigate();
  useEffect(()=>{let alive=true;(async()=>{
   setBusy(true);setError('');
   // Fetch all journeys and their module links in one relational request.
@@ -197,7 +198,24 @@ function LearningPaths(){
  })().catch((e)=>{if(alive){setError(e instanceof Error?e.message:'Unable to load the shared curriculum.');setBusy(false)}});return()=>{alive=false}},[user]);
  useEffect(()=>{const id=new URLSearchParams(loc.search).get('path');if(!id)return;const target=document.getElementById('learning-path-'+id);if(target)target.scrollIntoView({behavior:'smooth',block:'center'});},[loc.search]);
  const filtered=allGuidedLearningPaths.filter(p=>(p.title+' '+p.category+' '+p.description+' '+p.phases.flatMap(phase=>phase.topics).join(' ')).toLowerCase().includes(query.toLowerCase().trim()));
- async function enroll(slug:string){if(!user){window.location.hash='#/account';return}const path=remotePaths[slug];if(!path)return;setWorking(slug);setError('');const {error:e}=await supabase.from('learning_path_enrollments').upsert({user_id:user.id,learning_path_id:path.id,status:'in_progress'},{onConflict:'user_id,learning_path_id'});if(e)setError(e.message);else setEnrolled(old=>old.includes(path.id)?old:[...old,path.id]);setWorking('')}
+ async function enroll(slug:string){
+  if(!user){window.location.hash='#/account';return}
+  const path=remotePaths[slug];if(!path)return;
+  setWorking(slug);setError('');
+  try{
+   const {error:e}=await supabase.from('learning_path_enrollments').upsert(
+    {user_id:user.id,learning_path_id:path.id,status:'in_progress'},
+    {onConflict:'user_id,learning_path_id'}
+   );
+   if(e)throw e;
+   setEnrolled(old=>old.includes(path.id)?old:[...old,path.id]);
+   // Enrol and Continue both take the student straight to the first unfinished module.
+   const nextItem=path.items.find(item=>item.status!=='completed')||path.items[0];
+   if(nextItem)nav(topicLink(nextItem.source_key));
+   else nav('/roadmaps/'+slug);
+  }catch(e){setError(e instanceof Error?e.message:'Could not enrol in this journey. Please try again.')}
+  finally{setWorking('')}
+ }
  function topicLink(key:string){const parts=key.split(':');if(parts.length!==3||parts[0]!=='topic')return '/roadmaps';const id=parts[1],index=Number(parts[2]);return '/topic/'+canonicalPathId(id)+'/'+index}
  return <main className="page container learning-paths-page">
   <PageIntro eyebrow="GUIDED LEARNING JOURNEYS" title={<>A clear route from<br/><span className="gradient-text">curiosity to capability.</span></>} desc="Learning Paths turn broad goals into step-by-step plans. Follow a structured sequence of foundations, focused practice, milestones, and a capstone project—so you always know what to learn next and why it matters."/>
