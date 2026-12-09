@@ -1650,3 +1650,46 @@ svg *,
 .roadmap-map-chip{display:inline-flex;align-items:center;gap:6px}
 .roadmap-map-chip svg{flex:0 0 auto;color:#b6aaff;opacity:.9}
 @media(max-width:600px){.roadmap-explore-instruction{margin:20px 0;padding:13px}.roadmap-explore-instruction p{font-size:11px}.roadmap-explore-instruction small{font-size:8px}}
+
+
+/* Luminous roadmap threads linking each core topic to its related concepts. */
+.roadmap-map-row:before,
+.roadmap-map-row:after{
+  top:calc(50% - 13px);
+  height:26px;
+  border:1px solid transparent;
+  border-top:1px solid rgba(126,174,255,.78);
+  border-radius:55% 55% 0 0;
+  background:linear-gradient(90deg,rgba(103,190,255,.12),rgba(169,155,255,.8),rgba(103,190,255,.12)) top/100% 1px no-repeat;
+  box-shadow:0 -2px 10px rgba(127,151,255,.12);
+  opacity:.95;
+}
+.roadmap-map-row:before{transform:translateY(0) rotate(-3deg);transform-origin:right center}
+.roadmap-map-row:after{transform:translateY(0) rotate(3deg);transform-origin:left center}
+.roadmap-map-branch:after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:6px;height:6px;
+  margin-top:-3px;
+  border-radius:50%;
+  background:#9fcaff;
+  box-shadow:0 0 8px rgba(119,173,255,.9),0 0 16px rgba(169,155,255,.55);
+}
+.roadmap-map-branch-left:after{right:-3px}
+.roadmap-map-branch-right:after{left:-3px}
+.roadmap-map-main-node:before{
+  content:"";
+  position:absolute;
+  left:50%;bottom:-7px;
+  width:5px;height:5px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:#b9adff;
+  box-shadow:0 0 9px rgba(169,155,255,.9);
+}
+@media(max-width:700px){
+ .roadmap-map-row:before,.roadmap-map-row:after{display:none}
+ .roadmap-map-branch:after{display:none}
+ .roadmap-map-main-node:before{display:none}
+}
