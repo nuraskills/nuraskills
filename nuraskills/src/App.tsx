@@ -160,21 +160,41 @@ function LearningPaths(){
  const loc=useLocation();
  useEffect(()=>{let alive=true;(async()=>{
   setBusy(true);setError('');
-  const {data:paths,error:pathError}=await supabase.from('learning_paths').select('id,slug').eq('is_published',true);
+  // Fetch all journeys and their module links in one relational request.
+  // Avoid 100+ sequential requests and giant .in(...) filters that can
+  // trigger proxy request-size protection at the API gateway.
+  const {data:paths,error:pathError}=await supabase
+   .from('learning_paths')
+   .select('id,slug,learning_path_items(id,sequence,curriculum_nodes(id,title,source_key,node_type))')
+   .eq('is_published',true)
+   .order('title');
   if(pathError){if(alive){setError(pathError.message);setBusy(false)}return}
   const map:Record<string,{id:string;items:{id:string;title:string;source_key:string;node_type:string;status:string;progress_percent:number}[]}>={};
-  for(const path of paths||[]){
-   const {data:items,error:itemError}=await supabase.from('learning_path_items').select('id,sequence,curriculum_nodes(id,title,source_key,node_type)').eq('learning_path_id',path.id).order('sequence');
-   if(itemError){if(alive)setError(itemError.message);continue}
-   map[path.slug]={id:path.id,items:(items||[]).map((x:any)=>({id:x.curriculum_nodes.id,title:x.curriculum_nodes.title,source_key:x.curriculum_nodes.source_key,node_type:x.curriculum_nodes.node_type,status:'not_started',progress_percent:0}))};
+  for(const path of (paths||[]) as any[]){
+   const ordered=[...(path.learning_path_items||[])].sort((a:any,b:any)=>a.sequence-b.sequence);
+   map[path.slug]={id:path.id,items:ordered.filter((x:any)=>x.curriculum_nodes).map((x:any)=>({
+    id:x.curriculum_nodes.id,title:x.curriculum_nodes.title,source_key:x.curriculum_nodes.source_key,
+    node_type:x.curriculum_nodes.node_type,status:'not_started',progress_percent:0
+   }))};
   }
   let enrolledIds:string[]=[];
-  if(user){const {data:enrollments,error:enrollError}=await supabase.from('learning_path_enrollments').select('learning_path_id').eq('user_id',user.id);if(enrollError){if(alive)setError(enrollError.message)}enrolledIds=(enrollments||[]).map(x=>x.learning_path_id);
-   const nodeIds=Object.values(map).flatMap(p=>p.items.map(i=>i.id));
-   if(nodeIds.length){const {data:progress,error:progressError}=await supabase.from('user_learning_progress').select('curriculum_node_id,status,progress_percent').eq('user_id',user.id).in('curriculum_node_id',nodeIds);if(progressError){if(alive)setError(progressError.message)}else for(const row of progress||[])for(const p of Object.values(map)){const item=p.items.find(i=>i.id===row.curriculum_node_id);if(item){item.status=row.status;item.progress_percent=row.progress_percent}}}
+  if(user){
+   const {data:enrollments,error:enrollError}=await supabase.from('learning_path_enrollments').select('learning_path_id').eq('user_id',user.id);
+   if(enrollError){if(alive)setError(enrollError.message)}
+   enrolledIds=(enrollments||[]).map(x=>x.learning_path_id);
+   // Read this student's progress once, then merge only modules on these journeys.
+   const {data:progress,error:progressError}=await supabase.from('user_learning_progress').select('curriculum_node_id,status,progress_percent').eq('user_id',user.id);
+   if(progressError){if(alive)setError(progressError.message)}
+   else{
+    const progressByNode=new Map((progress||[]).map(row=>[row.curriculum_node_id,row]));
+    for(const p of Object.values(map))for(const item of p.items){
+     const row=progressByNode.get(item.id);
+     if(row){item.status=row.status;item.progress_percent=row.progress_percent}
+    }
+   }
   }
   if(alive){setRemotePaths(map);setEnrolled(enrolledIds);setBusy(false)}
- })();return()=>{alive=false}},[user]);
+ })().catch((e)=>{if(alive){setError(e instanceof Error?e.message:'Unable to load the shared curriculum.');setBusy(false)}});return()=>{alive=false}},[user]);
  useEffect(()=>{const id=new URLSearchParams(loc.search).get('path');if(!id)return;const target=document.getElementById('learning-path-'+id);if(target)target.scrollIntoView({behavior:'smooth',block:'center'});},[loc.search]);
  const filtered=allGuidedLearningPaths.filter(p=>(p.title+' '+p.category+' '+p.description+' '+p.phases.flatMap(phase=>phase.topics).join(' ')).toLowerCase().includes(query.toLowerCase().trim()));
  async function enroll(slug:string){if(!user){window.location.hash='#/account';return}const path=remotePaths[slug];if(!path)return;setWorking(slug);setError('');const {error:e}=await supabase.from('learning_path_enrollments').upsert({user_id:user.id,learning_path_id:path.id,status:'in_progress'},{onConflict:'user_id,learning_path_id'});if(e)setError(e.message);else setEnrolled(old=>old.includes(path.id)?old:[...old,path.id]);setWorking('')}
