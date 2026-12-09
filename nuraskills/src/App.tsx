@@ -132,28 +132,53 @@ const guidedLearningPaths = [
  ]}
 ];
 function LearningPaths(){
+ const {user}=useAuth();
  const [query,setQuery]=useState('');
+ const [remotePaths,setRemotePaths]=useState<Record<string,{id:string;items:{id:string;title:string;source_key:string;node_type:string;status:string;progress_percent:number}[]}>>({});
+ const [enrolled,setEnrolled]=useState<string[]>([]);
+ const [busy,setBusy]=useState(true);
+ const [working,setWorking]=useState('');
+ const [error,setError]=useState('');
  const loc=useLocation();
+ useEffect(()=>{let alive=true;(async()=>{
+  setBusy(true);setError('');
+  const {data:paths,error:pathError}=await supabase.from('learning_paths').select('id,slug').eq('is_published',true);
+  if(pathError){if(alive){setError(pathError.message);setBusy(false)}return}
+  const map:Record<string,{id:string;items:{id:string;title:string;source_key:string;node_type:string;status:string;progress_percent:number}[]}>={};
+  for(const path of paths||[]){
+   const {data:items,error:itemError}=await supabase.from('learning_path_items').select('id,sequence,curriculum_nodes(id,title,source_key,node_type)').eq('learning_path_id',path.id).order('sequence');
+   if(itemError){if(alive)setError(itemError.message);continue}
+   map[path.slug]={id:path.id,items:(items||[]).map((x:any)=>({id:x.curriculum_nodes.id,title:x.curriculum_nodes.title,source_key:x.curriculum_nodes.source_key,node_type:x.curriculum_nodes.node_type,status:'not_started',progress_percent:0}))};
+  }
+  let enrolledIds:string[]=[];
+  if(user){const {data:enrollments,error:enrollError}=await supabase.from('learning_path_enrollments').select('learning_path_id').eq('user_id',user.id);if(enrollError){if(alive)setError(enrollError.message)}enrolledIds=(enrollments||[]).map(x=>x.learning_path_id);
+   const nodeIds=Object.values(map).flatMap(p=>p.items.map(i=>i.id));
+   if(nodeIds.length){const {data:progress,error:progressError}=await supabase.from('user_learning_progress').select('curriculum_node_id,status,progress_percent').eq('user_id',user.id).in('curriculum_node_id',nodeIds);if(progressError){if(alive)setError(progressError.message)}else for(const row of progress||[])for(const p of Object.values(map)){const item=p.items.find(i=>i.id===row.curriculum_node_id);if(item){item.status=row.status;item.progress_percent=row.progress_percent}}}
+  }
+  if(alive){setRemotePaths(map);setEnrolled(enrolledIds);setBusy(false)}
+ })();return()=>{alive=false}},[user]);
  useEffect(()=>{const id=new URLSearchParams(loc.search).get('path');if(!id)return;const target=document.getElementById('learning-path-'+id);if(target)target.scrollIntoView({behavior:'smooth',block:'center'});},[loc.search]);
  const filtered=guidedLearningPaths.filter(p=>(p.title+' '+p.category+' '+p.description+' '+p.phases.flatMap(phase=>phase.topics).join(' ')).toLowerCase().includes(query.toLowerCase().trim()));
+ async function enroll(slug:string){if(!user){window.location.hash='#/account';return}const path=remotePaths[slug];if(!path)return;setWorking(slug);setError('');const {error:e}=await supabase.from('learning_path_enrollments').upsert({user_id:user.id,learning_path_id:path.id,status:'in_progress'},{onConflict:'user_id,learning_path_id'});if(e)setError(e.message);else setEnrolled(old=>old.includes(path.id)?old:[...old,path.id]);setWorking('')}
+ function topicLink(key:string){const parts=key.split(':');if(parts.length!==3||parts[0]!=='topic')return '/roadmaps';const id=parts[1],index=Number(parts[2]);return '/topic/'+canonicalPathId(id)+'/'+index}
  return <main className="page container learning-paths-page">
   <PageIntro eyebrow="GUIDED LEARNING JOURNEYS" title={<>A clear route from<br/><span className="gradient-text">curiosity to capability.</span></>} desc="Learning Paths turn broad goals into step-by-step plans. Follow a structured sequence of foundations, focused practice, milestones, and a capstone project—so you always know what to learn next and why it matters."/>
-  <div className="learning-paths-intro-grid">
-   <div><span className="learning-paths-kicker">HOW IT WORKS</span><h2>Learn with direction.<br/><span className="gradient-text">Build with purpose.</span></h2><p>Choose a destination, work through each phase in order, complete the deliverables, and use the linked roadmaps to explore every topic in more depth.</p></div>
-   <div className="learning-paths-principles"><div><b>01 / SEQUENCE</b><span>Topics arranged in a deliberate learning order.</span></div><div><b>02 / PRACTICE</b><span>Every phase ends with something you can build.</span></div><div><b>03 / PROGRESS</b><span>Milestones and capstones make progress tangible.</span></div></div>
-  </div>
+  <div className="learning-paths-intro-grid"><div><span className="learning-paths-kicker">HOW IT WORKS</span><h2>Learn with direction.<br/><span className="gradient-text">Build with purpose.</span></h2><p>Choose a destination, work through each phase in order, complete the deliverables, and use the linked roadmaps to explore every topic in more depth.</p></div><div className="learning-paths-principles"><div><b>01 / SEQUENCE</b><span>Topics arranged in a deliberate learning order.</span></div><div><b>02 / PRACTICE</b><span>Every phase ends with something you can build.</span></div><div><b>03 / PROGRESS</b><span>Milestones and capstones make progress tangible.</span></div></div></div>
   <div className="learning-paths-toolbar"><label className="paths-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search learning paths, roles, or skills..." aria-label="Search learning paths"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label><span>{filtered.length} GUIDED JOURNEYS</span></div>
-  <div className="guided-path-grid">{filtered.map((path,index)=><motion.article id={`learning-path-${path.id}`} className="guided-path-card" key={path.id} initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{delay:index*.04,duration:.45}}>
-   <div className="guided-path-card-top"><span>{path.category}</span><span>{String(index+1).padStart(2,'0')}</span></div>
-   <h2>{path.title}</h2><p className="guided-path-description">{path.description}</p>
+  {error&&<p className="account-error" role="alert">{error}</p>}
+  {busy&&<p className="muted">Loading your shared curriculum…</p>}
+  <div className="guided-path-grid">{filtered.map((path,index)=>{const remote=remotePaths[path.id],items=remote?.items||[],done=items.filter(x=>x.status==='completed').length;return <motion.article id={'learning-path-'+path.id} className="guided-path-card" key={path.id} initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{delay:index*.04,duration:.45}}>
+   <div className="guided-path-card-top"><span>{path.category}</span><span>{String(index+1).padStart(2,'0')}</span></div><h2>{path.title}</h2><p className="guided-path-description">{path.description}</p>
    <div className="guided-path-meta"><span><b>{path.duration}</b> ESTIMATED</span><span><b>{path.commitment}</b> COMMITMENT</span><span><b>{path.level}</b> LEVEL</span></div>
    <div className="guided-path-outcome"><span>YOUR DESTINATION</span><p>{path.outcome}</p></div>
+   {user&&remote&&<div className="guided-path-cloud-progress"><span>{done} / {items.length} linked topics completed</span><div className="progress-track"><i style={{width:(items.length?done/items.length*100:0)+'%'}}/></div></div>}
    <details className="guided-path-details"><summary>Explore the step-by-step curriculum <ChevronDown size={16}/></summary>
     <div className="guided-path-phases">{path.phases.map((phase,i)=><section className="guided-phase" key={phase.name}><div className="guided-phase-number">{String(i+1).padStart(2,'0')}</div><div className="guided-phase-content"><span className="guided-phase-weeks">{phase.weeks}</span><h3>{phase.name}</h3><p>{phase.focus}</p><b>Topics to cover</b><ul>{phase.topics.map(topic=><li key={topic}>{topic}</li>)}</ul><div className="guided-phase-deliverable"><b>Milestone</b><p>{phase.deliverable}</p></div></div></section>)}</div>
+    {items.length>0&&<div className="guided-path-linked-items"><b>SHARED ROADMAP CURRICULUM</b>{items.map(item=><Link key={item.id} to={topicLink(item.source_key)} className="guided-path-linked-item"><span>{item.status==='completed'?'✓':item.status==='in_progress'?'◌':'○'}</span><span>{item.title}<small>{item.status.replace('_',' ')} · {item.progress_percent}%</small></span><ArrowUpRight size={14}/></Link>)}</div>}
    </details>
-   <div className="guided-path-actions"><Link to={path.roadmap?'/roadmaps/'+path.roadmap:'/roadmaps'} className="button button-small">Open related roadmap <ArrowUpRight size={14}/></Link></div>
-  </motion.article>)}</div>
-  {filtered.length===0&&<div className="empty-state">No learning paths match that search. Try a role such as AI Engineer or Cloud Engineer.</div>}
+   <div className="guided-path-actions">{remote&&user?<button className="button button-small" disabled={working===path.id} onClick={()=>void enroll(path.id)}>{enrolled.includes(remote.id)?'Continue learning':'Enroll in path'} <ArrowUpRight size={14}/></button>:<button className="button button-small" disabled={!remote||busy||working===path.id} onClick={()=>void enroll(path.id)}>{user?'Start learning':'Sign in to track progress'} <ArrowUpRight size={14}/></button>}<Link to={path.roadmap?'/roadmaps/'+path.roadmap:'/roadmaps'} className="text-link">Open related roadmap</Link></div>
+  </motion.article>})}</div>
+  {filtered.length===0&&<div className="empty-state">No learning paths match that search. Try another role or skill.</div>}
   <div className="learning-paths-note"><GraduationCap size={22}/><p><b>Use the two together.</b> Learning Paths provide the guided sequence and milestones. Roadmaps provide the detailed topic maps and reference material for each technology.</p><Link to="/roadmaps">Explore Roadmaps <ArrowUpRight size={15}/></Link></div>
  </main>
 }
