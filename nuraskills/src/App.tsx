@@ -129,7 +129,7 @@ const guidedLearningPaths = [
 ];
 function LearningPaths(){
  const [query,setQuery]=useState('');
- const filtered=guidedLearningPaths.filter(p=>(p.title+' '+p.category+' '+p.description+' '+p.topics?.join(' ')).toLowerCase().includes(query.toLowerCase().trim()));
+ const filtered=guidedLearningPaths.filter(p=>(p.title+' '+p.category+' '+p.description+' '+p.phases.flatMap(phase=>phase.topics).join(' ')).toLowerCase().includes(query.toLowerCase().trim()));
  return <main className="page container learning-paths-page">
   <PageIntro eyebrow="GUIDED LEARNING JOURNEYS" title={<>A clear route from<br/><span className="gradient-text">curiosity to capability.</span></>} desc="Learning Paths turn broad goals into step-by-step plans. Follow a structured sequence of foundations, focused practice, milestones, and a capstone project—so you always know what to learn next and why it matters."/>
   <div className="learning-paths-intro-grid">
