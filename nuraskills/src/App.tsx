@@ -375,6 +375,7 @@ function PathDetail(){
    <div className="roadmap-heading-main"><span className="roadmap-mark">{tech.icon}</span><div><Eyebrow>{tech.tag} / ENGINEERING ROADMAP</Eyebrow><h1>{tech.name}<span className="gradient-text">.</span></h1><p>{tech.description}</p></div></div>
    <div className="roadmap-heading-meta"><span>{tech.level.toUpperCase()}</span><span>{tech.modules.length} TOPICS</span><span>LEARNING MAP</span></div>
   </header>
+  <div className="roadmap-explore-instruction"><div className="roadmap-explore-instruction-icon"><MousePointerClick size={18}/></div><div><b>HOW TO EXPLORE THIS ROADMAP</b><p>Select any topic or subtopic to open its detailed learning experience in a new tab.</p><small>TOPICS · SUBTOPICS · EXPLANATIONS · EXAMPLES · EXERCISES · RESOURCES</small></div></div>
   <div className="roadmap-canvas-intro"><div><Eyebrow>INTERACTIVE LEARNING MAP</Eyebrow><h2>Explore how the concepts <span className="gradient-text">connect.</span></h2><p>Follow the central route from foundations to advanced practice. Select any concept to open its explanation and hand-picked learning resources.</p></div><div className="roadmap-map-legend"><span><i className="legend-main"/> Core topic</span><span><i className="legend-branch"/> Related concept</span><span><i className="legend-resource"/> Resources in topic panel</span></div></div>
   <div className="roadmap-map-layout">
    <div className="roadmap-map-canvas">
@@ -382,9 +383,9 @@ function PathDetail(){
     {groups.map((group,gi)=><section className="roadmap-map-stage" key={group.name}>
      <div className="roadmap-map-stage-title"><span>0{gi+1}</span><div><Eyebrow>{group.name}</Eyebrow><small>{gi===0?'Build the foundations':gi===1?'Understand the essential building blocks':'Connect the system and apply your skills'}</small></div></div>
      {group.items.map(topic=>{const index=tech.modules.indexOf(topic);const branches=roadmapTopicBranches(tech,index);return <div className={`roadmap-map-row ${index%2===0?'branch-left':'branch-right'}`} key={topic}>
-      <div className="roadmap-map-branch roadmap-map-branch-left"><div className="roadmap-map-branch-box"><span>{index===0?'GET READY':'RELATED CONCEPTS'}</span><div>{branches.left.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip">{item}</button>)}</div></div></div>
-      <button className={`roadmap-map-main-node ${selectedIndex===index?'selected':''}`} onClick={()=>{setSelectedIndex(index);setSelectedSubtopic(null)}}><small>{String(index+1).padStart(2,'0')}</small><b>{topic}</b><ArrowUpRight size={14}/></button>
-      <div className="roadmap-map-branch roadmap-map-branch-right"><div className="roadmap-map-branch-box"><span>EXPLORE NEXT</span><div>{branches.right.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip">{item}</button>)}</div></div></div>
+      <div className="roadmap-map-branch roadmap-map-branch-left"><div className="roadmap-map-branch-box"><span>{index===0?'GET READY':'RELATED CONCEPTS'}</span><div>{branches.left.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip" title="Open detailed explanation in a new tab" aria-label={`Explore ${item} — open detailed explanation in a new tab`}>{item}<ExternalLink size={12}/></button>)}</div></div></div>
+      <button className={`roadmap-map-main-node ${selectedIndex===index?'selected':''}`} onClick={()=>{setSelectedIndex(index);setSelectedSubtopic(null)}}><small>{String(index+1).padStart(2,'0')}</small><b>{topic}</b><ExternalLink size={14}/></button>
+      <div className="roadmap-map-branch roadmap-map-branch-right"><div className="roadmap-map-branch-box"><span>EXPLORE NEXT</span><div>{branches.right.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip" title="Open detailed explanation in a new tab" aria-label={`Explore ${item} — open detailed explanation in a new tab`}>{item}<ExternalLink size={12}/></button>)}</div></div></div>
      </div>})}
     </section>)}
     <div className="roadmap-map-end">END OF CORE ROADMAP <span>↓</span> BUILD A PROJECT</div>
