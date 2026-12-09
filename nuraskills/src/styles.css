@@ -1635,3 +1635,18 @@ svg *,
 .roadmap-learning-path-link small{font-size:10px;line-height:1.5;color:#929bb8}
 .roadmap-learning-path-link>svg{flex:0 0 auto;color:var(--violet,#a99bff)}
 .roadmap-learning-path-link:hover b{color:var(--violet,#a99bff)}
+
+
+/* Roadmap discovery guidance and clear affordances for interactive nodes. */
+.roadmap-explore-instruction{display:flex;align-items:flex-start;gap:13px;margin:26px 0 30px;padding:15px 18px;border:1px solid rgba(169,155,255,.24);border-radius:10px;background:linear-gradient(110deg,rgba(105,88,205,.13),rgba(50,76,139,.08));}
+.roadmap-explore-instruction-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(169,155,255,.3);border-radius:8px;background:rgba(169,155,255,.1);color:#b9adff}
+.roadmap-explore-instruction b{display:block;margin:1px 0 5px;color:#c4baff;font-size:10px;letter-spacing:1.25px}
+.roadmap-explore-instruction p{margin:0 0 6px;color:#d9dced;font-size:12px;line-height:1.7}
+.roadmap-explore-instruction small{color:#8993b4;font-size:9px;letter-spacing:.75px;line-height:1.6}
+.roadmap-map-main-node,.roadmap-map-chip{cursor:pointer}
+.roadmap-map-main-node{position:relative}
+.roadmap-map-main-node:hover,.roadmap-map-chip:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.roadmap-map-main-node:focus-visible,.roadmap-map-chip:focus-visible{outline:2px solid #b9adff;outline-offset:3px}
+.roadmap-map-chip{display:inline-flex;align-items:center;gap:6px}
+.roadmap-map-chip svg{flex:0 0 auto;color:#b6aaff;opacity:.9}
+@media(max-width:600px){.roadmap-explore-instruction{margin:20px 0;padding:13px}.roadmap-explore-instruction p{font-size:11px}.roadmap-explore-instruction small{font-size:8px}}
