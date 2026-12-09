@@ -187,18 +187,18 @@ function Paths(){
  const [query,setQuery]=useState('');
  const [kind,setKind]=useState('ALL');
  const [category,setCategory]=useState('ALL');
- const kinds=[['ALL','All paths'],['ROLE','Role-based'],['SKILL','Skill-based'],['BEGINNER','For beginners'],['PRACTICE','Best practices']];
+ const kinds=[['ALL','All Maps'],['ROLE','Role-based'],['SKILL','Skill-based'],['BEGINNER','For beginners'],['PRACTICE','Best practices']];
  const categories=Array.from(new Set(technologies.map(t=>t.category).filter(Boolean))) as string[];
  const filtered=technologies.filter(t=>(kind==='ALL'||t.kind===kind)&&(category==='ALL'||t.category===category)&&(!query.trim()||(t.name+' '+t.description+' '+t.tag+' '+t.modules.join(' ')).toLowerCase().includes(query.toLowerCase().trim())));
  return <main className="page container">
-  <PageIntro eyebrow="THE KNOWLEDGE UNIVERSE" title={<>Find your<br/><span className="gradient-text">next direction.</span></>} desc="Explore role-based roadmaps, individual technologies, beginner guides and engineering practices. Choose a path and build your skills step by step."/>
+  <PageIntro eyebrow="THE KNOWLEDGE UNIVERSE" title={<>Find your<br/><span className="gradient-text">next direction.</span></>} desc="Explore role-based roadmaps, individual technologies, beginner guides and engineering practices. Choose a roadmap and build your skills step by step."/>
   <div className="paths-toolbar">
    <label className="paths-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search roadmaps, technologies and skills..." aria-label="Search roadmaps"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label>
    <label className="paths-category"><span>CATEGORY</span><select value={category} onChange={e=>setCategory(e.target.value)}><option value="ALL">All categories</option>{categories.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
   </div>
-  <div className="paths-kind-tabs" role="tablist" aria-label="Roadmap type">{kinds.map(([value,label])=><button key={value} className={kind===value?'active':''} onClick={()=>setKind(value)}>{label}<span>{value==='ALL'?technologies.length:technologies.filter(t=>t.kind===value).length}</span></button>)}</div>
-  <div className="paths-results-head"><span>{filtered.length} LEARNING PATHS</span><span>CURATED FOR YOUR NEXT STEP</span></div>
-  {filtered.length>0?<div className="tech-grid page-tech-grid">{filtered.map((t,i)=><TechCard tech={t} index={i} key={t.id}/>)}</div>:<div className="empty-state">No paths match your search. Try another keyword or clear the filters.<button className="text-link" onClick={()=>{setQuery('');setKind('ALL');setCategory('ALL')}}>Clear filters</button></div>}
+  <div className="paths-kind-tabs" role="tablist" aria-label="Roadmap filters">{kinds.map(([value,label])=><button key={value} className={kind===value?'active':''} onClick={()=>setKind(value)}>{label}<span>{value==='ALL'?technologies.length:technologies.filter(t=>t.kind===value).length}</span></button>)}</div>
+  <div className="paths-results-head"><span>{filtered.length} ROADMAPS</span><span>CURATED FOR YOUR NEXT STEP</span></div>
+  {filtered.length>0?<div className="tech-grid page-tech-grid">{filtered.map((t,i)=><TechCard tech={t} index={i} key={t.id}/>)}</div>:<div className="empty-state">No roadmaps match your search. Try another keyword or clear the filters.<button className="text-link" onClick={()=>{setQuery('');setKind('ALL');setCategory('ALL')}}>Clear filters</button></div>}
  </main>
 }
 function PageIntro({eyebrow,title,desc}:{eyebrow:string;title:ReactNode;desc:string}){return <div className="page-intro"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{desc}</p></div>}
