@@ -129,6 +129,8 @@ const guidedLearningPaths = [
 ];
 function LearningPaths(){
  const [query,setQuery]=useState('');
+ const loc=useLocation();
+ useEffect(()=>{const id=new URLSearchParams(loc.search).get('path');if(!id)return;const target=document.getElementById('learning-path-'+id);if(target)target.scrollIntoView({behavior:'smooth',block:'center'});},[loc.search]);
  const filtered=guidedLearningPaths.filter(p=>(p.title+' '+p.category+' '+p.description+' '+p.phases.flatMap(phase=>phase.topics).join(' ')).toLowerCase().includes(query.toLowerCase().trim()));
  return <main className="page container learning-paths-page">
   <PageIntro eyebrow="GUIDED LEARNING JOURNEYS" title={<>A clear route from<br/><span className="gradient-text">curiosity to capability.</span></>} desc="Learning Paths turn broad goals into step-by-step plans. Follow a structured sequence of foundations, focused practice, milestones, and a capstone project—so you always know what to learn next and why it matters."/>
@@ -137,7 +139,7 @@ function LearningPaths(){
    <div className="learning-paths-principles"><div><b>01 / SEQUENCE</b><span>Topics arranged in a deliberate learning order.</span></div><div><b>02 / PRACTICE</b><span>Every phase ends with something you can build.</span></div><div><b>03 / PROGRESS</b><span>Milestones and capstones make progress tangible.</span></div></div>
   </div>
   <div className="learning-paths-toolbar"><label className="paths-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search learning paths, roles, or skills..." aria-label="Search learning paths"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label><span>{filtered.length} GUIDED JOURNEYS</span></div>
-  <div className="guided-path-grid">{filtered.map((path,index)=><motion.article className="guided-path-card" key={path.id} initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{delay:index*.04,duration:.45}}>
+  <div className="guided-path-grid">{filtered.map((path,index)=><motion.article id={`learning-path-${path.id}`} className="guided-path-card" key={path.id} initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{delay:index*.04,duration:.45}}>
    <div className="guided-path-card-top"><span>{path.category}</span><span>{String(index+1).padStart(2,'0')}</span></div>
    <h2>{path.title}</h2><p className="guided-path-description">{path.description}</p>
    <div className="guided-path-meta"><span><b>{path.duration}</b> ESTIMATED</span><span><b>{path.commitment}</b> COMMITMENT</span><span><b>{path.level}</b> LEVEL</span></div>
@@ -172,6 +174,20 @@ function Paths(){
 }
 function PageIntro({eyebrow,title,desc}:{eyebrow:string;title:ReactNode;desc:string}){return <div className="page-intro"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{desc}</p></div>}
 type RoadmapResource={kind:string;title:string;url:string;note?:string};
+function learningPathForRoadmapTopic(techId:string,topic:string):RoadmapResource|null{
+ const pathByTech:Record<string,{id:string;title:string}>={
+  ai:{id:'ai-engineer',title:'AI Engineer Learning Path'},
+  ml:{id:'machine-learning-engineer',title:'Machine Learning Engineer Learning Path'},
+  cloud:{id:'cloud-devops-engineer',title:'Cloud & DevOps Engineer Learning Path'},
+  'devops-engineer':{id:'cloud-devops-engineer',title:'Cloud & DevOps Engineer Learning Path'},
+  kubernetes:{id:'kubernetes-platform-engineer',title:'Kubernetes Platform Engineer Learning Path'},
+  'backend-developer':{id:'backend-developer',title:'Backend Developer Learning Path'},
+  linux:{id:'linux-systems-engineer',title:'Linux & Systems Engineer Learning Path'}
+ };
+ const match=pathByTech[techId];
+ if(!match)return null;
+ return {kind:'LEARNING PATH',title:match.title,url:`#/learning-paths?path=${match.id}`,note:`Guided, step-by-step journey related to ${topic}`};
+}
 function roadmapTopicResources(techId:string,topic:string):RoadmapResource[]{
  const key=topic.toLowerCase();
  if(techId==='ai'&&key.includes('context engineering'))return [
@@ -262,7 +278,7 @@ function PathDetail(){
  if(!tech)return <NotFound/>;
  const groups=[{name:'FOUNDATIONS',items:tech.modules.slice(0,Math.ceil(tech.modules.length/3))},{name:'CORE KNOWLEDGE',items:tech.modules.slice(Math.ceil(tech.modules.length/3),Math.ceil(tech.modules.length*2/3))},{name:'ADVANCED PRACTICE',items:tech.modules.slice(Math.ceil(tech.modules.length*2/3))}];
  const selectedTopic=selectedIndex===null?selectedSubtopic:tech.modules[selectedIndex];
- const selectedResources=selectedTopic?roadmapTopicResources(tech.id,selectedTopic):[];
+ const selectedResources=selectedTopic?[...(learningPathForRoadmapTopic(tech.id,selectedTopic)?[learningPathForRoadmapTopic(tech.id,selectedTopic)!]:[]),...roadmapTopicResources(tech.id,selectedTopic)]:[];
  const projectList=projects.filter(p=>p.tech===tech.id);
  const selectTopic=(topic:string)=>{const index=tech.modules.indexOf(topic);if(index>=0){setSelectedIndex(index);setSelectedSubtopic(null)}else{setSelectedIndex(null);setSelectedSubtopic(topic)}};
  return <main className="page container roadmap-page roadmap-canvas-page">
