@@ -1722,3 +1722,45 @@ svg *,
   .roadmap-map-row{align-items:stretch}
   .roadmap-map-branch{align-self:stretch}
 }
+
+
+/* Center each branch's complete subtopic stack against its core roadmap topic. */
+.roadmap-map-row{
+  align-items:stretch;
+}
+.roadmap-map-branch{
+  align-self:stretch;
+  display:flex;
+  align-items:stretch;
+}
+.roadmap-map-branch-box{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  justify-content:flex-start;
+  min-height:100%;
+}
+.roadmap-map-branch-box>div{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  justify-content:center;
+  align-items:stretch;
+  gap:6px;
+}
+.roadmap-map-chip{
+  flex:0 0 auto;
+  min-height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.roadmap-map-main-node{
+  align-self:center;
+  margin-block:auto;
+}
+@media(max-width:700px){
+  .roadmap-map-branch-box>div{justify-content:center}
+  .roadmap-map-chip{min-height:32px}
+}
