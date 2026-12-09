@@ -1693,3 +1693,32 @@ svg *,
  .roadmap-map-branch:after{display:none}
  .roadmap-map-main-node:before{display:none}
 }
+
+
+/* Keep every core topic centered on the same horizontal axis as its branch groups. */
+.roadmap-map-row{
+  align-items:center;
+}
+.roadmap-map-branch{
+  align-self:center;
+  align-items:center;
+}
+.roadmap-map-branch-box{
+  height:auto;
+  min-height:0;
+  justify-content:center;
+}
+.roadmap-map-main-node{
+  align-self:center;
+  margin:0;
+}
+.roadmap-map-row:before,
+.roadmap-map-row:after{
+  top:50%;
+  transform:none;
+  border-top:1px solid rgba(126,174,255,.72);
+}
+@media(max-width:700px){
+  .roadmap-map-row{align-items:stretch}
+  .roadmap-map-branch{align-self:stretch}
+}
