@@ -1513,39 +1513,3 @@ svg *,
     linear-gradient(90deg, rgba(5,7,19,.30), rgba(5,7,19,.015) 50%, rgba(5,7,19,.30)),
     linear-gradient(180deg, rgba(5,7,19,.04), rgba(5,7,19,.04) 55%, rgba(7,9,20,.72) 100%) !important;
 }
-
-
-/* Luminous glow for BUILD and the rotating Skills / Systems / Future headline */
-.hero.nuraskills-hero .nura-hero-static {
-  color: #fff !important;
-  text-shadow:
-    0 0 3px rgba(255,255,255,.95),
-    0 0 14px rgba(190,181,255,.72),
-    0 0 34px rgba(139,125,255,.52),
-    0 0 72px rgba(92,111,255,.28) !important;
-  animation: nuraBuildGlow 3.6s ease-in-out infinite alternate;
-}
-.hero.nuraskills-hero .nura-type-word {
-  color: #d9d2ff;
-  text-shadow:
-    0 0 4px rgba(255,255,255,.95),
-    0 0 12px rgba(187,177,255,.95),
-    0 0 26px rgba(145,132,255,.9),
-    0 0 48px rgba(111,121,255,.68),
-    0 0 82px rgba(111,121,255,.38);
-  filter: drop-shadow(0 0 10px rgba(173,160,255,.72))
-          drop-shadow(0 0 28px rgba(116,126,255,.52));
-  animation: nuraWordGlow 2.8s ease-in-out infinite alternate;
-}
-@keyframes nuraBuildGlow {
-  from { text-shadow: 0 0 3px rgba(255,255,255,.8), 0 0 12px rgba(190,181,255,.55), 0 0 28px rgba(139,125,255,.38), 0 0 54px rgba(92,111,255,.18); }
-  to { text-shadow: 0 0 5px #fff, 0 0 18px rgba(211,204,255,.95), 0 0 42px rgba(153,139,255,.72), 0 0 88px rgba(92,111,255,.42); }
-}
-@keyframes nuraWordGlow {
-  from { filter: drop-shadow(0 0 7px rgba(173,160,255,.55)) drop-shadow(0 0 18px rgba(116,126,255,.36)); }
-  to { filter: drop-shadow(0 0 14px rgba(220,214,255,.95)) drop-shadow(0 0 34px rgba(116,126,255,.72)) drop-shadow(0 0 58px rgba(116,126,255,.35)); }
-}
-@media(prefers-reduced-motion:reduce) {
-  .hero.nuraskills-hero .nura-hero-static,
-  .hero.nuraskills-hero .nura-type-word { animation: none !important; }
-}
