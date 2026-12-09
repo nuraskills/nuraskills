@@ -131,6 +131,24 @@ const guidedLearningPaths = [
   {name:'Operations capstone',weeks:'Weeks 10–12',focus:'Combine administration skills into a repeatable operational workflow.',topics:['Incident diagnosis and recovery','Service reliability and documentation','Capstone validation and handover'],deliverable:'Capstone: hardened Linux server with monitoring checks, recovery steps, and an administrator runbook.'}
  ]}
 ];
+
+const learningPathSlugOverrides:Record<string,string>={
+ ai:'ai-engineer',ml:'machine-learning-engineer',cloud:'cloud-devops-engineer',
+ kubernetes:'kubernetes-platform-engineer',linux:'linux-systems-engineer',git:'git-workflow-engineer'
+};
+const allGuidedLearningPaths=technologies.map((tech)=>{
+ const dbSlug=learningPathSlugOverrides[tech.id]||tech.id;
+ const curated=guidedLearningPaths.find(p=>p.roadmap===tech.id);
+ const modules=tech.modules;
+ const chunkSize=Math.max(3,Math.ceil(modules.length/4));
+ const phases=Array.from({length:Math.ceil(modules.length/chunkSize)},(_,i)=>{
+  const topics=modules.slice(i*chunkSize,(i+1)*chunkSize);
+  const start=i*chunkSize+1,end=i*chunkSize+topics.length;
+  return {name:['Foundations','Core concepts','Applied engineering','Production and mastery'][i]||'Advanced practice',weeks:`Modules ${start}–${end}`,focus:`Build practical understanding of ${tech.name} through these roadmap modules, then apply the ideas in a realistic engineering task.`,topics,deliverable:`Complete the ${topics.length} modules in this stage, document key decisions, and demonstrate the skills in a small working exercise.`};
+ });
+ return {id:dbSlug,roadmap:tech.id,title:curated?.title||tech.name,category:tech.category||tech.tag,level:tech.level||'Beginner to Advanced',duration:curated?.duration||`${Math.max(2,Math.ceil(modules.length*1.2))} weeks`,commitment:curated?.commitment||'5–8 hours / week',description:curated?.description||tech.description,outcome:curated?.outcome||`A practical ${tech.name} portfolio project demonstrating the complete roadmap curriculum.`,phases:curated?.phases||phases};
+});
+
 function LearningPaths(){
  const {user}=useAuth();
  const [query,setQuery]=useState('');
@@ -158,13 +176,13 @@ function LearningPaths(){
   if(alive){setRemotePaths(map);setEnrolled(enrolledIds);setBusy(false)}
  })();return()=>{alive=false}},[user]);
  useEffect(()=>{const id=new URLSearchParams(loc.search).get('path');if(!id)return;const target=document.getElementById('learning-path-'+id);if(target)target.scrollIntoView({behavior:'smooth',block:'center'});},[loc.search]);
- const filtered=guidedLearningPaths.filter(p=>(p.title+' '+p.category+' '+p.description+' '+p.phases.flatMap(phase=>phase.topics).join(' ')).toLowerCase().includes(query.toLowerCase().trim()));
+ const filtered=allGuidedLearningPaths.filter(p=>(p.title+' '+p.category+' '+p.description+' '+p.phases.flatMap(phase=>phase.topics).join(' ')).toLowerCase().includes(query.toLowerCase().trim()));
  async function enroll(slug:string){if(!user){window.location.hash='#/account';return}const path=remotePaths[slug];if(!path)return;setWorking(slug);setError('');const {error:e}=await supabase.from('learning_path_enrollments').upsert({user_id:user.id,learning_path_id:path.id,status:'in_progress'},{onConflict:'user_id,learning_path_id'});if(e)setError(e.message);else setEnrolled(old=>old.includes(path.id)?old:[...old,path.id]);setWorking('')}
  function topicLink(key:string){const parts=key.split(':');if(parts.length!==3||parts[0]!=='topic')return '/roadmaps';const id=parts[1],index=Number(parts[2]);return '/topic/'+canonicalPathId(id)+'/'+index}
  return <main className="page container learning-paths-page">
   <PageIntro eyebrow="GUIDED LEARNING JOURNEYS" title={<>A clear route from<br/><span className="gradient-text">curiosity to capability.</span></>} desc="Learning Paths turn broad goals into step-by-step plans. Follow a structured sequence of foundations, focused practice, milestones, and a capstone project—so you always know what to learn next and why it matters."/>
   <div className="learning-paths-intro-grid"><div><span className="learning-paths-kicker">HOW IT WORKS</span><h2>Learn with direction.<br/><span className="gradient-text">Build with purpose.</span></h2><p>Choose a destination, work through each phase in order, complete the deliverables, and use the linked roadmaps to explore every topic in more depth.</p></div><div className="learning-paths-principles"><div><b>01 / SEQUENCE</b><span>Topics arranged in a deliberate learning order.</span></div><div><b>02 / PRACTICE</b><span>Every phase ends with something you can build.</span></div><div><b>03 / PROGRESS</b><span>Milestones and capstones make progress tangible.</span></div></div></div>
-  <div className="learning-paths-toolbar"><label className="paths-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search learning paths, roles, or skills..." aria-label="Search learning paths"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label><span>{filtered.length} GUIDED JOURNEYS</span></div>
+  <div className="learning-paths-toolbar"><label className="paths-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search guided journeys, roles, or skills..." aria-label="Search guided journeys"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label><span>{filtered.length} / {allGuidedLearningPaths.length} GUIDED JOURNEYS</span></div>
   {error&&<p className="account-error" role="alert">{error}</p>}
   {busy&&<p className="muted">Loading your shared curriculum…</p>}
   <div className="guided-path-grid">{filtered.map((path,index)=>{const remote=remotePaths[path.id],items=remote?.items||[],done=items.filter(x=>x.status==='completed').length;return <motion.article id={'learning-path-'+path.id} className="guided-path-card" key={path.id} initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{delay:index*.04,duration:.45}}>
@@ -178,7 +196,7 @@ function LearningPaths(){
    </details>
    <div className="guided-path-actions">{remote&&user?<button className="button button-small" disabled={working===path.id} onClick={()=>void enroll(path.id)}>{enrolled.includes(remote.id)?'Continue learning':'Enroll in path'} <ArrowUpRight size={14}/></button>:<button className="button button-small" disabled={!remote||busy||working===path.id} onClick={()=>void enroll(path.id)}>{user?'Start learning':'Sign in to track progress'} <ArrowUpRight size={14}/></button>}<Link to={path.roadmap?'/roadmaps/'+path.roadmap:'/roadmaps'} className="text-link">Open related roadmap</Link></div>
   </motion.article>})}</div>
-  {filtered.length===0&&<div className="empty-state">No learning paths match that search. Try another role or skill.</div>}
+  {filtered.length===0&&<div className="empty-state">No guided journeys match that search. Try another role or skill.</div>}
   <div className="learning-paths-note"><GraduationCap size={22}/><p><b>Use the two together.</b> Learning Paths provide the guided sequence and milestones. Roadmaps provide the detailed topic maps and reference material for each technology.</p><Link to="/roadmaps">Explore Roadmaps <ArrowUpRight size={15}/></Link></div>
  </main>
 }
