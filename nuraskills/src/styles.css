@@ -1513,3 +1513,43 @@ svg *,
     linear-gradient(90deg, rgba(5,7,19,.30), rgba(5,7,19,.015) 50%, rgba(5,7,19,.30)),
     linear-gradient(180deg, rgba(5,7,19,.04), rgba(5,7,19,.04) 55%, rgba(7,9,20,.72) 100%) !important;
 }
+
+
+/* Separate the technology chips from the bottom scroll/footer labels */
+.hero.nuraskills-hero > .nura-hero-content {
+  margin: auto auto 76px !important;
+}
+.hero.nuraskills-hero > .hero-bottom {
+  position: absolute !important;
+  z-index: 3 !important;
+  right: max(28px, calc((100vw - var(--max)) / 2)) !important;
+  bottom: 22px !important;
+  left: max(28px, calc((100vw - var(--max)) / 2)) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: auto;
+  margin: 0 !important;
+  transform: none !important;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.hero.nuraskills-hero .hero-tech {
+  margin-bottom: 0;
+}
+@media(max-width:760px) {
+  .hero.nuraskills-hero > .nura-hero-content {
+    margin: auto auto 68px !important;
+  }
+  .hero.nuraskills-hero > .hero-bottom {
+    right: 20px !important;
+    left: 20px !important;
+    bottom: 18px !important;
+    justify-content: center;
+    text-align: center;
+  }
+  .hero.nuraskills-hero > .hero-bottom span:last-child {
+    display: none;
+  }
+}
