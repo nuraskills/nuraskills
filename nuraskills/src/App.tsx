@@ -158,7 +158,7 @@ function LearningPaths(){
  const [working,setWorking]=useState('');
  const [error,setError]=useState('');
  const loc=useLocation();
- const nav=useNavigate();
+ const focusedPathId=new URLSearchParams(loc.search).get('path');
  useEffect(()=>{let alive=true;(async()=>{
   setBusy(true);setError('');
   // Fetch all journeys and their module links in one relational request.
@@ -197,9 +197,15 @@ function LearningPaths(){
   if(alive){setRemotePaths(map);setEnrolled(enrolledIds);setBusy(false)}
  })().catch((e)=>{if(alive){setError(e instanceof Error?e.message:'Unable to load the shared curriculum.');setBusy(false)}});return()=>{alive=false}},[user]);
  useEffect(()=>{const id=new URLSearchParams(loc.search).get('path');if(!id)return;const target=document.getElementById('learning-path-'+id);if(target)target.scrollIntoView({behavior:'smooth',block:'center'});},[loc.search]);
- const filtered=allGuidedLearningPaths.filter(p=>(p.title+' '+p.category+' '+p.description+' '+p.phases.flatMap(phase=>phase.topics).join(' ')).toLowerCase().includes(query.toLowerCase().trim()));
+ const filtered=allGuidedLearningPaths.filter(p=>(!focusedPathId||p.id===focusedPathId)&&(p.title+' '+p.category+' '+p.description+' '+p.phases.flatMap(phase=>phase.topics).join(' ')).toLowerCase().includes(query.toLowerCase().trim()));
+ function openJourneyTab(slug:string){
+  const url=window.location.origin+window.location.pathname+'#/learning-paths?path='+encodeURIComponent(slug)+'&curriculum=1';
+  return window.open(url,'_blank','noopener,noreferrer');
+ }
  async function enroll(slug:string){
-  if(!user){window.location.hash='#/account';return}
+  // Open synchronously from the click so browser popup blockers allow the new tab.
+  openJourneyTab(slug);
+  if(!user){setError('Please sign in to enrol and save your learning progress.');return}
   const path=remotePaths[slug];if(!path)return;
   setWorking(slug);setError('');
   try{
@@ -209,10 +215,6 @@ function LearningPaths(){
    );
    if(e)throw e;
    setEnrolled(old=>old.includes(path.id)?old:[...old,path.id]);
-   // Enrol and Continue both take the student straight to the first unfinished module.
-   const nextItem=path.items.find(item=>item.status!=='completed')||path.items[0];
-   if(nextItem)nav(topicLink(nextItem.source_key));
-   else nav('/roadmaps/'+slug);
   }catch(e){setError(e instanceof Error?e.message:'Could not enrol in this journey. Please try again.')}
   finally{setWorking('')}
  }
@@ -228,11 +230,11 @@ function LearningPaths(){
    <div className="guided-path-meta"><span><b>{path.duration}</b> ESTIMATED</span><span><b>{path.commitment}</b> COMMITMENT</span><span><b>{path.level}</b> LEVEL</span></div>
    <div className="guided-path-outcome"><span>YOUR DESTINATION</span><p>{path.outcome}</p></div>
    {user&&remote&&<div className="guided-path-cloud-progress"><span>{done} / {items.length} modules completed</span><div className="progress-track"><i style={{width:(items.length?done/items.length*100:0)+'%'}}/></div></div>}
-   <details className="guided-path-details"><summary>Explore the step-by-step curriculum <ChevronDown size={16}/></summary>
+   <details className="guided-path-details" open={focusedPathId===path.id}><summary>Explore the step-by-step curriculum <ChevronDown size={16}/></summary>
     <div className="guided-path-phases">{path.phases.map((phase,i)=><section className="guided-phase" key={phase.name}><div className="guided-phase-number">{String(i+1).padStart(2,'0')}</div><div className="guided-phase-content"><span className="guided-phase-weeks">{phase.weeks}</span><h3>{phase.name}</h3><p>{phase.focus}</p><b>Focus areas</b><ul>{phase.topics.map(topic=><li key={topic}>{topic}</li>)}</ul><div className="guided-phase-deliverable"><b>Milestone</b><p>{phase.deliverable}</p></div></div></section>)}</div>
     {items.length>0&&<div className="guided-path-linked-items"><b>ROADMAP MODULES · {items.length}</b>{items.map(item=><Link key={item.id} to={topicLink(item.source_key)} className="guided-path-linked-item"><span>{item.status==='completed'?'✓':item.status==='in_progress'?'◌':'○'}</span><span>{item.title}<small>{item.status.replace('_',' ')} · {item.progress_percent}%</small></span><ArrowUpRight size={14}/></Link>)}</div>}
    </details>
-   <div className="guided-path-actions">{remote&&user?<button className="button button-small" disabled={working===path.id} onClick={()=>void enroll(path.id)}>{enrolled.includes(remote.id)?'Continue learning':'Enroll in path'} <ArrowUpRight size={14}/></button>:<button className="button button-small" disabled={!remote||busy||working===path.id} onClick={()=>void enroll(path.id)}>{user?'Start learning':'Sign in to track progress'} <ArrowUpRight size={14}/></button>}<Link to={path.roadmap?'/roadmaps/'+path.roadmap:'/roadmaps'} className="text-link">Open related roadmap</Link></div>
+   <div className="guided-path-actions">{remote&&user?<button className="button button-small" disabled={working===path.id} onClick={()=>void enroll(path.id)}>{enrolled.includes(remote.id)?'Continue Learning':'Enroll in Path'} <ArrowUpRight size={14}/></button>:<button className="button button-small" disabled={!remote||busy||working===path.id} onClick={()=>void enroll(path.id)}>{user?'Start Learning':'Sign in to track progress'} <ArrowUpRight size={14}/></button>}<Link to={path.roadmap?'/roadmaps/'+path.roadmap:'/roadmaps'} className="text-link">Open related roadmap</Link></div>
   </motion.article>})}</div>
   {filtered.length===0&&<div className="empty-state">No guided journeys match that search. Try another role or skill.</div>}
   <div className="learning-paths-note"><GraduationCap size={22}/><p><b>Use the two together.</b> Learning Paths provide the guided sequence and milestones. Roadmaps provide the detailed topic maps and reference material for each technology.</p><Link to="/roadmaps">Explore Roadmaps <ArrowUpRight size={15}/></Link></div>
