@@ -2,7 +2,7 @@ import { VortexTypewriter } from './VortexCanvas';
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence, type MotionStyle } from 'framer-motion';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Cloud, Command, Cpu, ExternalLink, Github, Layers, Menu, Moon, Search, Sun, Terminal, X, Zap, GraduationCap, Code2, FileText, DraftingCompass, LibraryBig } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Cloud, Command, Cpu, ExternalLink, MousePointerClick, Github, Layers, Menu, Moon, Search, Sun, Terminal, X, Zap, GraduationCap, Code2, FileText, DraftingCompass, LibraryBig } from 'lucide-react';
 import { technologies, projects, resources, stageFor, type Tech, type Project } from './data/content';
 import { AuthPage, DashboardPage } from './auth/AccountPages';
 import { useAuth } from './auth/AuthContext';
