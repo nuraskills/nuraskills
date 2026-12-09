@@ -37,7 +37,7 @@ function OfferingIcon({type}:{type:string}){
 function Home(){
  const moduleCount=technologies.reduce((sum,t)=>sum+t.modules.length,0);
  const offerings=[
- {title:'Learning Paths',count:technologies.length.toString().padStart(2,'0'),unit:'STRUCTURED PATHS',description:'Clear, progressive roadmaps from first principles to advanced engineering.',to:'/roadmaps',icon:'paths',index:'01'},
+ {title:'Roadmaps',count:technologies.length.toString().padStart(2,'0'),unit:'STRUCTURED ROADMAPS',description:'Clear, progressive roadmaps from first principles to advanced engineering.',to:'/roadmaps',icon:'paths',index:'01'},
  {title:'Learning Modules',count:moduleCount.toLocaleString('en-IN'),unit:'TOPICS TO MASTER',description:'Focused concepts, skills and milestones organized into a practical learning journey.',to:'/roadmaps',icon:'modules',index:'02'},
  {title:'Hands-on Projects',count:projects.length.toString().padStart(2,'0'),unit:'BUILD EXPERIENCES',description:'Turn ideas into working software through guided, real-world engineering projects.',to:'/projects',icon:'projects',index:'03'},
  {title:'Research Papers',count:researchPapers.length.toString().padStart(2,'0'),unit:'RESEARCH REFERENCES',description:'Explore foundational and influential research shaping modern technology.',to:'/papers',icon:'papers',index:'04'},
