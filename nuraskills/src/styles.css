@@ -1991,3 +1991,14 @@ svg *,
 .guided-path-grid:has(> .guided-path-card:only-child)>.guided-path-card{
  width:100%;
 }
+
+
+.guided-path-linked-item{width:100%;font:inherit;text-align:left;cursor:pointer}
+.guided-path-linked-item.active{border-color:rgba(169,155,255,.72);background:rgba(120,110,220,.16);box-shadow:0 0 0 1px rgba(169,155,255,.12),0 8px 24px rgba(90,75,180,.12)}
+.learning-path-topic-detail{margin:34px 0 8px;padding:clamp(18px,3vw,30px);border:1px solid rgba(169,155,255,.24);border-radius:18px;background:linear-gradient(145deg,rgba(22,25,54,.72),rgba(9,11,27,.82));scroll-margin-top:110px}
+.learning-path-topic-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}
+.learning-path-topic-heading h2{margin:7px 0 0;font-size:clamp(22px,3vw,30px)}
+.topic-inline-detail{min-width:0}
+.topic-inline-detail .topic-hero{margin:0 0 24px;padding:0}
+.topic-inline-detail .topic-layout{margin:0}
+@media(max-width:600px){.learning-path-topic-heading{align-items:flex-start;flex-direction:column}.learning-path-topic-heading>.button{align-self:flex-start}}
