@@ -413,7 +413,6 @@ function PathDetail(){
   observer.observe(canvas);
   return()=>{observer.disconnect();if(timer!==undefined)window.clearTimeout(timer)};
  },[tech?.id]);
- const stopRoadmapDemo=()=>{demoStoppedRef.current=true;setDemoActive(false)};
  if(!tech)return <NotFound/>;
  const groups=[{name:'FOUNDATIONS',items:tech.modules.slice(0,Math.ceil(tech.modules.length/3))},{name:'CORE KNOWLEDGE',items:tech.modules.slice(Math.ceil(tech.modules.length/3),Math.ceil(tech.modules.length*2/3))},{name:'ADVANCED PRACTICE',items:tech.modules.slice(Math.ceil(tech.modules.length*2/3))}];
  const selectedTopic=selectedIndex===null?selectedSubtopic:tech.modules[selectedIndex];
@@ -430,9 +429,9 @@ function PathDetail(){
   </header>
   <div className="roadmap-canvas-intro"><div><Eyebrow>INTERACTIVE LEARNING MAP</Eyebrow><h2>Explore how the concepts <span className="gradient-text">connect.</span></h2><p>Follow the central route from foundations to advanced practice. Select any concept to open its explanation and hand-picked learning resources.</p></div><div className="roadmap-map-legend"><span><i className="legend-main"/> Core topic</span><span><i className="legend-branch"/> Related concept</span><span><i className="legend-resource"/> Resources in topic panel</span></div></div>
   <div className="roadmap-map-layout">
-   <div className="roadmap-map-canvas" ref={roadmapCanvasRef} onPointerMove={stopRoadmapDemo} onPointerDown={stopRoadmapDemo} onKeyDown={stopRoadmapDemo}>
+   <div className="roadmap-map-canvas" ref={roadmapCanvasRef}>
     <div className="roadmap-map-spine"/>
-    {demoActive&&demoPosition&&<div className="roadmap-demo-cursor" aria-hidden="true" onAnimationEnd={event=>{if(event.target===event.currentTarget)setDemoActive(false)}} style={{
+    {demoActive&&demoPosition&&<div className="roadmap-demo-cursor" aria-hidden="true" style={{
      "--demo-start-x":demoPosition.startX+"px","--demo-start-y":demoPosition.startY+"px",
      "--demo-topic-x":demoPosition.topicX+"px","--demo-topic-y":demoPosition.topicY+"px",
      "--demo-subtopic-x":demoPosition.subtopicX+"px","--demo-subtopic-y":demoPosition.subtopicY+"px"
