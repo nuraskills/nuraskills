@@ -1764,3 +1764,111 @@ svg *,
   .roadmap-map-branch-box>div{justify-content:center}
   .roadmap-map-chip{min-height:32px}
 }
+
+
+/* ==========================================
+   NURASKILLS — GUIDED ROADMAP CURSOR
+   Interactive onboarding demonstration
+   ========================================== */
+
+.roadmap-map-canvas {
+  position: relative;
+}
+
+.roadmap-demo-cursor {
+  position: absolute;
+  z-index: 30;
+  left: var(--demo-start-x);
+  top: var(--demo-start-y);
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(169,155,255,.9)) drop-shadow(0 0 13px rgba(119,157,255,.65));
+  animation: roadmapDemoMove 4.8s cubic-bezier(.45,0,.2,1) forwards;
+}
+
+.roadmap-demo-cursor svg {
+  display: block;
+  fill: rgba(169,155,255,.28);
+  stroke: #fff;
+  stroke-width: 1.7;
+}
+
+@keyframes roadmapDemoMove {
+  0% { opacity: 0; transform: translate3d(0,0,0) scale(1); }
+  8% { opacity: 1; }
+  30%, 40% {
+    transform: translate3d(calc(var(--demo-topic-x) - var(--demo-start-x)),calc(var(--demo-topic-y) - var(--demo-start-y)),0) scale(1);
+  }
+  35% {
+    transform: translate3d(calc(var(--demo-topic-x) - var(--demo-start-x)),calc(var(--demo-topic-y) - var(--demo-start-y)),0) scale(.78);
+  }
+  66%, 76%, 100% {
+    transform: translate3d(calc(var(--demo-subtopic-x) - var(--demo-start-x)),calc(var(--demo-subtopic-y) - var(--demo-start-y)),0) scale(1);
+  }
+  71% {
+    transform: translate3d(calc(var(--demo-subtopic-x) - var(--demo-start-x)),calc(var(--demo-subtopic-y) - var(--demo-start-y)),0) scale(.78);
+  }
+  100% { opacity: 0; }
+}
+
+.roadmap-map-main-node.demo-topic-target {
+  animation: roadmapDemoTopicGlow 4.8s ease both;
+}
+
+@keyframes roadmapDemoTopicGlow {
+  0%, 24%, 52%, 100% { filter: none; }
+  30%, 43% {
+    filter: brightness(1.35);
+    border-color: #d4caff;
+    box-shadow: 0 0 0 4px rgba(9,13,31,.95),0 0 18px rgba(169,155,255,.7),0 0 40px rgba(119,157,255,.35);
+    transform: translateY(-2px) scale(1.025);
+  }
+}
+
+.roadmap-map-chip.demo-subtopic-target {
+  position: relative;
+  animation: roadmapDemoSubtopicGlow 4.8s ease both;
+}
+
+@keyframes roadmapDemoSubtopicGlow {
+  0%, 59%, 100% { filter: none; }
+  66%, 84% {
+    border-color: #c7baff;
+    background: rgba(128,112,222,.32);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(169,155,255,.4),0 0 24px rgba(119,157,255,.18);
+    transform: translateY(-2px) scale(1.04);
+  }
+}
+
+.roadmap-demo-click-wave {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  left: -1px;
+  top: -1px;
+  border: 1px solid rgba(203,190,255,.85);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.roadmap-demo-click-wave-topic { animation: roadmapDemoRipple .8s ease-out 1.7s both; }
+.roadmap-demo-click-wave-subtopic { animation: roadmapDemoRipple .8s ease-out 3.45s both; }
+
+@keyframes roadmapDemoRipple {
+  0% { opacity: .9; transform: scale(.35); }
+  100% { opacity: 0; transform: scale(2.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-demo-cursor,
+  .roadmap-demo-click-wave,
+  .demo-topic-target,
+  .demo-subtopic-target {
+    animation: none !important;
+    display: none !important;
+  }
+}
