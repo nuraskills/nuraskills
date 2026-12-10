@@ -1982,3 +1982,12 @@ svg *,
  .guided-path-curriculum-layout{grid-template-columns:1fr}
  .guided-path-curriculum-layout>.guided-path-linked-items{position:static;max-height:440px;grid-template-columns:1fr}
 }
+
+
+/* A single focused learning path should use the full available content width. */
+.guided-path-grid:has(> .guided-path-card:only-child){
+ grid-template-columns:minmax(0,1fr);
+}
+.guided-path-grid:has(> .guided-path-card:only-child)>.guided-path-card{
+ width:100%;
+}
