@@ -389,30 +389,87 @@ function PathDetail(){
  const [selectedIndex,setSelectedIndex]=useState<number|null>(null);
  const [selectedSubtopic,setSelectedSubtopic]=useState<string|null>(null);
  const roadmapCanvasRef=useRef<HTMLDivElement>(null);
- const firstTopicRef=useRef<HTMLButtonElement>(null);
- const firstSubtopicRef=useRef<HTMLButtonElement>(null);
- const demoStoppedRef=useRef(false);
+ const roadmapCursorRef=useRef<HTMLDivElement>(null);
  const [demoActive,setDemoActive]=useState(false);
- const [demoPosition,setDemoPosition]=useState<{startX:number;startY:number;topicX:number;topicY:number;subtopicX:number;subtopicY:number}|null>(null);
+
+ // Start the guided cursor when the roadmap first comes into view.
  useEffect(()=>{
   const canvas=roadmapCanvasRef.current;
-  if(!canvas||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(hover: none)').matches)return;
-  let timer:number|undefined;
+  if(!canvas||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const observer=new IntersectionObserver(entries=>{
-   if(!entries.some(entry=>entry.isIntersecting))return;
-   observer.disconnect();
-   timer=window.setTimeout(()=>{
-    if(demoStoppedRef.current)return;
-    const topic=firstTopicRef.current,subtopic=firstSubtopicRef.current;
-    if(!topic||!subtopic)return;
-    const canvasRect=canvas.getBoundingClientRect(),topicRect=topic.getBoundingClientRect(),subtopicRect=subtopic.getBoundingClientRect();
-    setDemoPosition({startX:22,startY:28,topicX:topicRect.left+topicRect.width/2-canvasRect.left,topicY:topicRect.top+topicRect.height/2-canvasRect.top,subtopicX:subtopicRect.left+subtopicRect.width/2-canvasRect.left,subtopicY:subtopicRect.top+subtopicRect.height/2-canvasRect.top});
+   if(entries.some(entry=>entry.isIntersecting)){
     setDemoActive(true);
-   },700);
-  },{threshold:0.15});
+    observer.disconnect();
+   }
+  },{threshold:0.08});
   observer.observe(canvas);
-  return()=>{observer.disconnect();if(timer!==undefined)window.clearTimeout(timer)};
+  return()=>observer.disconnect();
  },[tech?.id]);
+
+ // Repeatedly guide the cursor through multiple topics and their subtopics.
+ useEffect(()=>{
+  const canvas=roadmapCanvasRef.current;
+  const cursor=roadmapCursorRef.current;
+  if(!demoActive||!canvas||!cursor)return;
+  const rows=Array.from(canvas.querySelectorAll<HTMLElement>('.roadmap-map-row'));
+  const targets:{element:HTMLElement;x:number;y:number}[]=[];
+  const measureTargets=()=>{
+   const canvasRect=canvas.getBoundingClientRect();
+   rows.forEach(row=>{
+    const topic=row.querySelector<HTMLElement>('.roadmap-map-main-node');
+    if(topic){
+     const rect=topic.getBoundingClientRect();
+     targets.push({element:topic,x:rect.left+rect.width/2-canvasRect.left-16,y:rect.top+rect.height/2-canvasRect.top-16});
+    }
+    row.querySelectorAll<HTMLElement>('.roadmap-map-chip').forEach(chip=>{
+     const rect=chip.getBoundingClientRect();
+     targets.push({element:chip,x:rect.left+rect.width/2-canvasRect.left-16,y:rect.top+rect.height/2-canvasRect.top-16});
+    });
+   });
+  };
+  measureTargets();
+  if(!targets.length)return;
+  let targetIndex=0;
+  let phaseStart=performance.now();
+  let frame=0;
+  let previous:HTMLElement|null=null;
+  const moveDuration=850;
+  const pauseDuration=420;
+  const tick=(now:number)=>{
+   const target=targets[targetIndex];
+   const elapsed=now-phaseStart;
+   const progress=Math.min(elapsed/moveDuration,1);
+   const ease=progress<0.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
+   const fromX=Number(cursor.dataset.fromX||22);
+   const fromY=Number(cursor.dataset.fromY||28);
+   cursor.style.left=(fromX+(target.x-fromX)*ease)+'px';
+   cursor.style.top=(fromY+(target.y-fromY)*ease)+'px';
+   cursor.style.transform=elapsed>=moveDuration&&elapsed<moveDuration+pauseDuration?'scale(.78)':'scale(1)';
+   if(elapsed>=moveDuration){
+    if(previous!==target.element){
+     previous?.classList.remove('demo-topic-target','demo-subtopic-target');
+     target.element.classList.add(target.element.classList.contains('roadmap-map-main-node')?'demo-topic-target':'demo-subtopic-target');
+     previous=target.element;
+    }
+    if(elapsed>=moveDuration+pauseDuration){
+     cursor.dataset.fromX=String(target.x);
+     cursor.dataset.fromY=String(target.y);
+     targetIndex=(targetIndex+1)%targets.length;
+     phaseStart=now;
+    }
+   }
+   frame=window.requestAnimationFrame(tick);
+  };
+  cursor.dataset.fromX='22';
+  cursor.dataset.fromY='28';
+  frame=window.requestAnimationFrame(tick);
+  return()=>{
+   window.cancelAnimationFrame(frame);
+   previous?.classList.remove('demo-topic-target','demo-subtopic-target');
+   delete cursor.dataset.fromX;
+   delete cursor.dataset.fromY;
+  };
+ },[demoActive,tech?.id]);
  if(!tech)return <NotFound/>;
  const groups=[{name:'FOUNDATIONS',items:tech.modules.slice(0,Math.ceil(tech.modules.length/3))},{name:'CORE KNOWLEDGE',items:tech.modules.slice(Math.ceil(tech.modules.length/3),Math.ceil(tech.modules.length*2/3))},{name:'ADVANCED PRACTICE',items:tech.modules.slice(Math.ceil(tech.modules.length*2/3))}];
  const selectedTopic=selectedIndex===null?selectedSubtopic:tech.modules[selectedIndex];
@@ -431,11 +488,7 @@ function PathDetail(){
   <div className="roadmap-map-layout">
    <div className="roadmap-map-canvas" ref={roadmapCanvasRef}>
     <div className="roadmap-map-spine"/>
-    {demoActive&&demoPosition&&<div className="roadmap-demo-cursor" aria-hidden="true" style={{
-     "--demo-start-x":demoPosition.startX+"px","--demo-start-y":demoPosition.startY+"px",
-     "--demo-topic-x":demoPosition.topicX+"px","--demo-topic-y":demoPosition.topicY+"px",
-     "--demo-subtopic-x":demoPosition.subtopicX+"px","--demo-subtopic-y":demoPosition.subtopicY+"px"
-    } as CSSProperties}><MousePointerClick size={30}/><span className="roadmap-demo-click-wave roadmap-demo-click-wave-topic"/><span className="roadmap-demo-click-wave roadmap-demo-click-wave-subtopic"/></div>}
+    {demoActive&&demoPosition&&<div ref={roadmapCursorRef} className="roadmap-demo-cursor" aria-hidden="true"><MousePointerClick size={30}/><span className="roadmap-demo-cursor-ripple"/></div>}
     {groups.map((group,gi)=><section className="roadmap-map-stage" key={group.name}>
      <div className="roadmap-map-stage-title"><span>0{gi+1}</span><div><Eyebrow>{group.name}</Eyebrow><small>{gi===0?'Build the foundations':gi===1?'Understand the essential building blocks':'Connect the system and apply your skills'}</small></div></div>
      {group.items.map(topic=>{const index=tech.modules.indexOf(topic);const branches=alignedBranches[index];return <div className={`roadmap-map-row ${index%2===0?'branch-left':'branch-right'}`} key={topic}>
