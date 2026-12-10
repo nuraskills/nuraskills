@@ -1,5 +1,5 @@
 import { VortexTypewriter } from './VortexCanvas';
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence, type MotionStyle } from 'framer-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Cloud, Command, Cpu, ExternalLink, MousePointerClick, Github, Layers, Menu, Moon, Search, Sun, Terminal, X, Zap, GraduationCap, Code2, FileText, DraftingCompass, LibraryBig } from 'lucide-react';
@@ -388,6 +388,32 @@ function PathDetail(){
  const tech=technologies.find(t=>t.id===resolvedId);
  const [selectedIndex,setSelectedIndex]=useState<number|null>(null);
  const [selectedSubtopic,setSelectedSubtopic]=useState<string|null>(null);
+ const roadmapCanvasRef=useRef<HTMLDivElement>(null);
+ const firstTopicRef=useRef<HTMLButtonElement>(null);
+ const firstSubtopicRef=useRef<HTMLButtonElement>(null);
+ const demoStoppedRef=useRef(false);
+ const [demoActive,setDemoActive]=useState(false);
+ const [demoPosition,setDemoPosition]=useState<{startX:number;startY:number;topicX:number;topicY:number;subtopicX:number;subtopicY:number}|null>(null);
+ useEffect(()=>{
+  const canvas=roadmapCanvasRef.current;
+  if(!canvas||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(hover: none)').matches)return;
+  let timer:number|undefined;
+  const observer=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return;
+   observer.disconnect();
+   timer=window.setTimeout(()=>{
+    if(demoStoppedRef.current)return;
+    const topic=firstTopicRef.current,subtopic=firstSubtopicRef.current;
+    if(!topic||!subtopic)return;
+    const canvasRect=canvas.getBoundingClientRect(),topicRect=topic.getBoundingClientRect(),subtopicRect=subtopic.getBoundingClientRect();
+    setDemoPosition({startX:22,startY:28,topicX:topicRect.left+topicRect.width/2-canvasRect.left,topicY:topicRect.top+topicRect.height/2-canvasRect.top,subtopicX:subtopicRect.left+subtopicRect.width/2-canvasRect.left,subtopicY:subtopicRect.top+subtopicRect.height/2-canvasRect.top});
+    setDemoActive(true);
+   },700);
+  },{threshold:0.15});
+  observer.observe(canvas);
+  return()=>{observer.disconnect();if(timer!==undefined)window.clearTimeout(timer)};
+ },[tech?.id]);
+ const stopRoadmapDemo=()=>{demoStoppedRef.current=true;setDemoActive(false)};
  if(!tech)return <NotFound/>;
  const groups=[{name:'FOUNDATIONS',items:tech.modules.slice(0,Math.ceil(tech.modules.length/3))},{name:'CORE KNOWLEDGE',items:tech.modules.slice(Math.ceil(tech.modules.length/3),Math.ceil(tech.modules.length*2/3))},{name:'ADVANCED PRACTICE',items:tech.modules.slice(Math.ceil(tech.modules.length*2/3))}];
  const selectedTopic=selectedIndex===null?selectedSubtopic:tech.modules[selectedIndex];
@@ -405,14 +431,19 @@ function PathDetail(){
   <div className="roadmap-explore-instruction"><div className="roadmap-explore-instruction-icon"><MousePointerClick size={18}/></div><div><b>HOW TO EXPLORE THIS ROADMAP</b><p>Select any topic or subtopic to open its detailed learning experience in a new tab.</p><small>TOPICS · SUBTOPICS · EXPLANATIONS · EXAMPLES · EXERCISES · RESOURCES</small></div></div>
   <div className="roadmap-canvas-intro"><div><Eyebrow>INTERACTIVE LEARNING MAP</Eyebrow><h2>Explore how the concepts <span className="gradient-text">connect.</span></h2><p>Follow the central route from foundations to advanced practice. Select any concept to open its explanation and hand-picked learning resources.</p></div><div className="roadmap-map-legend"><span><i className="legend-main"/> Core topic</span><span><i className="legend-branch"/> Related concept</span><span><i className="legend-resource"/> Resources in topic panel</span></div></div>
   <div className="roadmap-map-layout">
-   <div className="roadmap-map-canvas">
+   <div className="roadmap-map-canvas" ref={roadmapCanvasRef} onPointerMove={stopRoadmapDemo} onPointerDown={stopRoadmapDemo} onKeyDown={stopRoadmapDemo}>
     <div className="roadmap-map-spine"/>
+    {demoActive&&demoPosition&&<div className="roadmap-demo-cursor" aria-hidden="true" onAnimationEnd={()=>setDemoActive(false)} style={{
+     "--demo-start-x":demoPosition.startX+"px","--demo-start-y":demoPosition.startY+"px",
+     "--demo-topic-x":demoPosition.topicX+"px","--demo-topic-y":demoPosition.topicY+"px",
+     "--demo-subtopic-x":demoPosition.subtopicX+"px","--demo-subtopic-y":demoPosition.subtopicY+"px"
+    } as CSSProperties}><MousePointerClick size={30}/><span className="roadmap-demo-click-wave roadmap-demo-click-wave-topic"/><span className="roadmap-demo-click-wave roadmap-demo-click-wave-subtopic"/></div>}
     {groups.map((group,gi)=><section className="roadmap-map-stage" key={group.name}>
      <div className="roadmap-map-stage-title"><span>0{gi+1}</span><div><Eyebrow>{group.name}</Eyebrow><small>{gi===0?'Build the foundations':gi===1?'Understand the essential building blocks':'Connect the system and apply your skills'}</small></div></div>
      {group.items.map(topic=>{const index=tech.modules.indexOf(topic);const branches=alignedBranches[index];return <div className={`roadmap-map-row ${index%2===0?'branch-left':'branch-right'}`} key={topic}>
-      <div className="roadmap-map-branch roadmap-map-branch-left"><div className="roadmap-map-branch-box"><span>{index===0?'GET READY':'RELATED CONCEPTS'}</span><div>{branches.left.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip" title="Open detailed explanation in a new tab" aria-label={`Explore ${item} — open detailed explanation in a new tab`}>{item}<ExternalLink size={12}/></button>)}</div></div></div>
-      <button className={`roadmap-map-main-node ${selectedIndex===index?'selected':''}`} onClick={()=>{setSelectedIndex(index);setSelectedSubtopic(null)}}><small>{String(index+1).padStart(2,'0')}</small><b>{topic}</b><ExternalLink size={14}/></button>
-      <div className="roadmap-map-branch roadmap-map-branch-right"><div className="roadmap-map-branch-box"><span>EXPLORE NEXT</span><div>{branches.right.map((item,j)=><button key={item+j} onClick={()=>selectTopic(item)} className="roadmap-map-chip" title="Open detailed explanation in a new tab" aria-label={`Explore ${item} — open detailed explanation in a new tab`}>{item}<ExternalLink size={12}/></button>)}</div></div></div>
+      <div className="roadmap-map-branch roadmap-map-branch-left"><div className="roadmap-map-branch-box"><span>{index===0?'GET READY':'RELATED CONCEPTS'}</span><div>{branches.left.map((item,j)=><button key={item+j} ref={index===0&&j===0?firstSubtopicRef:undefined} onClick={()=>selectTopic(item)} className={`roadmap-map-chip ${demoActive&&index===0&&j===0?"demo-subtopic-target":""}`} title="Open detailed explanation in a new tab" aria-label={`Explore ${item} — open detailed explanation in a new tab`}>{item}<ExternalLink size={12}/></button>)}</div></div></div>
+      <button ref={index===0?firstTopicRef:undefined} className={`roadmap-map-main-node ${selectedIndex===index?'selected':''} ${demoActive&&index===0?'demo-topic-target':''}`} onClick={()=>{setSelectedIndex(index);setSelectedSubtopic(null)}}><small>{String(index+1).padStart(2,'0')}</small><b>{topic}</b><ExternalLink size={14}/></button>
+      <div className="roadmap-map-branch roadmap-map-branch-right"><div className="roadmap-map-branch-box"><span>EXPLORE NEXT</span><div>{branches.right.map((item,j)=><button key={item+j} ref={index===0&&branches.left.length===0&&j===0?firstSubtopicRef:undefined} onClick={()=>selectTopic(item)} className={`roadmap-map-chip ${demoActive&&index===0&&branches.left.length===0&&j===0?"demo-subtopic-target":""}`} title="Open detailed explanation in a new tab" aria-label={`Explore ${item} — open detailed explanation in a new tab`}>{item}<ExternalLink size={12}/></button>)}</div></div></div>
      </div>})}
     </section>)}
     <div className="roadmap-map-end">END OF CORE ROADMAP <span>↓</span> BUILD A PROJECT</div>
