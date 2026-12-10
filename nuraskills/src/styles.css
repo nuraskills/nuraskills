@@ -1941,3 +1941,44 @@ svg *,
     display: none !important;
   }
 }
+
+
+/* Guided curriculum: phases and roadmap modules sit side by side. */
+.guided-path-curriculum-layout{
+ display:grid;
+ grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+ align-items:start;
+ gap:clamp(20px,3vw,34px);
+ margin-top:8px;
+}
+.guided-path-curriculum-layout>.guided-path-phases{min-width:0}
+.guided-path-curriculum-layout>.guided-path-linked-items{
+ position:sticky;
+ top:24px;
+ min-width:0;
+ max-height:min(760px,calc(100vh - 48px));
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ grid-template-columns:1fr;
+ align-content:start;
+ margin:0;
+ padding:16px;
+ scrollbar-width:thin;
+ scrollbar-color:rgba(169,155,255,.45) transparent;
+}
+.guided-path-curriculum-layout>.guided-path-linked-items>b{
+ position:sticky;
+ top:-16px;
+ z-index:2;
+ padding:4px 0 10px;
+ background:linear-gradient(180deg,rgba(14,17,39,.98) 78%,rgba(14,17,39,0));
+}
+.guided-path-curriculum-layout .guided-path-linked-item{grid-template-columns:22px minmax(0,1fr) 16px}
+@media(max-width:900px){
+ .guided-path-curriculum-layout{grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:18px}
+ .guided-path-curriculum-layout>.guided-path-linked-items{padding:12px}
+}
+@media(max-width:700px){
+ .guided-path-curriculum-layout{grid-template-columns:1fr}
+ .guided-path-curriculum-layout>.guided-path-linked-items{position:static;max-height:440px;grid-template-columns:1fr}
+}
