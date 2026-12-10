@@ -1796,7 +1796,7 @@ svg *,
 }
 
 @keyframes roadmapDemoMove {
-  0% { opacity: 0; transform: translate3d(0,0,0) scale(1); }
+  0% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
   8% { opacity: 1; }
   30%, 40% {
     transform: translate3d(calc(var(--demo-topic-x) - var(--demo-start-x)),calc(var(--demo-topic-y) - var(--demo-start-y)),0) scale(1);
@@ -1805,12 +1805,12 @@ svg *,
     transform: translate3d(calc(var(--demo-topic-x) - var(--demo-start-x)),calc(var(--demo-topic-y) - var(--demo-start-y)),0) scale(.78);
   }
   66%, 76%, 100% {
+    opacity: 1;
     transform: translate3d(calc(var(--demo-subtopic-x) - var(--demo-start-x)),calc(var(--demo-subtopic-y) - var(--demo-start-y)),0) scale(1);
   }
   71% {
     transform: translate3d(calc(var(--demo-subtopic-x) - var(--demo-start-x)),calc(var(--demo-subtopic-y) - var(--demo-start-y)),0) scale(.78);
   }
-  100% { opacity: 0; }
 }
 
 .roadmap-map-main-node.demo-topic-target {
@@ -1864,11 +1864,14 @@ svg *,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .roadmap-demo-cursor,
+  .roadmap-demo-cursor {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translate3d(calc(var(--demo-subtopic-x) - var(--demo-start-x)),calc(var(--demo-subtopic-y) - var(--demo-start-y)),0) !important;
+  }
   .roadmap-demo-click-wave,
   .demo-topic-target,
   .demo-subtopic-target {
     animation: none !important;
-    display: none !important;
   }
 }
