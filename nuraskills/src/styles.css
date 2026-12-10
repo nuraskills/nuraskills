@@ -1875,3 +1875,69 @@ svg *,
     animation: none !important;
   }
 }
+
+
+/* Continuous guided cursor: highlight each roadmap target as it is visited. */
+.roadmap-demo-cursor {
+  position: absolute;
+  z-index: 30;
+  left: 22px;
+  top: 28px;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  pointer-events: none;
+  will-change: left, top, transform;
+  animation: none !important;
+  filter: drop-shadow(0 0 5px rgba(169,155,255,.9)) drop-shadow(0 0 13px rgba(119,157,255,.65));
+}
+
+.roadmap-demo-cursor svg {
+  display: block;
+  fill: rgba(169,155,255,.28);
+  stroke: #fff;
+  stroke-width: 1.7;
+}
+
+.roadmap-demo-cursor-ripple {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(203,190,255,.85);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: roadmapDemoCursorPulse 1.5s ease-out infinite;
+}
+
+@keyframes roadmapDemoCursorPulse {
+  0% { opacity: .75; transform: scale(.55); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+.roadmap-map-main-node.demo-topic-target {
+  animation: none !important;
+  filter: brightness(1.3);
+  border-color: #d4caff;
+  box-shadow: 0 0 0 4px rgba(9,13,31,.95), 0 0 18px rgba(169,155,255,.7), 0 0 38px rgba(119,157,255,.32);
+  transform: translateY(-2px) scale(1.02);
+  transition: filter .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.roadmap-map-chip.demo-subtopic-target {
+  animation: none !important;
+  border-color: #c7baff;
+  background: rgba(128,112,222,.32);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(169,155,255,.4), 0 0 24px rgba(119,157,255,.18);
+  transform: translateY(-2px) scale(1.03);
+  transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-demo-cursor,
+  .roadmap-demo-cursor-ripple {
+    display: none !important;
+  }
+}
