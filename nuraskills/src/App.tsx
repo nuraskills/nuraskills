@@ -433,7 +433,7 @@ function PathDetail(){
   <div className="roadmap-map-layout">
    <div className="roadmap-map-canvas" ref={roadmapCanvasRef} onPointerMove={stopRoadmapDemo} onPointerDown={stopRoadmapDemo} onKeyDown={stopRoadmapDemo}>
     <div className="roadmap-map-spine"/>
-    {demoActive&&demoPosition&&<div className="roadmap-demo-cursor" aria-hidden="true" onAnimationEnd={()=>setDemoActive(false)} style={{
+    {demoActive&&demoPosition&&<div className="roadmap-demo-cursor" aria-hidden="true" onAnimationEnd={event=>{if(event.target===event.currentTarget)setDemoActive(false)}} style={{
      "--demo-start-x":demoPosition.startX+"px","--demo-start-y":demoPosition.startY+"px",
      "--demo-topic-x":demoPosition.topicX+"px","--demo-topic-y":demoPosition.topicY+"px",
      "--demo-subtopic-x":demoPosition.subtopicX+"px","--demo-subtopic-y":demoPosition.subtopicY+"px"
