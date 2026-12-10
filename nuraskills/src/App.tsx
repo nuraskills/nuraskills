@@ -428,7 +428,6 @@ function PathDetail(){
    <div className="roadmap-heading-main"><span className="roadmap-mark">{tech.icon}</span><div><Eyebrow>{tech.tag} / ENGINEERING ROADMAP</Eyebrow><h1>{tech.name}<span className="gradient-text">.</span></h1><p>{tech.description}</p></div></div>
    <div className="roadmap-heading-meta"><span>{tech.level.toUpperCase()}</span><span>{tech.modules.length} TOPICS</span><span>LEARNING MAP</span></div>
   </header>
-  <div className="roadmap-explore-instruction"><div className="roadmap-explore-instruction-icon"><MousePointerClick size={18}/></div><div><b>HOW TO EXPLORE THIS ROADMAP</b><p>Select any topic or subtopic to open its detailed learning experience in a new tab.</p><small>TOPICS · SUBTOPICS · EXPLANATIONS · EXAMPLES · EXERCISES · RESOURCES</small></div></div>
   <div className="roadmap-canvas-intro"><div><Eyebrow>INTERACTIVE LEARNING MAP</Eyebrow><h2>Explore how the concepts <span className="gradient-text">connect.</span></h2><p>Follow the central route from foundations to advanced practice. Select any concept to open its explanation and hand-picked learning resources.</p></div><div className="roadmap-map-legend"><span><i className="legend-main"/> Core topic</span><span><i className="legend-branch"/> Related concept</span><span><i className="legend-resource"/> Resources in topic panel</span></div></div>
   <div className="roadmap-map-layout">
    <div className="roadmap-map-canvas" ref={roadmapCanvasRef} onPointerMove={stopRoadmapDemo} onPointerDown={stopRoadmapDemo} onKeyDown={stopRoadmapDemo}>
