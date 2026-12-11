@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence, type MotionStyle } from 'framer-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Cloud, Command, Cpu, ExternalLink, MousePointerClick, Github, Layers, Menu, Moon, Search, Sun, Terminal, X, Zap, GraduationCap, Code2, FileText, DraftingCompass, LibraryBig } from 'lucide-react';
@@ -1334,12 +1334,12 @@ function DesignBlueprints(){
    <select value={category} onChange={e=>setCategory(e.target.value)} aria-label="Filter blueprints by category">{categories.map(item=><option key={item} value={item}>{item==='ALL'?'All blueprints':item}</option>)}</select>
   </div>
   <div className="blueprints-results-line"><span>{filtered.length} BLUEPRINTS / {category==='ALL'?'ALL DOMAINS':category}</span><span>ENGINEERING REFERENCE LIBRARY</span></div>
-  {filtered.length>0?<div className="blueprints-grid">{filtered.map((item,index)=><React.Fragment key={item.id}><article className="blueprint-card">
+  {filtered.length>0?<div className="blueprints-grid">{filtered.map((item,index)=><Fragment key={item.id}><article className="blueprint-card">
    <div className="blueprint-card-top"><span className="blueprint-icon">{['◈','⌘','⬡','✳','◉','☁','▤','⌁','⬢'][index%9]}</span><span className="blueprint-index">DESIGN / {String(index+1).padStart(2,'0')}</span></div>
    <div className="blueprint-category">{item.category}</div><h2>{item.title}</h2><p>{item.description}</p>
    <div className="blueprint-tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
    <div className="blueprint-card-bottom"><span>{item.level}</span><a href={item.url} target="_blank" rel="noreferrer">Explore reference <ArrowUpRight size={15}/></a></div>
-  </article>{item.id==='system-design'&&<div className="blueprint-inline-simulator"><SystemDesignSimulator/></div>}</React.Fragment>)}</div>:<div className="empty-state">No blueprints match your search. Try another keyword or category.</div>}
+  </article>{item.id==='system-design'&&<div className="blueprint-inline-simulator"><SystemDesignSimulator/></div>}</Fragment>)}</div>:<div className="empty-state">No blueprints match your search. Try another keyword or category.</div>}
   <section className="blueprints-reading-note"><Eyebrow>THINK BEYOND THE COMPONENTS</Eyebrow><h2>Don't just understand systems.<br/><span className="gradient-text">Learn to architect them.</span></h2><p>Study architectural decisions, understand trade-offs, identify system constraints and translate technical ideas into practical engineering designs.</p></section>
  </main>;
 }
