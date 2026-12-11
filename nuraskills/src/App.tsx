@@ -1361,6 +1361,39 @@ function MicroservicesSimulator(){
  </section>;
 }
 
+
+function AIApplicationArchitectureSimulator(){
+ const [requests,setRequests]=useState(1200),[model,setModel]=useState('balanced'),[cache,setCache]=useState(35),[retrieval,setRetrieval]=useState(true),[streaming,setStreaming]=useState(true);
+ const modelCapacity=model==='fast'?1800:model==='balanced'?1000:450;
+ const cacheHits=requests*cache/100,modelRequests=retrieval?requests-cacheHits:requests-cacheHits;
+ const served=Math.min(modelRequests,modelCapacity),queued=Math.max(0,modelRequests-modelCapacity);
+ const utilisation=modelRequests/modelCapacity,status=utilisation>=1?'overload':utilisation>=.8?'warning':'healthy';
+ const reset=()=>{setRequests(1200);setModel('balanced');setCache(35);setRetrieval(true);setStreaming(true)};
+ return <section className="aiapp-sim">
+  <div className="aiapp-head"><div><Eyebrow>INTERACTIVE AI APPLICATION BLUEPRINT</Eyebrow><h2>From prompt to <span>production inference.</span></h2><p>Explore how a production AI application routes requests through orchestration, retrieval, model serving and observability. Tune the workload and model profile to see capacity trade-offs.</p></div></div>
+  <div className="aiapp-flow">
+   <div className="aiapp-node"><small>01 / INPUT</small><b>Client App</b><span>Prompt + context</span></div><i className="aiapp-arrow">→</i>
+   <div className="aiapp-node"><small>02 / CONTROL</small><b>API Gateway</b><span>Auth · rate limits</span></div><i className="aiapp-arrow">→</i>
+   <div className="aiapp-node"><small>03 / ORCHESTRATION</small><b>AI Orchestrator</b><span>Prompt · tools · policy</span></div><i className="aiapp-arrow">→</i>
+   <div className="aiapp-node aiapp-model"><small>04 / INFERENCE</small><b>Model Server</b><span>{model.toUpperCase()} profile</span></div>
+   <div className="aiapp-sidepath"><span>OPTIONAL CONTEXT PATH</span><div className="aiapp-node"><small>RETRIEVAL</small><b>Vector Search</b><span>Embeddings · top-k</span></div></div>
+   <div className="aiapp-return">↓ response · tokens · traces ↓</div>
+  </div>
+  <div className="aiapp-controls"><div className="aiapp-control-head"><div><Eyebrow>LIVE PARAMETERS</Eyebrow><h3>Configure inference workload</h3></div><button onClick={reset}>RESET ↺</button></div>
+   <div className="aiapp-control-grid">
+    <label><span>Incoming requests <b>{requests.toLocaleString()} req/min</b></span><input type="range" min="100" max="5000" step="100" value={requests} onChange={e=>setRequests(Number(e.target.value))}/><small>100 <i>Requests per minute</i> 5,000</small></label>
+    <label><span>Prompt / response cache hit rate <b>{cache}%</b></span><input type="range" min="0" max="90" step="5" value={cache} onChange={e=>setCache(Number(e.target.value))}/><small>0 <i>Cache hit ratio</i> 90</small></label>
+    <label><span>Model serving profile <b>{model.toUpperCase()}</b></span><select value={model} onChange={e=>setModel(e.target.value)}><option value="fast">Fast / smaller model</option><option value="balanced">Balanced model</option><option value="quality">Quality / larger model</option></select><small>Higher quality generally trades throughput for latency and cost.</small></label>
+   </div>
+   <label className="aiapp-toggle"><input type="checkbox" checked={retrieval} onChange={e=>setRetrieval(e.target.checked)}/><span><b>Enable retrieval-augmented context</b><small>Include a vector search stage before inference.</small></span></label>
+   <label className="aiapp-toggle"><input type="checkbox" checked={streaming} onChange={e=>setStreaming(e.target.checked)}/><span><b>Stream generated tokens</b><small>{streaming?'Return partial output as tokens are generated.':'Return the response after generation completes.'}</small></span></label>
+  </div>
+  <div className="aiapp-metrics"><div><small>CACHE-SERVED REQUESTS</small><b>{Math.round(cacheHits).toLocaleString()}</b><span>Requests/min estimated</span></div><div><small>MODEL REQUESTS</small><b>{Math.round(modelRequests).toLocaleString()}</b><span>After cache hits</span></div><div><small>MODEL CAPACITY</small><b>{modelCapacity.toLocaleString()}</b><span>Requests/min assumed</span></div><div><small>UTILISATION</small><b className={status}>{Math.round(utilisation*100)}%</b><span>{queued?Math.round(queued)+' req/min queued':'Capacity available'}</span></div></div>
+  <div className="aiapp-insight"><b>{queued?'INFERENCE BOTTLENECK':cache>=60?'CACHE EFFICIENCY':'ARCHITECTURE INSIGHT'}</b><p>{queued?'The selected model profile cannot serve the current uncached request rate. Scale model replicas, batch requests, use a smaller model, or improve caching.':retrieval?'The orchestrator can retrieve relevant context before inference. Monitor retrieval quality and latency separately from model-serving throughput.':'Without retrieval, the model responds from its provided prompt and learned parameters; connect a retrieval layer when answers need current or private knowledge.'} {streaming?'Streaming improves perceived time-to-first-token, but does not increase the model’s raw generation capacity.':'Non-streaming waits for the complete response before returning it.'}</p></div>
+  <div className="aiapp-foot"><b>SIMPLIFIED CAPACITY MODEL</b><code>Model load = Requests × (1 − Cache hit rate)</code><span>Illustrative request-rate model. Real inference capacity depends on tokens, context length, hardware, batching and concurrency.</span></div>
+ </section>;
+}
+
 const designBlueprints = [
  {id:'system-design',category:'SYSTEM ARCHITECTURE',title:'System Design Fundamentals',description:'Design scalable, reliable services by understanding core architecture decisions and trade-offs.',tags:['Scalability','Load balancing','Caching'],level:'FOUNDATION',url:'https://github.com/donnemartin/system-design-primer'},
  {id:'distributed-systems',category:'SYSTEM ARCHITECTURE',title:'Distributed Systems',description:'Explore consistency, replication, consensus, fault tolerance and coordination across machines.',tags:['CAP theorem','Consensus','Replication'],level:'ADVANCED',url:'https://github.com/donnemartin/system-design-primer'},
@@ -1390,8 +1423,8 @@ function DesignBlueprints(){
    <div className="blueprint-card-top"><span className="blueprint-icon">{['◈','⌘','⬡','✳','◉','☁','▤','⌁','⬢'][index%9]}</span><span className="blueprint-index">DESIGN / {String(index+1).padStart(2,'0')}</span></div>
    <div className="blueprint-category">{item.category}</div><h2>{item.title}</h2><p>{item.description}</p>
    <div className="blueprint-tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-   <div className="blueprint-card-bottom"><span>{item.level}</span><div className="blueprint-card-actions">{['system-design','distributed-systems','microservices'].includes(item.id)&&<button className="blueprint-expand-toggle" type="button" aria-expanded={expandedBlueprint===item.id} aria-controls={item.id+'-simulator-panel'} onClick={()=>setExpandedBlueprint(current=>current===item.id?null:item.id)}>{expandedBlueprint===item.id?'Close simulator':'Open interactive simulator'} <span>{expandedBlueprint===item.id?'−':'＋'}</span></button>}<a href={item.url} target="_blank" rel="noreferrer">Explore reference <ArrowUpRight size={15}/></a></div></div>
-   {item.id==='system-design'&&expandedBlueprint===item.id&&<div className="blueprint-expanded-content" id="system-design-simulator-panel"><SystemDesignSimulator/></div>}{item.id==='distributed-systems'&&expandedBlueprint===item.id&&<div className="blueprint-expanded-content" id="distributed-systems-simulator-panel"><DistributedSystemsSimulator/></div>}{item.id==='microservices'&&expandedBlueprint===item.id&&<div className="blueprint-expanded-content" id="microservices-simulator-panel"><MicroservicesSimulator/></div>}
+   <div className="blueprint-card-bottom"><span>{item.level}</span><div className="blueprint-card-actions">{['system-design','distributed-systems','microservices','ai-systems'].includes(item.id)&&<button className="blueprint-expand-toggle" type="button" aria-expanded={expandedBlueprint===item.id} aria-controls={item.id+'-simulator-panel'} onClick={()=>setExpandedBlueprint(current=>current===item.id?null:item.id)}>{expandedBlueprint===item.id?'Close simulator':'Open interactive simulator'} <span>{expandedBlueprint===item.id?'−':'＋'}</span></button>}<a href={item.url} target="_blank" rel="noreferrer">Explore reference <ArrowUpRight size={15}/></a></div></div>
+   {item.id==='system-design'&&expandedBlueprint===item.id&&<div className="blueprint-expanded-content" id="system-design-simulator-panel"><SystemDesignSimulator/></div>}{item.id==='distributed-systems'&&expandedBlueprint===item.id&&<div className="blueprint-expanded-content" id="distributed-systems-simulator-panel"><DistributedSystemsSimulator/></div>}{item.id==='microservices'&&expandedBlueprint===item.id&&<div className="blueprint-expanded-content" id="microservices-simulator-panel"><MicroservicesSimulator/></div>}{item.id==='ai-systems'&&expandedBlueprint===item.id&&<div className="blueprint-expanded-content" id="ai-systems-simulator-panel"><AIApplicationArchitectureSimulator/></div>}
   </article>)}</div>:<div className="empty-state">No blueprints match your search. Try another keyword or category.</div>}
   <section className="blueprints-reading-note"><Eyebrow>THINK BEYOND THE COMPONENTS</Eyebrow><h2>Don't just understand systems.<br/><span className="gradient-text">Learn to architect them.</span></h2><p>Study architectural decisions, understand trade-offs, identify system constraints and translate technical ideas into practical engineering designs.</p></section>
  </main>;
