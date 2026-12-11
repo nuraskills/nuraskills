@@ -1320,7 +1320,7 @@ function ScienceLabWorkbench(){
 }
 
 function Labs(){
- const fields:[string,string,string][]=[['AI','Language models, attention and probability'],['ML','Optimisation, loss functions and generalisation'],['Neural networks','Activations, layers and backpropagation'],['Quantum computing','States, gates and measurement']];
+ const fields:[string,string][]=[['AI','Language models, attention and probability'],['ML','Optimisation, loss functions and generalisation'],['Neural networks','Activations, layers and backpropagation'],['Quantum computing','States, gates and measurement']];
  return <main className="page container labs-page">
   <div className="labs-masthead"><div><Eyebrow>NURA LABS / INTERACTIVE EXPLORATION</Eyebrow><h1>Understand it.<br/><em>Then change it.</em></h1></div><p>Interactive models for the ideas behind artificial intelligence, machine learning, neural networks and quantum computing. Change a variable, inspect the mathematics and see how the model responds.</p></div>
   <ScienceLabWorkbench/>
