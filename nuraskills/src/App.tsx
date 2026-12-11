@@ -1325,6 +1325,7 @@ const designBlueprints = [
 function DesignBlueprints(){
  const [query,setQuery]=useState('');
  const [category,setCategory]=useState('ALL');
+ const [expandedBlueprint,setExpandedBlueprint]=useState<string|null>(null);
  const categories=['ALL',...Array.from(new Set(designBlueprints.map(item=>item.category)))];
  const filtered=designBlueprints.filter(item=>(category==='ALL'||item.category===category)&&(item.title+' '+item.description+' '+item.category+' '+item.tags.join(' ')).toLowerCase().includes(query.toLowerCase().trim()));
  return <main className="page container blueprints-page">
