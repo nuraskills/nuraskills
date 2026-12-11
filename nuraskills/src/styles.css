@@ -2254,3 +2254,28 @@ kbd { border-color: var(--line); border-radius: 0; color: var(--muted); backgrou
  html { scroll-behavior: auto; }
  *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Final theme compatibility: neutralize legacy light-theme color overrides. */
+:root[data-theme="light"] .header { background: color-mix(in srgb,var(--bg) 94%,transparent); border-color: var(--line); }
+:root[data-theme="light"] .nav a { color: var(--muted); }
+:root[data-theme="light"] .nav a:hover,:root[data-theme="light"] .nav a.active { color: var(--text); }
+:root[data-theme="light"] .footer { background: var(--bg-soft); }
+:root[data-theme="light"] .footer-col a { color: var(--muted); }
+:root[data-theme="light"] .detail-hero,:root[data-theme="light"] .topic-hero,:root[data-theme="light"] .project-detail-hero { border-color: var(--line); background: var(--panel); }
+:root[data-theme="light"] .detail-hero h1,:root[data-theme="light"] .topic-hero h1,:root[data-theme="light"] .project-detail-hero h1 { color: var(--text); }
+:root[data-theme="light"] .why-item { border-color: var(--line); background: transparent; }
+:root[data-theme="light"] .why-item h3 { color: var(--text); }
+:root[data-theme="light"] .why-item p { color: var(--muted); }
+:root[data-theme="light"] .page-intro h1,:root[data-theme="light"] .section-head h2 { color: var(--text); }
+:root[data-theme="light"] .page-intro p { color: var(--muted); }
+:root[data-theme="light"] .tech-card,:root[data-theme="light"] .project-card,:root[data-theme="light"] .resource-card { border-color: var(--line); background: var(--panel); }
+:root[data-theme="light"] .tech-card h3,:root[data-theme="light"] .project-card h3,:root[data-theme="light"] .resource-card h3 { color: var(--text); }
+:root[data-theme="light"] .tech-card > p,:root[data-theme="light"] .project-card p,:root[data-theme="light"] .resource-card p { color: var(--muted); }
+:root[data-theme="dark"] .nav { background: var(--bg); border-bottom-color: var(--line); }
+@media(max-width:760px) {
+ .nav { background: var(--bg); border-bottom-color: var(--line); }
+ :root[data-theme="light"] .nav { background: var(--bg); }
+}
+.research-graphic svg > path:nth-of-type(2) { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: research-draw 2.2s cubic-bezier(.22,.7,.2,1) .18s forwards; }
+@keyframes research-draw { to { stroke-dashoffset: 0; } }
