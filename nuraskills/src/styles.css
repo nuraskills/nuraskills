@@ -4601,3 +4601,16 @@ p,li,dt,dd { color:var(--muted); }
 .sd-model-note{margin:13px 0 0;color:#7782a0;font-size:9px;line-height:1.7}
 @media(max-width:760px){.sd-lab-heading{flex-direction:column;gap:16px}.sd-control-grid{grid-template-columns:1fr}.sd-outcomes{grid-template-columns:repeat(2,minmax(0,1fr))}.sd-legend-note{width:100%;margin-left:0}.sd-insight{grid-template-columns:1fr;gap:7px}.sd-controls{padding:15px}}
 @media(prefers-reduced-motion:reduce){.is-playing .sd-packet{animation:none;opacity:.6}.sd-node,.sd-mini-bar span{transition:none}}
+
+
+/* Expand the simulator inside its own blueprint card */
+.blueprint-card.is-expanded{grid-column:1/-1;min-height:0}
+.blueprint-card-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px}
+.blueprint-expand-toggle{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(169,155,255,.3);border-radius:6px;background:rgba(139,125,255,.1);color:#c9c0ff;font:9px 'IBM Plex Mono',monospace;cursor:pointer;transition:background .2s,border-color .2s}
+.blueprint-expand-toggle:hover{border-color:rgba(190,180,255,.65);background:rgba(139,125,255,.18)}
+.blueprint-expand-toggle>span{font-size:13px;line-height:1}
+.blueprint-expanded-content{width:100%;min-width:0;margin-top:18px;padding-top:17px;border-top:1px solid rgba(164,174,255,.14);animation:blueprint-panel-open .28s ease both}
+.blueprint-expanded-content .system-design-lab{width:100%;margin:0}
+@keyframes blueprint-panel-open{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.blueprint-card-actions{justify-content:flex-start}.blueprint-card.is-expanded{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.blueprint-expanded-content{animation:none}}
