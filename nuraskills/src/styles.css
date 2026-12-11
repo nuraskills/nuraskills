@@ -2279,3 +2279,241 @@ kbd { border-color: var(--line); border-radius: 0; color: var(--muted); backgrou
 }
 .research-graphic svg > path:nth-of-type(2) { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: research-draw 2.2s cubic-bezier(.22,.7,.2,1) .18s forwards; }
 @keyframes research-draw { to { stroke-dashoffset: 0; } }
+
+
+/* =========================================================
+   NURASKILLS — COURSE-LED INTERACTIVE LEARNING EXPERIENCE
+   Internals-inspired information architecture and pacing.
+   Independent layout, original copy, existing Nura branding.
+   ========================================================= */
+.home-announcement{display:flex;align-items:center;justify-content:center;gap:14px;min-height:38px;padding:7px 18px;border-bottom:1px solid var(--line);background:var(--bg-soft);font:9px 'DM Mono',monospace;letter-spacing:.25px}
+.home-announcement>span{color:var(--accent);font-weight:700;letter-spacing:1px}
+.home-announcement p{margin:0;color:var(--muted);font:inherit}
+.home-announcement a{display:inline-flex;align-items:center;gap:5px;color:var(--text);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.platform-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,.82fr);align-items:center;gap:clamp(38px,6vw,86px);min-height:665px;padding-top:70px;padding-bottom:55px;overflow:visible;text-align:left}
+.platform-hero::before,.platform-hero .hero-grid{display:none}
+.platform-hero-copy{min-width:0}
+.platform-kicker{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:1.1px}
+.platform-hero-copy h1{margin:36px 0 22px;color:var(--text);font:600 clamp(52px,6.4vw,82px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.075em}
+.platform-hero-copy h1 em,.home-section-intro h2 em,.home-section-heading h2 em,.home-labs-inner h2 em,.home-research-row h2 em{color:var(--accent);font-style:normal}
+.platform-hero-copy>p{max-width:510px;margin:0;color:var(--muted);font-size:15px;line-height:1.85}
+.platform-hero-actions{justify-content:flex-start;margin-top:28px}
+.platform-proof{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--subtle);font:9px 'DM Mono',monospace}
+.platform-proof span::before{content:"↗";margin-right:7px;color:var(--accent)}
+.lesson-preview-card{min-width:0;padding:23px;border:1px solid var(--line-bright);background:var(--panel);box-shadow:0 18px 60px rgba(0,0,0,.055)}
+.lesson-preview-top,.lesson-preview-foot{display:flex;justify-content:space-between;gap:12px;color:var(--subtle);font:8px 'DM Mono',monospace;letter-spacing:.9px}
+.lesson-preview-top{padding-bottom:13px;border-bottom:1px solid var(--line)}
+.lesson-preview-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:22px}
+.lesson-preview-title small{color:var(--accent);font:9px 'DM Mono',monospace;letter-spacing:1px}
+.lesson-preview-title h2{margin:8px 0 0;color:var(--text);font:600 clamp(25px,3vw,36px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-1.6px}
+.lesson-preview-chip{padding:6px 8px;border:1px solid var(--line);color:var(--accent);font:8px 'DM Mono',monospace;white-space:nowrap}
+.lesson-preview-description{margin:18px 0 14px;color:var(--muted);font-size:11px;line-height:1.75}
+.lesson-preview-formula{padding:14px 13px;border:1px solid var(--line);background:var(--bg-soft);color:var(--text);font:13px 'DM Mono',monospace;overflow-wrap:anywhere}
+.lesson-preview-bars{display:grid;gap:12px;margin-top:20px}
+.lesson-preview-bars>div{display:grid;grid-template-columns:46px minmax(0,1fr) 48px;align-items:center;gap:11px;color:var(--muted);font:9px 'DM Mono',monospace}
+.lesson-preview-bars i,.probability-track{display:block;height:7px;overflow:hidden;background:var(--bg-soft)}
+.lesson-preview-bars u,.probability-track i{display:block;height:100%;background:var(--accent);text-decoration:none}
+.lesson-preview-bars b{color:var(--text);text-align:right;font-weight:500}
+.lesson-preview-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:7px}
+.lesson-preview-link{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--accent);font-size:10px;font-weight:600}
+.platform-hero-footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--subtle);font:8px 'DM Mono',monospace;letter-spacing:1px}
+.home-metric-strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.home-metric-strip>div{display:flex;flex-direction:column;gap:6px;padding:22px 18px;border-right:1px solid var(--line)}
+.home-metric-strip>div:first-child{padding-left:0}
+.home-metric-strip>div:last-child{border-right:0}
+.home-metric-strip b{color:var(--text);font:500 27px 'Space Grotesk',sans-serif;letter-spacing:-1px}
+.home-metric-strip span{color:var(--subtle);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.home-lesson-section{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(35px,8vw,105px);padding-block:95px}
+.section-kicker{color:var(--accent);font:9px 'DM Mono',monospace;letter-spacing:1.15px}
+.home-section-intro h2,.home-section-heading h2,.home-labs-inner h2,.home-research-row h2{margin:16px 0;color:var(--text);font:600 clamp(34px,4.3vw,54px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.065em}
+.home-section-intro>p,.home-section-heading p,.home-labs-inner>div>p,.home-research-row>div:first-child p{max-width:490px;color:var(--muted);font-size:12px;line-height:1.9}
+.inline-arrow-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--accent);font-size:10px;font-weight:600}
+.lesson-method-list{border-top:1px solid var(--line)}
+.lesson-method-list article{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.lesson-method-list article>span{color:var(--accent);font:10px 'DM Mono',monospace}
+.lesson-method-list b{color:var(--text);font:600 17px 'Space Grotesk',sans-serif}
+.lesson-method-list p{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
+.home-courses-section{padding-block:85px;background:var(--bg-soft);border-block:1px solid var(--line)}
+.home-section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+.home-section-heading p{max-width:510px;margin-bottom:0}
+.home-section-heading>.inline-arrow-link{flex:0 0 auto;margin-bottom:4px}
+.home-courses-section .tech-card{background:var(--panel)}
+.home-decisions-section{padding-block:93px}
+.decision-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.decision-card{padding:22px;border:1px solid var(--line);background:var(--panel)}
+.decision-card-meta{display:flex;justify-content:space-between;color:var(--subtle);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.decision-card-meta span:first-child{color:var(--accent)}
+.decision-card h3{max-width:440px;margin:23px 0;color:var(--text);font:600 24px/1.13 'Space Grotesk',sans-serif;letter-spacing:-.9px}
+.decision-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.decision-options>div{padding:14px;border:1px solid var(--line);background:var(--bg-soft)}
+.decision-options small{display:block;margin-bottom:10px;color:var(--subtle);font:8px 'DM Mono',monospace;letter-spacing:.7px}
+.decision-options b{color:var(--text);font:600 17px 'Space Grotesk',sans-serif}
+.decision-options p{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.7}
+.decision-options .decision-choice{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:var(--accent-soft)}
+.decision-choice small,.decision-choice b{color:var(--accent)}
+.decision-card-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--subtle);font:8px/1.6 'DM Mono',monospace;letter-spacing:.5px}
+.home-labs-band{padding-block:76px;background:var(--text);color:var(--bg)}
+.home-labs-inner{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:clamp(32px,7vw,90px)}
+.home-labs-inner .section-kicker{color:var(--accent)}
+.home-labs-inner h2{color:var(--bg)}
+.home-labs-inner>div>p{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.home-labs-inner .button{margin-top:15px;border-color:var(--bg);color:var(--text);background:var(--bg)}
+.home-labs-inner .button:hover{border-color:var(--accent);color:#fff;background:var(--accent)}
+.labs-mini-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent);border-left:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
+.labs-mini-grid>div{display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px;border-right:1px solid color-mix(in srgb,var(--bg) 22%,transparent);border-bottom:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
+.labs-mini-grid span{color:color-mix(in srgb,var(--bg) 58%,transparent);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.labs-mini-grid b{color:var(--bg);font:13px 'DM Mono',monospace;overflow-wrap:anywhere}
+.labs-mini-grid small{color:color-mix(in srgb,var(--bg) 64%,transparent);font-size:9px}
+.home-research-row{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,7vw,86px);padding-block:95px;border-bottom:1px solid var(--line)}
+.home-research-links{border-top:1px solid var(--line)}
+.home-research-links a{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:4px 12px;padding:17px 0;border-bottom:1px solid var(--line)}
+.home-research-links a>span{grid-row:span 2;color:var(--accent);font:9px 'DM Mono',monospace}
+.home-research-links a b{color:var(--text);font:600 16px 'Space Grotesk',sans-serif}
+.home-research-links a small{color:var(--muted);font-size:9px}
+.home-research-links a svg{grid-column:3;grid-row:1/3;color:var(--accent)}
+.home-research-links a:hover b{color:var(--accent)}
+
+/* Scientific workbench: interactive equations, controls and SVG plots */
+.science-workbench{margin-top:45px}
+.science-workbench-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.science-workbench-heading h2{margin:14px 0 10px;color:var(--text);font:600 clamp(34px,4.5vw,55px)/1.02 'Space Grotesk',sans-serif;letter-spacing:-.065em}
+.science-workbench-heading h2 em{color:var(--accent);font-style:normal}
+.science-workbench-heading p{max-width:520px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.model-counter{padding-bottom:7px;color:var(--subtle);font:8px 'DM Mono',monospace;letter-spacing:.8px;white-space:nowrap}
+.science-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.science-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:16px 14px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;text-align:left;cursor:pointer}
+.science-tabs button:first-child{border-left:1px solid var(--line)}
+.science-tabs button span{color:var(--text);font:600 14px 'Space Grotesk',sans-serif}
+.science-tabs button small{color:var(--muted);font-size:9px}
+.science-tabs button.active{background:var(--accent-soft);box-shadow:inset 0 -2px var(--accent)}
+.science-tabs button.active span{color:var(--accent)}
+.science-model-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);border-bottom:1px solid var(--line)}
+.science-visual-panel{min-width:0;padding:20px;border:1px solid var(--line);border-top:0;background:var(--panel)}
+.science-visual-top,.science-controls-head{display:flex;justify-content:space-between;gap:12px;color:var(--subtle);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.science-visual-top span:last-child{color:var(--accent);text-align:right}
+.science-graph-area{margin-top:22px;padding:16px;border:1px solid var(--line);background:var(--bg)}
+.graph-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+.graph-title>div{display:grid;gap:5px}
+.graph-title b{color:var(--text);font:600 15px 'Space Grotesk',sans-serif}
+.graph-title small{color:var(--muted);font-size:9px}
+.graph-title>span{color:var(--accent);font:9px 'DM Mono',monospace;white-space:nowrap}
+.probability-bars{display:grid;gap:20px;padding:15px 0}
+.probability-row{display:grid;grid-template-columns:48px minmax(0,1fr) 56px;align-items:center;gap:12px;color:var(--muted);font:9px 'DM Mono',monospace}
+.probability-track{height:12px}
+.probability-track i{transition:width .16s ease}
+.probability-row>b{color:var(--text);text-align:right;font-weight:500}
+.graph-axis-labels{display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line);color:var(--subtle);font:8px 'DM Mono',monospace}
+.science-chart{display:block;width:100%;height:auto;overflow:visible}
+.science-chart text{fill:var(--muted);font:10px 'DM Mono',monospace}
+.chart-grid{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.chart-line{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chart-dot{fill:var(--panel);stroke:var(--accent);stroke-width:2}
+.chart-dot-active{fill:var(--accent);stroke:var(--panel);stroke-width:2.5}
+.chart-guide{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:4 4;opacity:.6}
+.science-graph-note{margin:10px 0 0;color:var(--muted);font-size:9px;line-height:1.75}
+.science-formula{display:grid;gap:8px;margin-top:14px;padding:14px;border:1px solid var(--line);background:var(--bg-soft)}
+.science-formula span{color:var(--subtle);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.science-formula code{color:var(--text);font:12px/1.7 'DM Mono',monospace;overflow-wrap:anywhere}
+.science-controls{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid var(--line);border-top:0;border-left:0;background:var(--bg-soft)}
+.science-controls-head{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.live-indicator{color:var(--accent)}
+.science-control-copy{padding:20px 0 15px}
+.science-control-copy b{color:var(--text);font:600 17px 'Space Grotesk',sans-serif}
+.science-control-copy p{margin:7px 0 0;color:var(--muted);font-size:10px;line-height:1.7}
+.science-slider-label{display:grid;grid-template-columns:1fr auto;gap:12px 8px;color:var(--muted);font-size:10px}
+.science-slider-label>b{color:var(--accent);font:11px 'DM Mono',monospace}
+.science-slider-label input{grid-column:1/-1;width:100%;accent-color:var(--accent);cursor:pointer}
+.slider-ends{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--subtle);font:8px 'DM Mono',monospace}
+.science-readout{display:grid;gap:7px;margin-top:24px;padding:15px;border:1px solid var(--line);background:var(--panel)}
+.science-readout>span{color:var(--subtle);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.science-readout>b{color:var(--accent);font:600 27px 'Space Grotesk',sans-serif;letter-spacing:-1px}
+.science-readout>small{color:var(--muted);font-size:9px;line-height:1.5}
+.science-assumption{margin:15px 0 0;color:var(--subtle);font-size:9px;line-height:1.75}
+.science-reset{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:17px 0 0;border:0;background:transparent;color:var(--muted);font-size:9px;text-align:left;cursor:pointer}
+.science-reset:hover{color:var(--accent)}
+.science-reset span{font-size:16px}
+.science-takeaway{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.science-takeaway b{color:var(--accent);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.science-takeaway p{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+.formula-shelf{padding-top:30px}
+.formula-shelf-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:16px}
+.formula-shelf-heading h3{margin:7px 0 0;color:var(--text);font:600 21px 'Space Grotesk',sans-serif}
+.formula-shelf-heading>span{color:var(--subtle);font:8px 'DM Mono',monospace}
+.formula-shelf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.formula-item{display:flex;flex-direction:column;gap:12px;min-width:0;padding:15px;border:1px solid var(--line);background:var(--panel)}
+.formula-item>b{color:var(--text);font:600 12px 'Space Grotesk',sans-serif}
+.formula-item code{color:var(--accent);font:10px/1.7 'DM Mono',monospace;overflow-wrap:anywhere}
+.formula-item p{margin:auto 0 0;color:var(--muted);font-size:9px;line-height:1.7}
+.qubit-visual{display:flex;align-items:center;justify-content:center;gap:20px}
+.qubit-visual>svg{width:min(56%,220px);height:auto;overflow:visible}
+.bloch-sphere{fill:var(--bg-soft);stroke:var(--line-bright);stroke-width:1.4}
+.bloch-equator{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+.bloch-axis{stroke:var(--line-bright);stroke-width:1}
+.bloch-vector{stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.bloch-endpoint{fill:var(--accent)}
+.qubit-visual svg text{fill:var(--muted);font:10px 'DM Mono',monospace}
+.qubit-probabilities{display:grid;gap:18px;min-width:110px}
+.qubit-probabilities>div{display:grid;grid-template-columns:1fr auto;gap:7px 10px;color:var(--muted);font:9px 'DM Mono',monospace}
+.qubit-probabilities b{color:var(--text);font-weight:500}
+.qubit-probabilities i{grid-column:1/-1;height:7px;background:var(--bg-soft)}
+.qubit-probabilities u{display:block;height:100%;background:var(--accent);text-decoration:none}
+.science-workbench+.labs-directions{margin-top:40px}
+
+/* Small-screen adjustments */
+@media(max-width:1000px){
+ .platform-hero{grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);gap:28px}
+ .platform-hero-copy h1{font-size:clamp(47px,6vw,68px)}
+ .science-model-layout{grid-template-columns:minmax(0,1.15fr) minmax(245px,.85fr)}
+ .formula-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .home-announcement{flex-wrap:wrap;gap:6px 12px;min-height:44px}
+ .platform-hero{grid-template-columns:1fr;gap:34px;min-height:0;padding-top:55px;padding-bottom:40px}
+ .platform-hero-copy h1{font-size:clamp(48px,10vw,68px)}
+ .lesson-preview-card{width:100%}
+ .platform-hero-footer{grid-column:1;flex-wrap:wrap;justify-content:flex-start;gap:10px 20px}
+ .home-lesson-section,.home-labs-inner,.home-research-row{grid-template-columns:1fr}
+ .home-lesson-section{gap:28px;padding-block:65px}
+ .home-courses-section{padding-block:65px}
+ .home-section-heading{align-items:flex-start;flex-direction:column;gap:0}
+ .decision-pair{grid-template-columns:1fr}
+ .home-labs-band{padding-block:60px}
+ .home-research-row{gap:25px;padding-block:65px}
+ .science-workbench-heading{align-items:flex-start;flex-direction:column}
+ .science-tabs button{padding:13px 8px}
+ .science-tabs button span{font-size:12px}
+ .science-model-layout{grid-template-columns:1fr}
+ .science-controls{border-left:1px solid var(--line)}
+ .science-reset{margin-top:20px}
+ .science-takeaway{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:520px){
+ .home-announcement{justify-content:flex-start;padding-inline:16px;font-size:8px}
+ .home-metric-strip{grid-template-columns:repeat(2,1fr)}
+ .home-metric-strip>div{padding:16px 10px;border-bottom:1px solid var(--line)}
+ .home-metric-strip>div:first-child{padding-left:10px}
+ .home-metric-strip>div:nth-child(2){border-right:0}
+ .home-metric-strip>div:nth-child(3),.home-metric-strip>div:nth-child(4){border-bottom:0}
+ .platform-hero-copy h1{font-size:clamp(43px,11.2vw,58px)}
+ .platform-kicker{flex-direction:column}
+ .platform-proof{gap:8px 12px}
+ .lesson-preview-card{padding:16px}
+ .lesson-preview-title{flex-direction:column}
+ .decision-card{padding:17px}
+ .decision-card h3{font-size:21px}
+ .decision-options{grid-template-columns:1fr}
+ .labs-mini-grid>div{padding:13px}
+ .labs-mini-grid b{font-size:10px}
+ .science-visual-panel,.science-controls{padding:13px}
+ .science-graph-area{padding:11px}
+ .science-visual-top{font-size:7px}
+ .science-tabs button small{font-size:8px}
+ .science-tabs button span{font-size:10px}
+ .formula-shelf-grid{grid-template-columns:1fr}
+ .qubit-visual{gap:8px}
+ .qubit-probabilities{min-width:100px}
+ .model-counter{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+ .lesson-preview-bars u,.probability-track i{transition:none}
+}
