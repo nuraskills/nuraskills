@@ -2856,3 +2856,503 @@ p,li,dt,dd { color:var(--muted); }
 :root[data-theme="dark"] .roadmap-map-main-node { color:#fff; background:var(--accent); }
 :root[data-theme="dark"] .detail-hero,:root[data-theme="dark"] .topic-hero,:root[data-theme="dark"] .project-detail-hero { background:#111317; }
 :root[data-theme="dark"] .blueprints-reading-note,:root[data-theme="dark"] .papers-reading-note,:root[data-theme="dark"] .learning-paths-note,:root[data-theme="dark"] .roadmap-learning-path-feature,:root[data-theme="dark"] .roadmap-explore-instruction { background:#111317; }
+
+
+/* =========================================================
+   CLEANUP PASS — REMOVE THE LAST LEGACY LAVENDER COMPONENTS
+   Bright mode: #fff / #111317 / #2A60E6.
+   Dark mode: #0B0D10 / #111317 / #2A60E6.
+   ========================================================= */
+:root[data-theme="light"] {
+ --bg:#ffffff;
+ --bg-soft:#fafafa;
+ --panel:#ffffff;
+ --panel-strong:#ffffff;
+ --text:#111317;
+ --muted:#5f636b;
+ --subtle:#858991;
+ --line:rgba(17,19,23,.14);
+ --line-bright:rgba(17,19,23,.28);
+ --accent:#2a60e6;
+ --accent-soft:rgba(42,96,230,.09);
+ --violet:#2a60e6;
+ --blue:#2a60e6;
+ --pink:#2a60e6;
+ color-scheme:light;
+ background:#fff;
+ color:#111317;
+}
+:root[data-theme="light"] body,
+:root[data-theme="light"] #root {
+ color:#111317;
+ background:#fff;
+}
+:root[data-theme="light"] .header {
+ background:rgba(255,255,255,.96);
+ border-color:rgba(17,19,23,.14);
+}
+:root[data-theme="light"] .brand { color:#111317; }
+:root[data-theme="light"] .nav a { color:#5f636b; }
+:root[data-theme="light"] .nav a:hover,
+:root[data-theme="light"] .nav a.active { color:#111317; }
+:root[data-theme="light"] .page-intro h1,
+:root[data-theme="light"] .section-head h2,
+:root[data-theme="light"] .projects-library-heading h2,
+:root[data-theme="light"] .projects-method h2,
+:root[data-theme="light"] .learning-paths-intro-grid h2,
+:root[data-theme="light"] .guided-path-card h2 { color:#111317; }
+:root[data-theme="light"] .page-intro p,
+:root[data-theme="light"] .projects-library-heading p { color:#5f636b; }
+:root[data-theme="light"] .eyebrow,
+:root[data-theme="light"] .section-kicker { color:#2a60e6; }
+
+/* Projects: replace the near-black hero with the reference blue. */
+.projects-featured {
+ border:1px solid #2a60e6;
+ border-radius:2px;
+ background:#2a60e6;
+ color:#fff;
+ box-shadow:none;
+}
+.projects-featured:hover {
+ border-color:#174ac6;
+ background:#2458d8;
+}
+.projects-featured>div:first-child>span,
+.projects-featured-visual>span,
+.projects-featured-visual>small { color:rgba(255,255,255,.82); }
+.projects-featured h2 { color:#fff; }
+.projects-featured p { color:rgba(255,255,255,.88); }
+.projects-featured>b { color:#fff; }
+.projects-featured .stack-list span {
+ border-color:rgba(255,255,255,.34);
+ color:#fff;
+ background:rgba(255,255,255,.10);
+}
+.projects-featured-visual {
+ border-color:rgba(255,255,255,.3);
+ border-radius:2px;
+ background:rgba(9,37,116,.18);
+}
+.projects-featured-visual>div {
+ border-color:rgba(255,255,255,.55);
+ border-radius:3px;
+ color:#fff;
+ background:rgba(255,255,255,.10);
+ box-shadow:none;
+}
+.projects-library-heading>span,
+.projects-results-line>span { color:var(--muted); }
+.projects-controls>label>span { color:var(--muted); }
+.projects-controls select,
+.projects-search {
+ border-color:var(--line);
+ border-radius:2px;
+ color:var(--text);
+ background:var(--panel);
+}
+.projects-search input { color:var(--text); }
+.projects-search input::placeholder { color:var(--subtle); }
+.projects-search button { color:var(--muted); }
+.projects-results-line { border-color:var(--line); }
+.projects-results-line button { color:var(--accent); }
+.projects-method {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--bg-soft);
+}
+.projects-method-steps span {
+ border-color:var(--line);
+ border-radius:2px;
+ color:var(--muted);
+}
+
+/* Research papers: neutral archive cards and solid blue actions. */
+.papers-intro-strip {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--line);
+}
+.papers-intro-strip>div { background:var(--panel); }
+.papers-intro-strip span,
+.paper-card-index,
+.papers-results-line { color:var(--muted); }
+.papers-intro-strip b { color:var(--text); }
+.papers-search {
+ border-color:var(--line);
+ border-radius:2px;
+ color:var(--muted);
+ background:var(--panel);
+}
+.papers-search input { color:var(--text); }
+.papers-search input::placeholder { color:var(--subtle); }
+.papers-search button { color:var(--muted); }
+.papers-toolbar select {
+ border-color:var(--line);
+ border-radius:2px;
+ color:var(--text);
+ background:var(--panel);
+}
+.papers-results-line { border-color:var(--line); color:var(--muted); }
+.paper-card {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--panel);
+ box-shadow:none;
+}
+.paper-card:hover {
+ border-color:var(--accent);
+ box-shadow:0 5px 20px rgba(17,19,23,.07);
+}
+.paper-card-top { color:var(--accent); }
+.paper-card-top span:last-child,
+.paper-card-index,
+.paper-card-bottom>span { color:var(--muted); }
+.paper-card h2 { color:var(--text); }
+.paper-authors,.paper-summary { color:var(--muted); }
+.paper-card-bottom { border-color:var(--line); }
+.papers-reading-note {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--bg-soft);
+}
+.papers-reading-note h2 { color:var(--text); }
+.papers-reading-note p { color:var(--muted); }
+
+/* Design blueprints: neutral cards, blue category and icon system. */
+.blueprints-intro-strip {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--line);
+}
+.blueprints-intro-strip>div { background:var(--panel); }
+.blueprints-intro-strip span,
+.blueprint-index,
+.blueprints-results-line { color:var(--muted); }
+.blueprints-intro-strip b { color:var(--text); }
+.blueprints-search {
+ border-color:var(--line);
+ border-radius:2px;
+ color:var(--muted);
+ background:var(--panel);
+}
+.blueprints-search input { color:var(--text); }
+.blueprints-search input::placeholder { color:var(--subtle); }
+.blueprints-search button { color:var(--muted); }
+.blueprints-toolbar select {
+ border-color:var(--line);
+ border-radius:2px;
+ color:var(--text);
+ background:var(--panel);
+}
+.blueprints-results-line { border-color:var(--line); color:var(--muted); }
+.blueprint-card {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--panel);
+ box-shadow:none;
+}
+.blueprint-card:hover {
+ border-color:var(--accent);
+ box-shadow:0 5px 20px rgba(17,19,23,.07);
+}
+.blueprint-icon {
+ border:1px solid rgba(42,96,230,.20);
+ border-radius:2px;
+ color:var(--accent);
+ background:var(--accent-soft);
+}
+.blueprint-category { color:var(--accent); }
+.blueprint-card h2 { color:var(--text); }
+.blueprint-card>p { color:var(--muted); }
+.blueprint-tags span {
+ border-color:var(--line);
+ border-radius:2px;
+ color:var(--muted);
+ background:var(--bg-soft);
+}
+.blueprint-card-bottom { border-color:var(--line); }
+.blueprint-card-bottom>span { color:var(--muted); }
+.blueprints-reading-note {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--bg-soft);
+}
+.blueprints-reading-note h2 { color:var(--text); }
+.blueprints-reading-note p { color:var(--muted); }
+
+/* Resource library: restore consistent white cards and readable controls. */
+.resource-controls {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--bg-soft);
+}
+.resource-search {
+ border-color:var(--line);
+ border-radius:2px;
+ color:var(--muted);
+ background:var(--panel);
+}
+.resource-search input { color:var(--text); }
+.resource-search input::placeholder { color:var(--subtle); }
+.resource-card {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--panel);
+ box-shadow:none;
+}
+.resource-card:hover {
+ border-color:var(--accent);
+ box-shadow:0 5px 20px rgba(17,19,23,.07);
+}
+.resource-card-top { color:var(--muted); }
+.resource-card h3 { color:var(--text); }
+.resource-card p { color:var(--muted); }
+.resource-card-bottom { border-color:var(--line); color:var(--muted); }
+.resource-card-bottom a:not(.resource-open-button) {
+ border-color:var(--line);
+ border-radius:2px;
+ color:var(--accent);
+}
+
+/* All library CTA buttons use one consistent, solid blue treatment. */
+.project-card .card-link,
+.paper-card-bottom a,
+.blueprint-card-bottom a,
+.resource-card-bottom .resource-open-button {
+ min-height:40px;
+ border:1px solid #2a60e6;
+ border-radius:2px;
+ color:#fff;
+ background:#2a60e6;
+ box-shadow:none;
+ font-family:'IBM Plex Mono',monospace;
+ font-size:9px;
+ font-weight:500;
+ letter-spacing:.35px;
+ text-transform:uppercase;
+}
+.project-card .card-link:hover,
+.paper-card-bottom a:hover,
+.blueprint-card-bottom a:hover,
+.resource-card-bottom .resource-open-button:hover {
+ border-color:#174ac6;
+ color:#fff;
+ background:#174ac6;
+ box-shadow:none;
+ transform:translateY(-1px);
+}
+.project-card .card-link svg,
+.paper-card-bottom a svg,
+.blueprint-card-bottom a svg,
+.resource-card-bottom .resource-open-button svg { color:#fff; }
+.project-card .card-link:focus-visible,
+.paper-card-bottom a:focus-visible,
+.blueprint-card-bottom a:focus-visible,
+.resource-card-bottom .resource-open-button:focus-visible {
+ outline:2px solid var(--accent);
+ outline-offset:3px;
+}
+
+/* Learning Paths: curriculum, module rail and milestone surfaces. */
+:root[data-theme="light"] .learning-paths-page .learning-paths-intro-grid,
+:root[data-theme="light"] .guided-path-card {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--panel);
+ box-shadow:none;
+}
+:root[data-theme="light"] .learning-paths-kicker,
+:root[data-theme="light"] .learning-paths-principles b,
+:root[data-theme="light"] .guided-path-card-top,
+:root[data-theme="light"] .guided-path-outcome>span,
+:root[data-theme="light"] .guided-phase-weeks,
+:root[data-theme="light"] .guided-phase-number,
+:root[data-theme="light"] .guided-phase-deliverable b {
+ color:var(--accent);
+}
+:root[data-theme="light"] .learning-paths-intro-grid p,
+:root[data-theme="light"] .learning-paths-principles span,
+:root[data-theme="light"] .guided-path-description,
+:root[data-theme="light"] .guided-path-meta span,
+:root[data-theme="light"] .guided-path-outcome p,
+:root[data-theme="light"] .guided-phase-content>p,
+:root[data-theme="light"] .guided-phase-content li,
+:root[data-theme="light"] .guided-phase-deliverable p {
+ color:var(--muted);
+}
+:root[data-theme="light"] .guided-path-meta {
+ border-color:var(--line);
+}
+:root[data-theme="light"] .guided-path-meta b,
+:root[data-theme="light"] .guided-path-card h2,
+:root[data-theme="light"] .guided-phase-content h3,
+:root[data-theme="light"] .guided-phase-content>b {
+ color:var(--text);
+}
+:root[data-theme="light"] .guided-path-details {
+ border-color:var(--line);
+}
+:root[data-theme="light"] .guided-path-details summary {
+ color:var(--text);
+}
+:root[data-theme="light"] .guided-phase {
+ border-color:var(--line);
+}
+:root[data-theme="light"] .guided-phase-number {
+ border-color:rgba(42,96,230,.35);
+ border-radius:2px;
+}
+:root[data-theme="light"] .guided-phase-deliverable {
+ border-left-color:var(--accent);
+ border-radius:0 2px 2px 0;
+ background:var(--accent-soft);
+}
+:root[data-theme="light"] .guided-path-linked-items {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--bg-soft);
+}
+:root[data-theme="light"] .guided-path-linked-items>b {
+ color:var(--accent);
+}
+:root[data-theme="light"] .guided-path-linked-item {
+ border-color:var(--line);
+ border-radius:2px;
+ color:var(--text);
+ background:var(--panel);
+}
+:root[data-theme="light"] .guided-path-linked-item:hover {
+ border-color:var(--accent);
+ background:var(--accent-soft);
+}
+:root[data-theme="light"] .guided-path-linked-item.active {
+ border-color:var(--accent);
+ color:var(--text);
+ background:var(--accent-soft);
+ box-shadow:inset 3px 0 0 var(--accent);
+}
+:root[data-theme="light"] .guided-path-linked-item>span:first-child {
+ border-color:rgba(42,96,230,.30);
+ border-radius:50%;
+ color:var(--accent);
+}
+:root[data-theme="light"] .guided-path-linked-item>span:nth-child(2) { color:var(--text); }
+:root[data-theme="light"] .guided-path-linked-item small,
+:root[data-theme="light"] .guided-path-linked-item>svg { color:var(--muted); }
+:root[data-theme="light"] .guided-path-curriculum-layout>.guided-path-linked-items>b {
+ background:linear-gradient(180deg,#fafafa 78%,rgba(250,250,250,0));
+}
+:root[data-theme="light"] .guided-path-linked-items {
+ scrollbar-color:rgba(42,96,230,.35) transparent;
+}
+:root[data-theme="light"] .learning-paths-note {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--bg-soft);
+}
+:root[data-theme="light"] .learning-paths-note>svg,
+:root[data-theme="light"] .learning-paths-note>a { color:var(--accent); }
+:root[data-theme="light"] .learning-paths-note p { color:var(--muted); }
+:root[data-theme="light"] .learning-paths-note p b { color:var(--text); }
+:root[data-theme="light"] .learning-path-topic-detail {
+ border-color:var(--line);
+ border-radius:2px;
+ background:var(--panel);
+}
+:root[data-theme="light"] .learning-path-topic-detail h2 { color:var(--text); }
+:root[data-theme="light"] .guided-path-cloud-progress { color:var(--muted); }
+:root[data-theme="light"] .guided-path-cloud-progress .progress-track {
+ background:#e6e8ed;
+}
+:root[data-theme="light"] .guided-path-cloud-progress .progress-track i {
+ background:var(--accent);
+}
+
+/* Dark mode: same components, graphite panels with the same blue accent. */
+:root[data-theme="dark"] .projects-featured { color:#fff; background:#2a60e6; border-color:#2a60e6; }
+:root[data-theme="dark"] .projects-featured h2,
+:root[data-theme="dark"] .projects-featured p,
+:root[data-theme="dark"] .projects-featured>b,
+:root[data-theme="dark"] .projects-featured>div:first-child>span,
+:root[data-theme="dark"] .projects-featured-visual>span,
+:root[data-theme="dark"] .projects-featured-visual>small { color:#fff; }
+:root[data-theme="dark"] .projects-featured-visual { background:rgba(9,37,116,.18); border-color:rgba(255,255,255,.3); }
+:root[data-theme="dark"] .projects-controls select,
+:root[data-theme="dark"] .projects-search { color:var(--text); background:#111317; border-color:var(--line); }
+:root[data-theme="dark"] .projects-search input { color:var(--text); }
+:root[data-theme="dark"] .papers-intro-strip>div,
+:root[data-theme="dark"] .paper-card,
+:root[data-theme="dark"] .blueprint-card,
+:root[data-theme="dark"] .resource-card,
+:root[data-theme="dark"] .guided-path-card { background:#111317; }
+:root[data-theme="dark"] .papers-intro-strip span,
+:root[data-theme="dark"] .paper-card-top,
+:root[data-theme="dark"] .paper-card-index,
+:root[data-theme="dark"] .paper-card-bottom>span,
+:root[data-theme="dark"] .blueprints-intro-strip span,
+:root[data-theme="dark"] .blueprint-index,
+:root[data-theme="dark"] .blueprints-results-line,
+:root[data-theme="dark"] .blueprint-card-bottom>span,
+:root[data-theme="dark"] .resource-card-top,
+:root[data-theme="dark"] .resource-card-bottom { color:var(--muted); }
+:root[data-theme="dark"] .papers-intro-strip b,
+:root[data-theme="dark"] .paper-card h2,
+:root[data-theme="dark"] .blueprints-intro-strip b,
+:root[data-theme="dark"] .blueprint-card h2,
+:root[data-theme="dark"] .resource-card h3,
+:root[data-theme="dark"] .guided-path-card h2 { color:var(--text); }
+:root[data-theme="dark"] .paper-authors,
+:root[data-theme="dark"] .paper-summary,
+:root[data-theme="dark"] .blueprint-card>p,
+:root[data-theme="dark"] .resource-card p { color:var(--muted); }
+:root[data-theme="dark"] .blueprint-icon { color:var(--accent); background:var(--accent-soft); border-color:var(--line); }
+:root[data-theme="dark"] .blueprint-category,
+:root[data-theme="dark"] .learning-paths-kicker,
+:root[data-theme="dark"] .learning-paths-principles b,
+:root[data-theme="dark"] .guided-path-card-top,
+:root[data-theme="dark"] .guided-path-outcome>span,
+:root[data-theme="dark"] .guided-phase-weeks,
+:root[data-theme="dark"] .guided-phase-number,
+:root[data-theme="dark"] .guided-phase-deliverable b { color:var(--accent); }
+:root[data-theme="dark"] .guided-path-linked-items,
+:root[data-theme="dark"] .guided-phase-deliverable,
+:root[data-theme="dark"] .learning-paths-note,
+:root[data-theme="dark"] .learning-paths-page .learning-paths-intro-grid,
+:root[data-theme="dark"] .learning-path-topic-detail { background:#111317; border-color:var(--line); }
+:root[data-theme="dark"] .guided-path-linked-items>b { color:var(--accent); }
+:root[data-theme="dark"] .guided-path-linked-item { color:var(--text); background:#0b0d10; border-color:var(--line); }
+:root[data-theme="dark"] .guided-path-linked-item>span:nth-child(2),
+:root[data-theme="dark"] .guided-path-card h2,
+:root[data-theme="dark"] .guided-phase-content h3,
+:root[data-theme="dark"] .guided-path-details summary { color:var(--text); }
+:root[data-theme="dark"] .guided-path-linked-item.active { border-color:var(--accent); background:var(--accent-soft); box-shadow:inset 3px 0 0 var(--accent); }
+:root[data-theme="dark"] .guided-path-curriculum-layout>.guided-path-linked-items>b { background:linear-gradient(180deg,#111317 78%,rgba(17,19,23,0)); }
+:root[data-theme="dark"] .guided-phase { border-color:var(--line); }
+:root[data-theme="dark"] .guided-phase-deliverable { border-left-color:var(--accent); }
+:root[data-theme="dark"] .guided-path-meta,
+:root[data-theme="dark"] .guided-path-details { border-color:var(--line); }
+:root[data-theme="dark"] .guided-path-meta b { color:var(--text); }
+:root[data-theme="dark"] .guided-path-description,
+:root[data-theme="dark"] .guided-path-meta span,
+:root[data-theme="dark"] .guided-path-outcome p,
+:root[data-theme="dark"] .guided-phase-content>p,
+:root[data-theme="dark"] .guided-phase-content li,
+:root[data-theme="dark"] .guided-phase-deliverable p,
+:root[data-theme="dark"] .guided-path-linked-item small { color:var(--muted); }
+:root[data-theme="dark"] .guided-path-linked-item>span:first-child { color:var(--accent); border-color:var(--line-bright); }
+:root[data-theme="dark"] .guided-path-cloud-progress .progress-track { background:#24272d; }
+:root[data-theme="dark"] .guided-path-cloud-progress .progress-track i { background:var(--accent); }
+
+/* Common form, empty-state and about-page surfaces still used by legacy routes. */
+:root[data-theme="light"] select,
+:root[data-theme="light"] input,
+:root[data-theme="light"] textarea { color:var(--text); }
+:root[data-theme="light"] select { background:#fff; border-color:var(--line); }
+:root[data-theme="light"] .empty-state { border-color:var(--line); color:var(--muted); }
+:root[data-theme="light"] .about-grid p,
+:root[data-theme="light"] .about-principles p { color:var(--muted); }
+:root[data-theme="light"] .about-principles>div { border-color:var(--line); border-radius:2px; background:var(--panel); }
+:root[data-theme="light"] .about-principles span { color:var(--accent); }
+:root[data-theme="light"] .about-principles b { color:var(--text); }
+:root[data-theme="dark"] .about-principles>div { border-color:var(--line); border-radius:2px; background:#111317; }
