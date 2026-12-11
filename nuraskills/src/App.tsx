@@ -1250,6 +1250,66 @@ function Papers(){
 }
 
 
+
+function SystemDesignSimulator(){
+ const [traffic,setTraffic]=useState(1200);
+ const [cacheHit,setCacheHit]=useState(75);
+ const [appServers,setAppServers]=useState(3);
+ const [databaseCapacity,setDatabaseCapacity]=useState(700);
+ const [playing,setPlaying]=useState(true);
+ const appCapacity=appServers*700;
+ const cacheCapacity=4000;
+ const missRate=1-cacheHit/100;
+ const appUtil=traffic/appCapacity;
+ const cacheUtil=traffic/cacheCapacity;
+ const databaseLoad=traffic*missRate;
+ const databaseUtil=databaseLoad/databaseCapacity;
+ const served=Math.min(traffic,appCapacity,cacheCapacity,missRate>0?databaseCapacity/missRate:traffic);
+ const dropped=Math.max(0,traffic-served);
+ const pct=(n:number)=>Math.max(0,Math.min(100,n*100));
+ const status=(n:number)=>n>=1?'OVER CAPACITY':n>=.8?'HIGH LOAD':'HEALTHY';
+ const statusClass=(n:number)=>n>=1?'overload':n>=.8?'warning':'healthy';
+ const fmt=(n:number)=>Math.round(n).toLocaleString('en-US');
+ const flowRate=fmt(served);
+ return <section className="system-design-lab" aria-labelledby="system-design-lab-title">
+  <div className="sd-lab-heading"><div><Eyebrow>INTERACTIVE ARCHITECTURE BLUEPRINT</Eyebrow><h2 id="system-design-lab-title">System design, <span className="gradient-text">in motion.</span></h2><p>Adjust live traffic, cache efficiency and infrastructure capacity. Watch requests move through a scalable web architecture and see where bottlenecks form.</p></div><button className="sd-play-toggle" onClick={()=>setPlaying(v=>!v)} aria-pressed={playing}><span className={playing?'sd-live-dot':'sd-paused-dot'}/>{playing?'PAUSE ANIMATION':'PLAY ANIMATION'}</button></div>
+  <div className="sd-architecture-scroll">
+   <div className={'sd-architecture '+(playing?'is-playing':'is-paused')}>
+    <div className="sd-node"><span className="sd-node-icon">01</span><small>ENTRY POINT</small><b>Clients</b><strong>{fmt(traffic)} <i>req/s</i></strong><em>Web · Mobile · API</em></div>
+    <div className="sd-connector"><span className="sd-line"/><span className="sd-packet packet-one"/><span className="sd-arrow">›</span></div>
+    <div className="sd-node"><span className="sd-node-icon">02</span><small>EDGE LAYER</small><b>CDN</b><strong>Global <i>edge</i></strong><em>Static assets · TLS</em></div>
+    <div className="sd-connector"><span className="sd-line"/><span className="sd-packet packet-two"/><span className="sd-arrow">›</span></div>
+    <div className="sd-node"><span className="sd-node-icon">03</span><small>TRAFFIC ROUTING</small><b>Load balancer</b><strong>{fmt(served)} <i>req/s</i></strong><em>Health checks · Routing</em></div>
+    <div className="sd-connector"><span className="sd-line"/><span className="sd-packet packet-three"/><span className="sd-arrow">›</span></div>
+    <div className={'sd-node '+statusClass(appUtil)}><span className="sd-node-icon">04</span><small>COMPUTE TIER</small><b>App servers</b><strong>{appServers} <i>instances</i></strong><em>{Math.round(pct(appUtil))}% capacity used</em><div className="sd-mini-bar"><span style={{width:pct(appUtil)+'%'}}/></div></div>
+    <div className="sd-connector"><span className="sd-line"/><span className="sd-packet packet-four"/><span className="sd-arrow">›</span></div>
+    <div className="sd-node"><span className="sd-node-icon">05</span><small>CACHE LAYER</small><b>Redis cache</b><strong>{cacheHit}% <i>hit rate</i></strong><em>{fmt(databaseLoad)} cache misses/s</em><div className="sd-mini-bar"><span style={{width:pct(cacheUtil)+'%'}}/></div></div>
+    <div className="sd-connector"><span className="sd-line"/><span className="sd-packet packet-five"/><span className="sd-arrow">›</span></div>
+    <div className={'sd-node '+statusClass(databaseUtil)}><span className="sd-node-icon">06</span><small>PERSISTENCE</small><b>Database</b><strong>{fmt(databaseLoad)} <i>reads/s</i></strong><em>{Math.round(pct(databaseUtil))}% capacity used</em><div className="sd-mini-bar"><span style={{width:pct(databaseUtil)+'%'}}/></div></div>
+   </div>
+  </div>
+  <div className="sd-legend"><span><i className="sd-legend-dot healthy-dot"/>Healthy</span><span><i className="sd-legend-dot warning-dot"/>High load</span><span><i className="sd-legend-dot overload-dot"/>Over capacity</span><span className="sd-legend-note">Illustrative request-flow model · not a production benchmark</span></div>
+  <div className="sd-controls">
+   <div className="sd-controls-title"><div><Eyebrow>LIVE PARAMETERS</Eyebrow><h3>Shape the workload</h3></div><button onClick={()=>{setTraffic(1200);setCacheHit(75);setAppServers(3);setDatabaseCapacity(700)}}>RESET PARAMETERS ↺</button></div>
+   <div className="sd-control-grid">
+    <label className="sd-control"><span>Incoming traffic <b>{fmt(traffic)} req/s</b></span><input type="range" min="100" max="5000" step="100" value={traffic} onChange={e=>setTraffic(Number(e.target.value))}/><small>100 <i>Requests per second</i> 5,000</small></label>
+    <label className="sd-control"><span>Cache hit rate <b>{cacheHit}%</b></span><input type="range" min="0" max="95" step="1" value={cacheHit} onChange={e=>setCacheHit(Number(e.target.value))}/><small>0% <i>Cached responses</i> 95%</small></label>
+    <label className="sd-control"><span>Application servers <b>{appServers} instances</b></span><input type="range" min="1" max="8" step="1" value={appServers} onChange={e=>setAppServers(Number(e.target.value))}/><small>1 <i>700 req/s each</i> 8</small></label>
+    <label className="sd-control"><span>Database capacity <b>{fmt(databaseCapacity)} reads/s</b></span><input type="range" min="200" max="2500" step="50" value={databaseCapacity} onChange={e=>setDatabaseCapacity(Number(e.target.value))}/><small>200 <i>Read capacity</i> 2,500</small></label>
+   </div>
+  </div>
+  <div className="sd-outcomes">
+   <div><small>ESTIMATED THROUGHPUT</small><b>{flowRate} <i>req/s</i></b><span>Requests served by the model</span></div>
+   <div className={statusClass(appUtil)}><small>APP TIER UTILISATION</small><b>{Math.round(pct(appUtil))}%</b><span>{status(appUtil)} · {fmt(appCapacity)} req/s capacity</span></div>
+   <div className={statusClass(databaseUtil)}><small>DATABASE UTILISATION</small><b>{Math.round(pct(databaseUtil))}%</b><span>{status(databaseUtil)} · {fmt(databaseCapacity)} reads/s capacity</span></div>
+   <div className={dropped>0?'overload':''}><small>UNSERVED REQUESTS</small><b>{fmt(dropped)} <i>req/s</i></b><span>{dropped>0?'Scale the bottleneck tier':'All incoming requests served'}</span></div>
+  </div>
+  <div className="sd-insight"><span>DESIGN INSIGHT</span><p>{appUtil>=1?'The application tier is the bottleneck. Add app instances or optimise request handling.':databaseUtil>=1?'The database is the bottleneck. Improve cache hit rate, add read replicas, or optimise queries.':databaseUtil>=.8?'Database load is approaching capacity. Raise cache efficiency or expand database read capacity before traffic grows.':appUtil>=.8?'Application capacity is approaching its limit. Add instances or reduce work per request.':'The current configuration has headroom. Continue increasing traffic to explore where the next bottleneck appears.'}</p></div>
+  <p className="sd-model-note">Model assumptions: each application instance handles up to 700 requests/s; the cache layer handles up to 4,000 requests/s; cache misses become database reads; the database capacity is adjustable. The model estimates steady-state throughput and does not simulate latency, write traffic, retries, network limits or autoscaling.</p>
+ </section>;
+}
+
+
 const designBlueprints = [
  {id:'system-design',category:'SYSTEM ARCHITECTURE',title:'System Design Fundamentals',description:'Design scalable, reliable services by understanding core architecture decisions and trade-offs.',tags:['Scalability','Load balancing','Caching'],level:'FOUNDATION',url:'https://github.com/donnemartin/system-design-primer'},
  {id:'distributed-systems',category:'SYSTEM ARCHITECTURE',title:'Distributed Systems',description:'Explore consistency, replication, consensus, fault tolerance and coordination across machines.',tags:['CAP theorem','Consensus','Replication'],level:'ADVANCED',url:'https://github.com/donnemartin/system-design-primer'},
@@ -1269,6 +1329,7 @@ function DesignBlueprints(){
  return <main className="page container blueprints-page">
   <PageIntro eyebrow="THE ENGINEERING DESIGN LIBRARY" title={<>Design the systems<br/><span className="gradient-text">behind the future.</span></>} desc="Explore architecture patterns, engineering blueprints and technical design principles. Understand how modern systems are structured, connected, deployed and scaled."/>
   <section className="blueprints-intro-strip"><div><span>CURATED COLLECTION</span><b>{designBlueprints.length} BLUEPRINTS</b></div><div><span>ENGINEERING DOMAINS</span><b>{categories.length-1} DOMAINS</b></div><div><span>DESIGN PHILOSOPHY</span><b>THINK / DESIGN / BUILD</b></div></section>
+  <SystemDesignSimulator/>
   <div className="blueprints-toolbar">
    <label className="blueprints-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search blueprints, systems and technologies..." aria-label="Search design blueprints"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label>
    <select value={category} onChange={e=>setCategory(e.target.value)} aria-label="Filter blueprints by category">{categories.map(item=><option key={item} value={item}>{item==='ALL'?'All blueprints':item}</option>)}</select>
