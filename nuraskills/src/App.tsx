@@ -7,7 +7,6 @@ import { AuthPage, DashboardPage } from './auth/AccountPages';
 import { useAuth } from './auth/AuthContext';
 import { supabase } from './lib/supabase';
 import { getTopicLearningContent } from './data/learningContent';
-import HomeKineticVisual from './HomeKineticVisual';
 
 
 function AccountNav(){const {user}=useAuth();return <Link className="button button-small account-nav-button" to={user?'/dashboard':'/account'}>{user?'My learning':'Sign in'} <ArrowUpRight size={14}/></Link>}
@@ -49,7 +48,6 @@ function Home(){
  return <main className="internals-home">
   <div className="home-announcement"><span>NEW / NURA LABS</span><p>Explore formulas and interactive models across AI, machine learning and quantum computing.</p><Link to="/labs">Open the labs <ArrowUpRight size={13}/></Link></div>
   <section className="hero container platform-hero">
-   <div className="home-kinetic-scene" aria-hidden="true"><HomeKineticVisual/></div>
    <div className="platform-hero-copy"><div className="platform-kicker"><span>ENGINEERING KNOWLEDGE / NURASKILLS</span><span>LEARN · EXPLORE · BUILD</span></div><h1>Learn how<br/>modern systems<br/><em>actually work.</em></h1><p>Build a deeper understanding of AI, machine learning, software engineering and the systems behind the technologies you use every day.</p><div className="hero-actions platform-hero-actions"><Link className="button" to="/roadmaps">Start learning <ArrowUpRight size={15}/></Link><Link className="button button-ghost" to="/labs">Explore free models <ArrowRight size={15}/></Link></div><div className="platform-proof"><span>Structured roadmaps</span><span>Practical projects</span><span>Research references</span></div></div>
    <div className="lesson-preview-card"><div className="lesson-preview-top"><span>INSIDE A CONCEPT</span><span>AI / 01</span></div><div className="lesson-preview-title"><div><small>MODEL EXPLAINER</small><h2>From scores<br/>to probabilities.</h2></div><span className="lesson-preview-chip">LIVE MODEL</span></div><p className="lesson-preview-description">A model can assign a score to each possible next token. Softmax turns those scores into a probability distribution.</p><div className="lesson-preview-formula">pᵢ = exp(zᵢ / T) / Σⱼ exp(zⱼ / T)</div><div className="lesson-preview-bars">{[['“the”','63.1%','63.1%'],['“a”','28.4%','28.4%'],['“one”','8.5%','8.5%']].map(([label,value,width])=><div key={label}><span>{label}</span><i><u style={{width}}/></i><b>{value}</b></div>)}</div><div className="lesson-preview-foot"><span>ILLUSTRATIVE LOGITS</span><span>[2.4, 1.6, 0.4] · T = 1.0</span></div><Link className="lesson-preview-link" to="/labs">Change temperature and explore <ArrowUpRight size={14}/></Link></div>
    <div className="platform-hero-footer"><span>01 / FIRST PRINCIPLES</span><span>02 / VISUAL EXPLANATIONS</span><span>03 / HANDS-ON PRACTICE</span></div>
