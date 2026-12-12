@@ -7,6 +7,7 @@ import { AuthPage, DashboardPage } from './auth/AccountPages';
 import { useAuth } from './auth/AuthContext';
 import { supabase } from './lib/supabase';
 import { getTopicLearningContent } from './data/learningContent';
+import HomeKineticVisual from './HomeKineticVisual';
 
 
 function AccountNav(){const {user}=useAuth();return <Link className="button button-small account-nav-button" to={user?'/dashboard':'/account'}>{user?'My learning':'Sign in'} <ArrowUpRight size={14}/></Link>}
