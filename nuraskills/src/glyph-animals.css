@@ -18,3 +18,14 @@
 @media(max-width:360px){.ga-choices button{padding:0 8px 0 7px;gap:5px;font-size:12px}}
 @media(max-height:520px){.ga-avatar{display:none}.ga-masthead{gap:8px;bottom:calc(100% + 14px)}.ga-masthead h1{font-size:22px}.ga-composer{gap:10px;padding:12px 10px 10px 14px}.ga-stage{top:calc(50% + 24px)}.ga-topbar{top:max(8px,env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){.glyph-animals *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Embedded presentation within the existing NuraSkills homepage */
+.glyph-animals.ga-embedded{position:relative;inset:auto;z-index:1;width:100%;height:760px;min-height:620px;max-height:82vh;margin:34px 0 78px;border:1px solid rgba(120,145,210,.22);border-radius:18px;overflow:hidden}
+.ga-embedded .ga-home{display:none}
+.ga-embedded .ga-topbar{top:18px}
+.ga-embedded .ga-stage{top:52%}
+.ga-embedded .ga-tweaks-open{top:18px;right:18px}
+.ga-embedded .ga-hint{left:18px;bottom:18px}
+.ga-embedded .ga-panel{top:18px;right:18px;max-height:calc(100% - 36px)}
+@media(max-width:920px){.ga-embedded .ga-topbar{top:64px}.ga-embedded .ga-tweaks-open{top:18px}}
+@media(max-width:720px){.glyph-animals.ga-embedded{height:720px;min-height:620px;max-height:none;margin:26px 0 54px}.ga-embedded .ga-panel{top:auto;bottom:12px;left:12px;right:12px;max-height:65%}.ga-embedded .ga-tweaks-open{top:auto;bottom:12px}.ga-embedded .ga-stage{top:52%}}
