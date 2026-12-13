@@ -4754,3 +4754,24 @@ p,li,dt,dd { color:var(--muted); }
 :root[data-theme="light"] :is(.system-design-lab,.distributed-sim,.microservices-sim,.aiapp-sim,.rag-sim,.cloudnative-sim,.dbarch-sim,.platform-sim,.security-sim) :is(.sd-lab-heading h2,.ds-heading h2,.ms-heading h2,.aiapp-head h2,.rag-head h2,.cn-head h2,.dbarch-head h2,.platform-head h2,.security-head h2) span{color:#2a60e6!important}
 :root[data-theme="light"] :is(.system-design-lab,.distributed-sim,.microservices-sim,.aiapp-sim,.rag-sim,.cloudnative-sim,.dbarch-sim,.platform-sim,.security-sim) :is(.sd-play-toggle,.ds-play,.ms-play,.cn-live,.dbarch-live,.platform-live,.security-live){color:#2a60e6!important;background:#fff!important;border-color:rgba(42,96,230,.25)!important}
 :root[data-theme="light"] :is(.system-design-lab,.distributed-sim,.microservices-sim,.aiapp-sim,.rag-sim,.cloudnative-sim,.dbarch-sim,.platform-sim,.security-sim) :is(.sd-play-toggle i,.ds-play i,.ms-play i,.cn-live i,.dbarch-live i,.platform-live i,.security-live i){background:#2a60e6!important;box-shadow:0 0 7px rgba(42,96,230,.35)!important}
+
+
+/* Homepage visual refinement: Glyph Animals first, neutral hero background. */
+.platform-hero { color:var(--text); }
+.platform-hero::before { display:none !important; content:none !important; }
+.platform-kicker,.platform-proof,.platform-hero-footer { color:var(--muted); }
+.platform-hero-copy h1,.platform-hero-copy h1 em { color:var(--text); }
+.platform-hero-copy h1 em { color:var(--accent); }
+.platform-hero-copy>p { color:var(--muted); }
+.platform-hero .button { color:#fff; background:var(--accent); border-color:var(--accent); box-shadow:none; }
+.platform-hero .button:hover { color:#fff; background:var(--accent-hover,var(--accent)); border-color:var(--accent-hover,var(--accent)); }
+.platform-hero .button-ghost { color:var(--text); border-color:var(--line-bright); background:transparent; box-shadow:none; }
+.platform-hero .button-ghost:hover { color:var(--text); border-color:var(--accent); background:var(--bg-soft); }
+.platform-proof { border-top-color:var(--line); }
+.platform-proof span::before { color:var(--accent); }
+.platform-hero-footer { border-top-color:var(--line); }
+.home-glyph-section { padding-top:28px; }
+.home-glyph-section .home-section-heading { margin-bottom:18px; }
+@media(max-width:760px) {
+ .home-glyph-section { padding-top:20px; }
+}
