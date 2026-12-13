@@ -57,7 +57,9 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
     let flock:Bird[]=[];
     let trails=new Float32Array(0);
     const resize=()=>{const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);cw=clamp(Math.round(width/124/Math.max(.5,current.detail)),5,24);ch=Math.round(cw*1.45);cols=Math.ceil(width/cw);rows=Math.ceil(height/ch);trails=new Float32Array(cols*rows);const count=clamp(Math.round(width*height/(48000/Math.max(.2,current.density))),3,100);flock=Array.from({length:count},(_,i)=>({x:Math.random()*width,y:Math.random()*height,vx:0,vy:0,phase:Math.random()*6.28,size:(.55+Math.random()*.85)*clamp(Math.min(width,height)*.2,80,190)*current.size,depth:.45+Math.random()*.55,seed:i+Math.random()*1000,startled:0}));};
-    const pointer=(e:PointerEvent)=>{if(reduced)return;for(const b of flock){const d=Math.hypot(b.x-e.clientX,b.y-e.clientY);if(d<240){const a=Math.atan2(b.y-e.clientY,b.x-e.clientX);b.vx+=Math.cos(a)*(240-d)*2;b.vy+=Math.sin(a)*(240-d)*2;b.startled=1.2;}}};
+    const scatter=(clientX:number,clientY:number,power=1)=>{if(reduced)return;const rect=canvas.getBoundingClientRect(),px=clientX-rect.left,py=clientY-rect.top;for(const b of flock){const d=Math.hypot(b.x-px,b.y-py);if(d<280){const a=Math.atan2(b.y-py,b.x-px);const force=(280-d)*1.65*power;b.vx+=Math.cos(a)*force;b.vy+=Math.sin(a)*force;b.startled=1.2;}}};
+    const pointer=(e:PointerEvent)=>scatter(e.clientX,e.clientY,1);
+    const wheel=(e:WheelEvent)=>{const intensity=clamp(Math.abs(e.deltaY)/120,.35,2.5);scatter(e.clientX,e.clientY,intensity);};
     const hue=(rgb:number[])=>{const a=current.hue*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a);const [r,g,b]=rgb;return [clamp(r*(.213+cos*.787-sin*.213)+g*(.715-cos*.715-sin*.715)+b*(.072-cos*.072+sin*.928),0,255),clamp(r*(.213-cos*.213+sin*.143)+g*(.715+cos*.285+sin*.14)+b*(.072-cos*.072-sin*.283),0,255),clamp(r*(.213-cos*.213-sin*.787)+g*(.715-cos*.715+sin*.715)+b*(.072+cos*.928+sin*.072),0,255)];};
     const rgb=hue(selected.rgb);
     const drawAnimal=(b:Bird,t:number)=>{
@@ -98,9 +100,9 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
       flock.sort((a,b)=>a.depth-b.depth);for(const b of flock)drawAnimal(b,elapsed);
       if(!reduced)raf.current=requestAnimationFrame(frame);
     };
-    resize();const observer=new ResizeObserver(resize);observer.observe(canvas);canvas.addEventListener('pointerdown',pointer);
+    resize();const observer=new ResizeObserver(resize);observer.observe(canvas);canvas.addEventListener('pointerdown',pointer);canvas.addEventListener('wheel',wheel,{passive:true});
     if(reduced){document.fonts?.ready.then(()=>frame(16));}else raf.current=requestAnimationFrame(frame);
-    return()=>{cancelAnimationFrame(raf.current);observer.disconnect();canvas.removeEventListener('pointerdown',pointer)};
+    return()=>{cancelAnimationFrame(raf.current);observer.disconnect();canvas.removeEventListener('pointerdown',pointer);canvas.removeEventListener('wheel',wheel)};
   },[active,current,selected]);
   useEffect(()=>draw(),[draw]);
   useEffect(()=>()=>cancelAnimationFrame(raf.current),[]);
@@ -117,7 +119,7 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
       <button className="ga-theme-toggle" type="button" aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'} title={theme==='dark'?'Light mode':'Dark mode'} onClick={()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('nura-theme',next);window.dispatchEvent(new CustomEvent('nura-theme-change',{detail:next}));}}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
     </div>
     <div className="ga-topbar"><div className="ga-choices" role="radiogroup" aria-label="Animal">{speciesButtons}</div></div>
-    <p className="ga-hint">click to scatter</p>
+    <p className="ga-hint">scroll to scatter</p>
     <button className="ga-tweaks-open" onClick={()=>setPanel(v=>!v)}><SlidersHorizontal size={15}/> Tweaks</button>
     {panel&&<aside className="ga-panel"><header><b>Tweaks</b><div><button onClick={copy}><Copy size={12}/>{copied?'Copied':'Copy'}</button><button onClick={reset}><RotateCcw size={12}/>Reset</button><button className="ga-close" onClick={()=>setPanel(false)} aria-label="Close tweaks"><X size={15}/></button></div></header><div className="ga-panel-body">
       <h3>MOVEMENT</h3>{slider('Density','density',.1,4,.05,'Number of animals in the field.')}{slider('Direction','direction',0,360,1,'Direction of travel in degrees.')}{slider('Speed','speed',.1,3,.05,'Travel speed.')}{slider('Sway','sway',0,.6,.01,'Gentle variation in the flock heading.')}{slider('Size','size',.3,2.5,.05,'Scale of each animal.')}
