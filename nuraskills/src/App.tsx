@@ -1597,7 +1597,7 @@ function MultimodalAIPipelineSimulator(){
  const [textHead,setTextHead]=useState(true);
  const [retrievalHead,setRetrievalHead]=useState(true);
  const activeHeads=[imageHead,textHead,retrievalHead].filter(Boolean).length;
- const imagePatches=Number(imageResolution)==='224'?196:Number(imageResolution)==='512'?784:1960;
+ const imagePatches=imageResolution==='224'?196:imageResolution==='512'?784:1960;
  const totalTokens=imagePatches+textTokens;
  const fusionLabel=fusion==='cross-attention'?'Cross-attention':fusion==='gated'?'Gated fusion':'Embedding concatenation';
  const reset=()=>{setImageResolution('1024');setTextTokens(512);setFusion('cross-attention');setLayers(12);setEmbeddingDim(1024);setImageHead(true);setTextHead(true);setRetrievalHead(true)};
@@ -1638,10 +1638,10 @@ function MultimodalAIPipelineSimulator(){
   <div className="mm-controls"><div className="mm-controls-head"><div><Eyebrow>LIVE PARAMETERS</Eyebrow><h3>Configure the multimodal model</h3></div><button onClick={reset}>RESET ↺</button></div>
    <div className="mm-control-grid">
     <label><span>Image input resolution <b>{imageResolution}px</b></span><select value={imageResolution} onChange={e=>setImageResolution(e.target.value)}><option value="224">224 × 224</option><option value="512">512 × 512</option><option value="1024">1024 × 1024</option></select><small>Higher resolution creates more visual patches.</small></label>
-    <label><span>Text sequence length <b>{textTokens} tokens</b></span><input type="range" min="64" max="2048" step="64" value={textTokens} onChange={e=>setTextTokens(Number(e.target.value)}/><small>64 <i>Input tokens</i> 2,048</small></label>
+    <label><span>Text sequence length <b>{textTokens} tokens</b></span><input type="range" min="64" max="2048" step="64" value={textTokens} onChange={e=>setTextTokens(Number(e.target.value))}/><small>64 <i>Input tokens</i> 2,048</small></label>
     <label><span>Fusion strategy <b>{fusionLabel}</b></span><select value={fusion} onChange={e=>setFusion(e.target.value)}><option value="cross-attention">Cross-attention</option><option value="gated">Gated fusion</option><option value="concat">Embedding concatenation</option></select><small>Controls how modality representations interact.</small></label>
-    <label><span>Transformer depth <b>{layers} layers</b></span><input type="range" min="4" max="48" step="2" value={layers} onChange={e=>setLayers(Number(e.target.value)}/><small>4 <i>Shared backbone layers</i> 48</small></label>
-    <label><span>Embedding dimension <b>{embeddingDim}</b></span><select value={embeddingDim} onChange={e=>setEmbeddingDim(Number(e.target.value)}><option value="512">512</option><option value="768">768</option><option value="1024">1,024</option><option value="2048">2,048</option></select><small>Shared latent representation width.</small></label>
+    <label><span>Transformer depth <b>{layers} layers</b></span><input type="range" min="4" max="48" step="2" value={layers} onChange={e=>setLayers(Number(e.target.value))}/><small>4 <i>Shared backbone layers</i> 48</small></label>
+    <label><span>Embedding dimension <b>{embeddingDim}</b></span><select value={embeddingDim} onChange={e=>setEmbeddingDim(Number(e.target.value))}><option value="512">512</option><option value="768">768</option><option value="1024">1,024</option><option value="2048">2,048</option></select><small>Shared latent representation width.</small></label>
    </div>
    <div className="mm-head-toggles"><b>ACTIVE TASK-SPECIFIC OUTPUT HEADS</b>
     <label><input type="checkbox" checked={imageHead} onChange={e=>setImageHead(e.target.checked)}/> Image classification</label>
