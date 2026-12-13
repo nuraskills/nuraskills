@@ -101,11 +101,13 @@ export default function GlyphAnimals({ embedded = false }: { embedded?: boolean 
   },[active,current,selected]);
   useEffect(()=>draw(),[draw]);
   useEffect(()=>()=>cancelAnimationFrame(raf.current),[]);
+  const speciesButtons=species.map((s,i)=><button key={s.key} type="button" role="radio" aria-checked={active===s.key} tabIndex={active===s.key?0:-1} className={active===s.key?'is-active':''} onClick={()=>setActive(s.key)} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setActive(species[(i+(e.key==='ArrowRight'?1:6))%7].key)}}}><i style={{'--swatch':s.color} as CSSProperties}/>{s.name}</button>);
   const slider=(label:string,key:keyof Tweaks,min:number,max:number,step:number,help:string)=> <label className="ga-slider" title={help}><span>{label}</span><b>{Number(current[key]).toFixed(step<1?2:0)}</b><input type="range" min={min} max={max} step={step} value={current[key]} onChange={e=>change(key,Number(e.target.value))}/></label>;
 
   return <main className={embedded ? 'glyph-animals ga-embedded' : 'glyph-animals'}>
     <canvas ref={canvasRef} className="ga-field" aria-hidden="true"/>
     <Link to="/" className="ga-home">nura<span>skills</span><small>ENGINEER THE NEXT.</small></Link>
+    <div className="ga-topbar"><div className="ga-choices" role="radiogroup" aria-label="Animal">{speciesButtons}</div></div>
     <section className="ga-stage">
       <div className="ga-masthead"><div className="ga-avatar"/><h1>{timeGreeting}</h1></div>
       <form className="ga-composer" onSubmit={e=>{e.preventDefault();submit()}}>
