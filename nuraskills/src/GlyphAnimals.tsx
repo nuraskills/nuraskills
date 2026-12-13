@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUp, Mic, Plus, Search, SlidersHorizontal, X, RotateCcw, Copy } from 'lucide-react';
 import './glyph-animals.css';
 
@@ -27,6 +27,7 @@ const glyphs = '.:;+=*%#@';
 const greeting = () => { const h=new Date().getHours(); return h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':h>=17&&h<22?'Good evening':'Still up?'; };
 
 export default function GlyphAnimals({ embedded = false, page = 'home' }: { embedded?: boolean; page?: PageKey }) {
+  const navigate=useNavigate();
   const canvasRef=useRef<HTMLCanvasElement>(null);
   const [active,setActive]=useState<SpeciesKey>(()=>pageSpecies[page]);
   const [tweaks,setTweaks]=useState<Tweaks>(baseTweaks);
@@ -107,7 +108,7 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
   },[active,current,selected]);
   useEffect(()=>draw(),[draw]);
   useEffect(()=>()=>cancelAnimationFrame(raf.current),[]);
-  const speciesButtons=(Object.keys(pageSpecies) as PageKey[]).map((key,i)=>{const s=species.find(item=>item.key===pageSpecies[key])!;return <button key={key} type="button" role="radio" aria-checked={active===s.key} tabIndex={active===s.key?0:-1} className={active===s.key?'is-active':''} onClick={()=>setActive(s.key)} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(i+(e.key==='ArrowRight'?1:7))%8;setActive(pageSpecies[(Object.keys(pageSpecies) as PageKey[])[next]])}}}><i style={{'--swatch':s.color} as CSSProperties}/>{pageLabels[key]}</button>});
+  const speciesButtons=(Object.keys(pageSpecies) as PageKey[]).map((key,i)=>{const s=species.find(item=>item.key===pageSpecies[key])!;return <button key={key} type="button" role="radio" aria-checked={active===s.key} tabIndex={active===s.key?0:-1} className={active===s.key?'is-active':''} onClick={()=>{setActive(s.key);navigate(key==='home'?'/':`/${key}`)}} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(i+(e.key==='ArrowRight'?1:7))%8;const nextPage=(Object.keys(pageSpecies) as PageKey[])[next];setActive(pageSpecies[nextPage]);navigate(nextPage==='home'?'/':`/${nextPage}`)}}}><i style={{'--swatch':s.color} as CSSProperties}/>{pageLabels[key]}</button>});
   const slider=(label:string,key:keyof Tweaks,min:number,max:number,step:number,help:string)=> <label className="ga-slider" title={help}><span>{label}</span><b>{Number(current[key]).toFixed(step<1?2:0)}</b><input type="range" min={min} max={max} step={step} value={current[key]} onChange={e=>change(key,Number(e.target.value))}/></label>;
 
   return <main className={embedded ? 'glyph-animals ga-embedded' : 'glyph-animals'}>
