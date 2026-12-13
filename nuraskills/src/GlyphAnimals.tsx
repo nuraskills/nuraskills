@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, Mic, Plus, Search, SlidersHorizontal, X, RotateCcw, Copy } from 'lucide-react';
 import './glyph-animals.css';
@@ -45,7 +45,7 @@ export default function GlyphAnimals() {
   const copy=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(current,null,2));setCopied(true);window.setTimeout(()=>setCopied(false),1400)}catch{console.info('Glyph Animals tweaks',current);setCopied(true);window.setTimeout(()=>setCopied(false),1400)}};
 
   const submit=()=>{const text=message.trim();if(!text)return;window.dispatchEvent(new CustomEvent('chat:submit',{detail:{text}}));setMessage('')};
-  const onComposerKey=(e:React.KeyboardEvent<HTMLTextAreaElement>)=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();submit()}};
+  const onComposerKey=(e:KeyboardEvent<HTMLTextAreaElement>)=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();submit()}};
 
   const draw=useCallback(()=>{
     const canvas=canvasRef.current;if(!canvas)return;
@@ -101,7 +101,7 @@ export default function GlyphAnimals() {
   },[active,current,selected]);
   useEffect(()=>draw(),[draw]);
   useEffect(()=>()=>cancelAnimationFrame(raf.current),[]);
-  const speciesButtons=species.map((s,i)=><button key={s.key} type="button" role="radio" aria-checked={active===s.key} tabIndex={active===s.key?0:-1} className={active===s.key?'is-active':''} onClick={()=>setActive(s.key)} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setActive(species[(i+(e.key==='ArrowRight'?1:6))%7].key)}}}><i style={{'--swatch':s.color} as React.CSSProperties}/>{s.name}</button>);
+  const speciesButtons=species.map((s,i)=><button key={s.key} type="button" role="radio" aria-checked={active===s.key} tabIndex={active===s.key?0:-1} className={active===s.key?'is-active':''} onClick={()=>setActive(s.key)} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setActive(species[(i+(e.key==='ArrowRight'?1:6))%7].key)}}}><i style={{'--swatch':s.color} as CSSProperties}/>{s.name}</button>);
   const slider=(label:string,key:keyof Tweaks,min:number,max:number,step:number,help:string)=> <label className="ga-slider" title={help}><span>{label}</span><b>{Number(current[key]).toFixed(step<1?2:0)}</b><input type="range" min={min} max={max} step={step} value={current[key]} onChange={e=>change(key,Number(e.target.value))}/></label>;
 
   return <main className="glyph-animals">
@@ -119,14 +119,14 @@ export default function GlyphAnimals() {
     <p className="ga-hint">click to scatter</p>
     <button className="ga-tweaks-open" onClick={()=>setPanel(v=>!v)}><SlidersHorizontal size={15}/> Tweaks</button>
     {panel&&<aside className="ga-panel"><header><b>Tweaks</b><div><button onClick={copy}><Copy size={12}/>{copied?'Copied':'Copy'}</button><button onClick={reset}><RotateCcw size={12}/>Reset</button><button className="ga-close" onClick={()=>setPanel(false)} aria-label="Close tweaks"><X size={15}/></button></div></header><div className="ga-panel-body">
-      <h3>MOVEMENT</h3>{slider('Density','density',.1,4,.05,'Number of animals in the field.')}{slider('Direction','direction',0,360,1,'Direction of travel in degrees.')}{slider('Speed','speed',.1,3,.05,'Travel speed.')}{slider('Sway','sway',0,.6,.01,'Gentle variation in the flock heading.')}{slider('Size','size',.3,2.5,.05,'Scale of each animal.')}{slider('Separation','fade',0,1,.01,'Depth fade control.')}
-      {#if active==='moth'}<h3>FLIGHT</h3>{slider('Flutter','flutter',0,2,.05,'Random flutter intensity.')}{slider('Glide','glide',0,3,.05,'Time spent gliding.')}{slider('Flap rate','flap',.1,3,.05,'Wingbeat rate.')}{/if}
-      {#if active==='rabbit'}<h3>HOPPING</h3>{slider('Burst length','burst',0,3,.05,'Length of running bursts.')}{slider('Pause length','pause',0,3,.05,'Rest between runs.')}{slider('Hop speed','hop',.1,3,.05,'Hopping cadence.')}{slider('Scare','scare',0,2,.05,'Startle response.')}{/if}
-      {#if active==='turtle'}<h3>SWIMMING</h3>{slider('Meander','meander',0,2,.05,'Lazy swimming curves.')}{/if}
-      {#if active==='squid'}<h3>SWIMMING</h3>{slider('Pulse rate','pulse',.1,3,.05,'Jet propulsion pulse rate.')}{slider('Arm length','arms',.2,2,.05,'Tentacle length.')}{/if}
-      {#if active==='owl'}<h3>FLIGHT</h3>{slider('Hover time','hover',.1,3,.05,'Time spent hovering.')}{slider('Swoop speed','swoop',.2,3,.05,'Speed during a swoop.')}{/if}
-      {#if active==='fish'}<h3>LEAPING</h3>{slider('Leap length','leap',.1,2,.05,'Distance of each leap.')}{slider('Leap height','height',0,2,.05,'Height of the leap.')}{/if}
-      {#if active==='eagle'}<h3>FLIGHT</h3>{slider('Wingbeat','wingbeat',.1,2,.05,'Wingbeat frequency.')}{/if}
+      <h3>MOVEMENT</h3>{slider('Density','density',.1,4,.05,'Number of animals in the field.')}{slider('Direction','direction',0,360,1,'Direction of travel in degrees.')}{slider('Speed','speed',.1,3,.05,'Travel speed.')}{slider('Sway','sway',0,.6,.01,'Gentle variation in the flock heading.')}{slider('Size','size',.3,2.5,.05,'Scale of each animal.')}
+      {active==='moth'&&<><h3>FLIGHT</h3>{slider('Flutter','flutter',0,2,.05,'Random flutter intensity.')}{slider('Glide','glide',0,3,.05,'Time spent gliding.')}{slider('Flap rate','flap',.1,3,.05,'Wingbeat rate.')}</>}
+      {active==='rabbit'&&<><h3>HOPPING</h3>{slider('Burst length','burst',0,3,.05,'Length of running bursts.')}{slider('Pause length','pause',0,3,.05,'Rest between runs.')}{slider('Hop speed','hop',.1,3,.05,'Hopping cadence.')}{slider('Scare','scare',0,2,.05,'Startle response.')}{/if}
+      {active==='turtle'&&<><h3>SWIMMING</h3>{slider('Meander','meander',0,2,.05,'Lazy swimming curves.')}{/if}
+      {active==='squid'&&<><h3>SWIMMING</h3>{slider('Pulse rate','pulse',.1,3,.05,'Jet propulsion pulse rate.')}{slider('Arm length','arms',.2,2,.05,'Tentacle length.')}{/if}
+      {active==='owl'&&<><h3>FLIGHT</h3>{slider('Hover time','hover',.1,3,.05,'Time spent hovering.')}{slider('Swoop speed','swoop',.2,3,.05,'Speed during a swoop.')}{/if}
+      {active==='fish'&&<><h3>LEAPING</h3>{slider('Leap length','leap',.1,2,.05,'Distance of each leap.')}{slider('Leap height','height',0,2,.05,'Height of the leap.')}{/if}
+      {active==='eagle'&&<><h3>FLIGHT</h3>{slider('Wingbeat','wingbeat',.1,2,.05,'Wingbeat frequency.')}{/if}
       <h3>LOOK</h3>{slider('Hue shift','hue',-180,180,1,'Rotate the animal palette.')}{slider('Sparkle','sparkle',0,1,.01,'Glyph shimmer amount.')}{slider('Distance fade','fade',0,1,.01,'Fade distant animals.')}{slider('Trail','trail',0,4,.05,'Trail intensity.')}{slider('Grid','grid',0,4,.05,'Background grid strength.')}{slider('ASCII detail','detail',.5,2,.05,'Character grid detail.')}
       <h3>CHAT GLASS</h3>{slider('Blur','blur',0,30,1,'Composer backdrop blur.')}{slider('Tint','tint',0,3,.05,'Glass tint amount.')}{slider('Edge','edge',0,2,.05,'Glass edge brightness.')}
     </div></aside>}
