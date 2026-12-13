@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from './auth/AuthContext';
 import { ArrowUp, ArrowUpRight, Mic, Plus, Search, SlidersHorizontal, X, RotateCcw, Copy, Moon, Sun } from 'lucide-react';
 import './glyph-animals.css';
 
@@ -28,6 +29,7 @@ const greeting = () => { const h=new Date().getHours(); return h>=5&&h<12?'Good 
 
 export default function GlyphAnimals({ embedded = false, page = 'home' }: { embedded?: boolean; page?: PageKey }) {
   const navigate=useNavigate();
+  const {user}=useAuth();
   const [theme,setTheme]=useState<'light'|'dark'>(()=>(localStorage.getItem('nura-theme') as 'light'|'dark')||'light');
   const canvasRef=useRef<HTMLCanvasElement>(null);
   const [active,setActive]=useState<SpeciesKey>(()=>pageSpecies[page]);
@@ -44,6 +46,7 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
   const current=useMemo(()=>({...tuning,...tweaks}),[tuning,tweaks]);
 
   useEffect(()=>{setActive(pageSpecies[page]);},[page]);
+  useEffect(()=>{const syncTheme=(e:Event)=>setTheme((e as CustomEvent<'light'|'dark'>).detail);window.addEventListener('nura-theme-change',syncTheme);return()=>window.removeEventListener('nura-theme-change',syncTheme)},[]);
   useEffect(()=>{try{const saved=localStorage.getItem('wild-tab:tweaks:'+active);if(saved)setTweaks({...baseTweaks,...JSON.parse(saved)});else setTweaks(baseTweaks);localStorage.setItem('wild-tab:animal',active)}catch{setTweaks(baseTweaks)}},[active]);
   useEffect(()=>{try{localStorage.setItem('wild-tab:tweaks:'+active,JSON.stringify(current))}catch{}},[active,current]);
   useEffect(()=>{const timer=window.setInterval(()=>setTimeGreeting(greeting()),60000);return()=>window.clearInterval(timer)},[]);
@@ -118,7 +121,7 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
     <div className="ga-actions">
       <button className="ga-action-link ga-search-action" type="button" onClick={()=>window.dispatchEvent(new Event('nura:open-search'))}><Search size={15}/> Search <kbd>⌘ K</kbd></button>
       <Link className="ga-action-link" to="/roadmaps">Explore <ArrowUpRight size={15}/></Link>
-      <Link className="ga-action-link" to="/account">Sign in <ArrowUpRight size={15}/></Link>
+      <Link className="ga-action-link" to={user?'/dashboard':'/account'}>{user?'My learning':'Sign in'} <ArrowUpRight size={15}/></Link>
       <button className="ga-theme-toggle" type="button" aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'} title={theme==='dark'?'Light mode':'Dark mode'} onClick={()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('nura-theme',next);window.dispatchEvent(new CustomEvent('nura-theme-change',{detail:next}));}}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}<span>{theme==='dark'?'Light mode':'Dark mode'}</span></button>
     </div>
     <div className="ga-topbar"><div className="ga-choices" role="radiogroup" aria-label="Animal">{speciesButtons}</div></div>
