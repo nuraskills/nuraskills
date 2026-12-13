@@ -20,9 +20,9 @@ const clamp = (n:number,a:number,b:number) => Math.max(a,Math.min(b,n));
 const hash = (n:number) => { const x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); };
 type Bird = { x:number; y:number; vx:number; vy:number; phase:number; size:number; depth:number; seed:number; startled:number };
 const glyphs = '.:;+=*%#@';
-const greeting = () => { const h=new Date().getHours(); return h>=5&&h<12?'Good morning, Rosalie':h>=12&&h<17?'Good afternoon, Rosalie':h>=17&&h<22?'Good evening, Rosalie':'Still up, Rosalie?'; };
+const greeting = () => { const h=new Date().getHours(); return h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':h>=17&&h<22?'Good evening':'Still up?'; };
 
-export default function GlyphAnimals() {
+export default function GlyphAnimals({ embedded = false }: { embedded?: boolean }) {
   const canvasRef=useRef<HTMLCanvasElement>(null);
   const [active,setActive]=useState<SpeciesKey>(()=>{try{return (localStorage.getItem('wild-tab:animal') as SpeciesKey)||'moth'}catch{return 'moth'}});
   const [tweaks,setTweaks]=useState<Tweaks>(baseTweaks);
@@ -104,7 +104,7 @@ export default function GlyphAnimals() {
   const speciesButtons=species.map((s,i)=><button key={s.key} type="button" role="radio" aria-checked={active===s.key} tabIndex={active===s.key?0:-1} className={active===s.key?'is-active':''} onClick={()=>setActive(s.key)} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setActive(species[(i+(e.key==='ArrowRight'?1:6))%7].key)}}}><i style={{'--swatch':s.color} as CSSProperties}/>{s.name}</button>);
   const slider=(label:string,key:keyof Tweaks,min:number,max:number,step:number,help:string)=> <label className="ga-slider" title={help}><span>{label}</span><b>{Number(current[key]).toFixed(step<1?2:0)}</b><input type="range" min={min} max={max} step={step} value={current[key]} onChange={e=>change(key,Number(e.target.value))}/></label>;
 
-  return <main className="glyph-animals">
+  return <main className={embedded ? 'glyph-animals ga-embedded' : 'glyph-animals'}>
     <canvas ref={canvasRef} className="ga-field" aria-hidden="true"/>
     <Link to="/" className="ga-home">nura<span>skills</span><small>ENGINEER THE NEXT.</small></Link>
     <div className="ga-topbar"><div className="ga-choices" role="radiogroup" aria-label="Animal">{speciesButtons}</div></div>
