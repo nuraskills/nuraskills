@@ -3,7 +3,10 @@ import { Link } from 'react-router-dom';
 import { ArrowUp, Mic, Plus, Search, SlidersHorizontal, X, RotateCcw, Copy } from 'lucide-react';
 import './glyph-animals.css';
 
-type SpeciesKey = 'moth' | 'rabbit' | 'turtle' | 'squid' | 'owl' | 'fish' | 'eagle';
+type SpeciesKey = 'moth' | 'rabbit' | 'turtle' | 'squid' | 'owl' | 'fish' | 'eagle' | 'resources';
+type PageKey = 'home' | 'labs' | 'roadmaps' | 'learning-paths' | 'projects' | 'papers' | 'blueprints' | 'resources';
+const pageSpecies: Record<PageKey, SpeciesKey> = { home:'moth', labs:'rabbit', roadmaps:'turtle', 'learning-paths':'squid', projects:'owl', papers:'fish', blueprints:'eagle', resources:'resources' };
+const pageLabels: Record<PageKey, string> = { home:'Home', labs:'Labs', roadmaps:'Roadmaps', 'learning-paths':'Learning Paths', projects:'Projects', papers:'Papers', blueprints:'Design Blueprints', resources:'Resources' };
 type Species = { key: SpeciesKey; name: string; color: string; rgb: [number, number, number]; direction: number; detail: number; speed: number; density: number; trail: number };
 const species: Species[] = [
   { key:'moth', name:'Moth', color:'#e8a27c', rgb:[232,162,124], direction:49, detail:1.3, speed:1.05, density:1.05, trail:1.55 },
@@ -12,7 +15,8 @@ const species: Species[] = [
   { key:'squid', name:'Squid', color:'#e86aa0', rgb:[232,106,160], direction:131, detail:1.3, speed:1.05, density:1, trail:.8 },
   { key:'owl', name:'Owl', color:'#d9c3a0', rgb:[217,195,160], direction:49, detail:1.3, speed:1, density:1.5, trail:.6 },
   { key:'fish', name:'Flying fish', color:'#85e3dd', rgb:[133,227,221], direction:131, detail:1.3, speed:1, density:1.3, trail:3.45 },
-  { key:'eagle', name:'Eagle', color:'#e6e9f2', rgb:[230,233,242], direction:49, detail:1.7, speed:1.4, density:.75, trail:0 },
+  { key:'eagle', name:'Design Blueprints', color:'#e6e9f2', rgb:[230,233,242], direction:49, detail:1.7, speed:1.4, density:.75, trail:0 },
+  { key:'resources', name:'Resources', color:'#a9b8ff', rgb:[169,184,255], direction:315, detail:1.45, speed:.8, density:1.2, trail:1.1 },
 ];
 type Tweaks = { density:number; speed:number; size:number; hue:number; trail:number; grid:number; detail:number; sway:number; sparkle:number; fade:number; blur:number; tint:number; edge:number; direction:number; flutter:number; glide:number; flap:number; burst:number; pause:number; hop:number; scare:number; meander:number; pulse:number; arms:number; hover:number; swoop:number; leap:number; height:number; wingbeat:number };
 const baseTweaks: Tweaks = { density:1, speed:1, size:1, hue:0, trail:1, grid:1.05, detail:1.3, sway:.04, sparkle:.12, fade:.75, blur:7, tint:0, edge:.55, direction:49, flutter:0, glide:2.75, flap:1, burst:1, pause:1, hop:1, scare:.6, meander:.4, pulse:1, arms:1, hover:1.3, swoop:1.3, leap:.6, height:1, wingbeat:.85 };
@@ -22,9 +26,9 @@ type Bird = { x:number; y:number; vx:number; vy:number; phase:number; size:numbe
 const glyphs = '.:;+=*%#@';
 const greeting = () => { const h=new Date().getHours(); return h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':h>=17&&h<22?'Good evening':'Still up?'; };
 
-export default function GlyphAnimals({ embedded = false }: { embedded?: boolean }) {
+export default function GlyphAnimals({ embedded = false, page = 'home' }: { embedded?: boolean; page?: PageKey }) {
   const canvasRef=useRef<HTMLCanvasElement>(null);
-  const [active,setActive]=useState<SpeciesKey>(()=>{try{return (localStorage.getItem('wild-tab:animal') as SpeciesKey)||'moth'}catch{return 'moth'}});
+  const [active,setActive]=useState<SpeciesKey>(()=>pageSpecies[page]);
   const [tweaks,setTweaks]=useState<Tweaks>(baseTweaks);
   const [panel,setPanel]=useState(false);
   const [query,setQuery]=useState('');
@@ -37,6 +41,7 @@ export default function GlyphAnimals({ embedded = false }: { embedded?: boolean 
   const tuning=useMemo(()=>({...baseTweaks,density:selected.density,speed:selected.speed,detail:selected.detail,trail:selected.trail,direction:selected.direction}),[selected]);
   const current=useMemo(()=>({...tuning,...tweaks}),[tuning,tweaks]);
 
+  useEffect(()=>{setActive(pageSpecies[page]);},[page]);
   useEffect(()=>{try{const saved=localStorage.getItem('wild-tab:tweaks:'+active);if(saved)setTweaks({...baseTweaks,...JSON.parse(saved)});else setTweaks(baseTweaks);localStorage.setItem('wild-tab:animal',active)}catch{setTweaks(baseTweaks)}},[active]);
   useEffect(()=>{try{localStorage.setItem('wild-tab:tweaks:'+active,JSON.stringify(current))}catch{}},[active,current]);
   useEffect(()=>{const timer=window.setInterval(()=>setTimeGreeting(greeting()),60000);return()=>window.clearInterval(timer)},[]);
@@ -68,7 +73,8 @@ export default function GlyphAnimals({ embedded = false }: { embedded?: boolean 
       for(let gy=y0;gy<y1;gy++)for(let gx=x0;gx<x1;gx++){
         const [u,v]=[(gx*cw+cw/2-b.x)/span,(gy*ch+ch/2-b.y)/span];
         let inside=false,shade=1,glyphSet=glyphs;
-        if(selected.key==='moth'){const body=Math.abs(v)<(.035+Math.max(0,-u)*.025)&&u>-.4&&u<.22;const wing=Math.abs(v)<(.13+Math.max(0,1-Math.abs(u-.02)/.72)*.36*(.45+.55*Math.abs(Math.sin(b.phase))))&&u>-.08&&u<.64;inside=body||wing;if(body)shade=.66;else if(Math.abs(v)>.25)shade=.9;}
+        if(selected.key==='resources'){const cover=u>-.38&&u<.2&&Math.abs(v)<.34;const pages=u>=.2&&u<.52&&Math.abs(v)<.29;const spine=Math.abs(u-.2)<.035&&Math.abs(v)<.34;inside=cover||pages||spine;if(cover)glyphSet='[]#';else glyphSet='=+:';}
+        else if(selected.key==='moth'){const body=Math.abs(v)<(.035+Math.max(0,-u)*.025)&&u>-.4&&u<.22;const wing=Math.abs(v)<(.13+Math.max(0,1-Math.abs(u-.02)/.72)*.36*(.45+.55*Math.abs(Math.sin(b.phase))))&&u>-.08&&u<.64;inside=body||wing;if(body)shade=.66;else if(Math.abs(v)>.25)shade=.9;}
         else if(selected.key==='rabbit'){inside=((u+.02)**2/.11+(v-.02)**2/.055<1)||((u-.2)**2/.012+(v+.07)**2/.01<1)||((u-.1)**2/.002+(v+.22)**2/.025<1)||((u-.02)**2/.002+(v+.22)**2/.025<1)||((u+.3)**2/.004+(v)**2/.004<1);glyphSet='8#%*';}
         else if(selected.key==='turtle'){inside=(u*u/.13+v*v/.09<1)||(u>.23&&u<.48&&Math.abs(v)<.075)||((u-.02)**2/.015+(Math.abs(v)-.27)**2/.025<1)||((u+.2)**2/.01+(Math.abs(v)-.2)**2/.015<1);if(u*u/.13+v*v/.09<1){shade=.72+.22*Math.sin(u*18)*Math.sin(v*18);glyphSet='=+*#';}}
         else if(selected.key==='squid'){inside=(u>-.1&&u<.46&&Math.abs(v)<.12*Math.sqrt(Math.max(0,1-Math.pow((u-.18)/.3,2))))||(u<-.1&&u>-.72&&Math.abs(v)<.025+(.72+u)*.035);if(u<-.1)glyphSet='.:|';}
@@ -101,7 +107,7 @@ export default function GlyphAnimals({ embedded = false }: { embedded?: boolean 
   },[active,current,selected]);
   useEffect(()=>draw(),[draw]);
   useEffect(()=>()=>cancelAnimationFrame(raf.current),[]);
-  const speciesButtons=species.map((s,i)=><button key={s.key} type="button" role="radio" aria-checked={active===s.key} tabIndex={active===s.key?0:-1} className={active===s.key?'is-active':''} onClick={()=>setActive(s.key)} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setActive(species[(i+(e.key==='ArrowRight'?1:6))%7].key)}}}><i style={{'--swatch':s.color} as CSSProperties}/>{s.name}</button>);
+  const speciesButtons=(Object.keys(pageSpecies) as PageKey[]).map((key,i)=>{const s=species.find(item=>item.key===pageSpecies[key])!;return <button key={key} type="button" role="radio" aria-checked={active===s.key} tabIndex={active===s.key?0:-1} className={active===s.key?'is-active':''} onClick={()=>setActive(s.key)} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(i+(e.key==='ArrowRight'?1:7))%8;setActive(pageSpecies[(Object.keys(pageSpecies) as PageKey[])[next]])}}}><i style={{'--swatch':s.color} as CSSProperties}/>{pageLabels[key]}</button>});
   const slider=(label:string,key:keyof Tweaks,min:number,max:number,step:number,help:string)=> <label className="ga-slider" title={help}><span>{label}</span><b>{Number(current[key]).toFixed(step<1?2:0)}</b><input type="range" min={min} max={max} step={step} value={current[key]} onChange={e=>change(key,Number(e.target.value))}/></label>;
 
   return <main className={embedded ? 'glyph-animals ga-embedded' : 'glyph-animals'}>
@@ -127,6 +133,7 @@ export default function GlyphAnimals({ embedded = false }: { embedded?: boolean 
       {active==='owl'&&<><h3>FLIGHT</h3>{slider('Hover time','hover',.1,3,.05,'Time spent hovering.')}{slider('Swoop speed','swoop',.2,3,.05,'Speed during a swoop.')}</>}
       {active==='fish'&&<><h3>LEAPING</h3>{slider('Leap length','leap',.1,2,.05,'Distance of each leap.')}{slider('Leap height','height',0,2,.05,'Height of the leap.')}</>}
       {active==='eagle'&&<><h3>FLIGHT</h3>{slider('Wingbeat','wingbeat',.1,2,.05,'Wingbeat frequency.')}</>}
+      {active==='resources'&&<><h3>READING</h3>{slider('Page drift','meander',0,2,.05,'Gentle motion variation for the resource glyphs.')}</>}
       <h3>LOOK</h3>{slider('Hue shift','hue',-180,180,1,'Rotate the animal palette.')}{slider('Sparkle','sparkle',0,1,.01,'Glyph shimmer amount.')}{slider('Distance fade','fade',0,1,.01,'Fade distant animals.')}{slider('Trail','trail',0,4,.05,'Trail intensity.')}{slider('Grid','grid',0,4,.05,'Background grid strength.')}{slider('ASCII detail','detail',.5,2,.05,'Character grid detail.')}
       <h3>CHAT GLASS</h3>{slider('Blur','blur',0,30,1,'Composer backdrop blur.')}{slider('Tint','tint',0,3,.05,'Glass tint amount.')}{slider('Edge','edge',0,2,.05,'Glass edge brightness.')}
     </div></aside>}
