@@ -91,7 +91,7 @@
 
 
 /* Translucent interactive example lab docked on the right side of the Labs canvas */
-.ga-lab-glass{position:absolute;z-index:6;top:96px;right:22px;width:min(390px,calc(100% - 44px));max-height:calc(100vh - 130px);overflow-y:auto;overscroll-behavior:contain;padding:17px 18px 15px;border:1px solid rgba(190,207,255,.24);border-radius:15px;background:rgba(10,16,35,.4);color:#eef2ff;box-shadow:0 18px 60px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);scrollbar-width:thin;scrollbar-color:rgba(174,194,255,.35) transparent}
+.ga-lab-glass{position:absolute;z-index:6;top:96px;right:22px;width:min(390px,calc(100% - 44px));max-height:calc(100vh - 130px);overflow-y:auto;overscroll-behavior:contain;padding:17px 18px 15px;border:1px solid rgba(190,207,255,.24);border-radius:15px;background:rgba(10,16,35,.65);color:#eef2ff;box-shadow:0 18px 60px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);scrollbar-width:thin;scrollbar-color:rgba(174,194,255,.35) transparent}
 .ga-lab-glass::-webkit-scrollbar{width:5px}.ga-lab-glass::-webkit-scrollbar-thumb{border-radius:8px;background:rgba(174,194,255,.3)}
 .ga-lab-kicker{display:flex;align-items:center;gap:8px;color:#aebfff;font:600 9px Geist,sans-serif;letter-spacing:1.5px}
 .ga-lab-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:12px 0 9px}
