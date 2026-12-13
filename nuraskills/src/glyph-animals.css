@@ -48,3 +48,36 @@
 .ga-search-action{cursor:pointer;font-family:Geist,sans-serif}
 .ga-search-action kbd{font:500 9px Geist,sans-serif;letter-spacing:0;padding:3px 5px;border:1px solid rgba(255,255,255,.32);border-radius:3px;color:rgba(255,255,255,.85)}
 @media(max-width:720px){.ga-search-action{gap:5px}.ga-search-action kbd{display:none}}
+
+
+/* Keep the Tweaks control at the bottom edge of every Glyph Animals canvas. */
+.glyph-animals .ga-tweaks-open,
+.ga-embedded .ga-tweaks-open{
+  top:auto;
+  right:18px;
+  bottom:18px;
+}
+.glyph-animals .ga-panel,
+.ga-embedded .ga-panel{
+  top:auto;
+  right:18px;
+  bottom:62px;
+  max-height:calc(100% - 92px);
+}
+@media(max-width:720px){
+  .glyph-animals .ga-tweaks-open,
+  .ga-embedded .ga-tweaks-open{
+    top:auto;
+    right:12px;
+    bottom:max(12px,env(safe-area-inset-bottom));
+  }
+  .glyph-animals .ga-panel,
+  .ga-embedded .ga-panel{
+    top:auto;
+    left:12px;
+    right:12px;
+    bottom:calc(max(12px,env(safe-area-inset-bottom)) + 48px);
+    width:auto;
+    max-height:65%;
+  }
+}
