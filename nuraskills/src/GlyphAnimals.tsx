@@ -30,6 +30,10 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
   const navigate=useNavigate();
   const {user}=useAuth();
   const [theme,setTheme]=useState<'light'|'dark'>(()=>(localStorage.getItem('nura-theme') as 'light'|'dark')||'light');
+  const [demoRate,setDemoRate]=useState(0.18);
+  const [demoSteps,setDemoSteps]=useState(0);
+  const demoX=Math.max(0.08,2*Math.pow(1-demoRate,Math.min(demoSteps,30)));
+  const demoLoss=demoX*demoX;
   const canvasRef=useRef<HTMLCanvasElement>(null);
   const [active,setActive]=useState<SpeciesKey>(()=>pageSpecies[page]);
   const [tweaks,setTweaks]=useState<Tweaks>(baseTweaks);
@@ -119,6 +123,26 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
       <button className="ga-theme-toggle" type="button" aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'} title={theme==='dark'?'Light mode':'Dark mode'} onClick={()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('nura-theme',next);window.dispatchEvent(new CustomEvent('nura-theme-change',{detail:next}));}}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
     </div>
     <div className="ga-topbar"><div className="ga-choices" role="radiogroup" aria-label="Animal">{speciesButtons}</div></div>
+    {page==='labs'&&<aside className="ga-lab-glass" aria-label="Example interactive lab">
+      <div className="ga-lab-kicker"><span className="ga-live-dot"/> NURA LABS / LIVE PREVIEW</div>
+      <div className="ga-lab-title-row"><div><h2>Gradient descent</h2><p>Find the minimum of a loss function.</p></div><span className="ga-lab-tag">ML · 01</span></div>
+      <div className="ga-lab-equation">L(w) = w²</div>
+      <div className="ga-lab-graph">
+        <svg viewBox="0 0 300 138" role="img" aria-label="Loss curve showing the current gradient descent position">
+          <defs><linearGradient id="gaLossFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#91a8ff" stopOpacity=".32"/><stop offset="100%" stopColor="#91a8ff" stopOpacity="0"/></linearGradient></defs>
+          <path d="M18 12V116H286" fill="none" stroke="rgba(220,230,255,.28)" strokeWidth="1"/>
+          <path d="M18 18 Q150 220 282 18 L282 116 L18 116Z" fill="url(#gaLossFill)"/>
+          <path d="M18 18 Q150 220 282 18" fill="none" stroke="#a9bcff" strokeWidth="2.5"/>
+          <path d={`M${150+demoX*54} ${116-demoLoss*21} L150 116`} stroke="#d9e2ff" strokeDasharray="3 4" opacity=".5"/>
+          <circle cx={150+demoX*54} cy={116-demoLoss*21} r="5" fill="#fff" stroke="#93aaff" strokeWidth="3"/>
+          <text x="18" y="132" fill="rgba(230,237,255,.55)" fontSize="9">−3</text><text x="147" y="132" fill="rgba(230,237,255,.55)" fontSize="9">0</text><text x="276" y="132" fill="rgba(230,237,255,.55)" fontSize="9">3</text>
+        </svg>
+      </div>
+      <div className="ga-lab-metrics"><div><span>WEIGHT (w)</span><b>{demoX.toFixed(3)}</b></div><div><span>LOSS</span><b>{demoLoss.toFixed(4)}</b></div><div><span>STEPS</span><b>{demoSteps}</b></div></div>
+      <label className="ga-lab-rate"><span>Learning rate <b>{demoRate.toFixed(2)}</b></span><input type="range" min=".05" max=".4" step=".01" value={demoRate} onChange={e=>{setDemoRate(Number(e.target.value));setDemoSteps(0)}}/></label>
+      <div className="ga-lab-buttons"><button type="button" onClick={()=>setDemoSteps(v=>Math.min(30,v+1))}>Run step <ArrowUpRight size={14}/></button><button type="button" onClick={()=>setDemoSteps(0)}>Reset</button></div>
+      <p className="ga-lab-note">Each step moves the weight downhill, reducing prediction error. This is the core idea behind training many machine-learning models.</p>
+    </aside>}
     <p className="ga-hint">move cursor to scatter</p>
     <button className="ga-tweaks-open" onClick={()=>setPanel(v=>!v)}><SlidersHorizontal size={15}/> Tweaks</button>
     {panel&&<aside className="ga-panel"><header><b>Tweaks</b><div><button onClick={copy}><Copy size={12}/>{copied?'Copied':'Copy'}</button><button onClick={reset}><RotateCcw size={12}/>Reset</button><button className="ga-close" onClick={()=>setPanel(false)} aria-label="Close tweaks"><X size={15}/></button></div></header><div className="ga-panel-body">
