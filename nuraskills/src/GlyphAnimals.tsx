@@ -113,7 +113,7 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
 
   return <main className={embedded ? 'glyph-animals ga-embedded' : 'glyph-animals'}>
     <canvas ref={canvasRef} className="ga-field" aria-hidden="true"/>
-    <Link to="/" className="ga-home">nura<span>skills</span><small>ENGINEER THE NEXT.</small></Link>
+    <Link to="/" className="ga-home" aria-label="NuraSkills home"><span className="ga-brand-mark"><i/><i/><i/></span><span className="ga-brand-copy">nura<span>skills</span><small>ENGINEER THE NEXT.</small></span></Link>
     <div className="ga-topbar"><div className="ga-choices" role="radiogroup" aria-label="Animal">{speciesButtons}</div></div>
     <section className="ga-stage">
       <div className="ga-masthead"><div className="ga-avatar"/><h1>{timeGreeting}</h1></div>
