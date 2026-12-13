@@ -81,3 +81,10 @@
     max-height:65%;
   }
 }
+
+/* Compact icon-only Search and theme controls */
+.ga-actions .ga-icon-only,.ga-actions .ga-theme-toggle{width:42px;min-width:42px;height:38px;padding:0;gap:0;justify-content:center}
+.ga-actions .ga-icon-only kbd,.ga-actions .ga-theme-toggle span{display:none}
+.ga-actions .ga-icon-only svg,.ga-actions .ga-theme-toggle svg{width:18px;height:18px}
+@media(max-width:920px){.ga-actions .ga-icon-only,.ga-actions .ga-theme-toggle{width:36px;min-width:36px;height:34px;padding:0}}
+@media(max-width:720px){.ga-actions .ga-icon-only,.ga-actions .ga-theme-toggle{width:34px;min-width:34px;height:32px;padding:0}}
