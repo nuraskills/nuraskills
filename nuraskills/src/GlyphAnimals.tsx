@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from './auth/AuthContext';
-import { ArrowUp, ArrowUpRight, Mic, Plus, Search, SlidersHorizontal, X, RotateCcw, Copy, Moon, Sun } from 'lucide-react';
+import { ArrowUpRight, Search, SlidersHorizontal, X, RotateCcw, Copy, Moon, Sun } from 'lucide-react';
 import './glyph-animals.css';
 
 type SpeciesKey = 'moth' | 'rabbit' | 'turtle' | 'squid' | 'owl' | 'fish' | 'eagle' | 'resources';
@@ -25,7 +25,6 @@ const clamp = (n:number,a:number,b:number) => Math.max(a,Math.min(b,n));
 const hash = (n:number) => { const x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); };
 type Bird = { x:number; y:number; vx:number; vy:number; phase:number; size:number; depth:number; seed:number; startled:number };
 const glyphs = '.:;+=*%#@';
-const greeting = () => { const h=new Date().getHours(); return h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':h>=17&&h<22?'Good evening':'Still up?'; };
 
 export default function GlyphAnimals({ embedded = false, page = 'home' }: { embedded?: boolean; page?: PageKey }) {
   const navigate=useNavigate();
@@ -36,9 +35,6 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
   const [tweaks,setTweaks]=useState<Tweaks>(baseTweaks);
   const [panel,setPanel]=useState(false);
   const [query,setQuery]=useState('');
-  const [message,setMessage]=useState('');
-  const [fileNames,setFileNames]=useState<string[]>([]);
-  const [timeGreeting,setTimeGreeting]=useState(greeting);
   const [copied,setCopied]=useState(false);
   const raf=useRef(0);
   const selected=species.find(s=>s.key===active)!;
@@ -49,13 +45,9 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
   useEffect(()=>{const syncTheme=(e:Event)=>setTheme((e as CustomEvent<'light'|'dark'>).detail);window.addEventListener('nura-theme-change',syncTheme);return()=>window.removeEventListener('nura-theme-change',syncTheme)},[]);
   useEffect(()=>{try{const saved=localStorage.getItem('wild-tab:tweaks:'+active);if(saved)setTweaks({...baseTweaks,...JSON.parse(saved)});else setTweaks(baseTweaks);localStorage.setItem('wild-tab:animal',active)}catch{setTweaks(baseTweaks)}},[active]);
   useEffect(()=>{try{localStorage.setItem('wild-tab:tweaks:'+active,JSON.stringify(current))}catch{}},[active,current]);
-  useEffect(()=>{const timer=window.setInterval(()=>setTimeGreeting(greeting()),60000);return()=>window.clearInterval(timer)},[]);
   const change=(key:keyof Tweaks,value:number)=>setTweaks(v=>({...v,[key]:value}));
   const reset=()=>{setTweaks(baseTweaks);try{localStorage.removeItem('wild-tab:tweaks:'+active)}catch{}};
   const copy=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(current,null,2));setCopied(true);window.setTimeout(()=>setCopied(false),1400)}catch{console.info('Glyph Animals tweaks',current);setCopied(true);window.setTimeout(()=>setCopied(false),1400)}};
-
-  const submit=()=>{const text=message.trim();if(!text)return;window.dispatchEvent(new CustomEvent('chat:submit',{detail:{text}}));setMessage('')};
-  const onComposerKey=(e:KeyboardEvent<HTMLTextAreaElement>)=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();submit()}};
 
   const draw=useCallback(()=>{
     const canvas=canvasRef.current;if(!canvas)return;
@@ -125,14 +117,6 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
       <button className="ga-theme-toggle" type="button" aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'} title={theme==='dark'?'Light mode':'Dark mode'} onClick={()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('nura-theme',next);window.dispatchEvent(new CustomEvent('nura-theme-change',{detail:next}));}}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}<span>{theme==='dark'?'Light mode':'Dark mode'}</span></button>
     </div>
     <div className="ga-topbar"><div className="ga-choices" role="radiogroup" aria-label="Animal">{speciesButtons}</div></div>
-    <section className="ga-stage">
-      <div className="ga-masthead"><div className="ga-avatar"/><h1>{timeGreeting}</h1></div>
-      <form className="ga-composer" onSubmit={e=>{e.preventDefault();submit()}}>
-        <div className="ga-compose-row"><Search size={18}/><textarea value={message} rows={1} onChange={e=>setMessage(e.target.value)} onKeyDown={onComposerKey} placeholder="Ask anything..." aria-label="Ask anything" /></div>
-        {fileNames.length>0&&<div className="ga-files">{fileNames.map(n=><span key={n}>{n}</span>)}</div>}
-        <div className="ga-compose-actions"><label className="ga-add-file"><Plus size={16}/><span>Add tabs or files</span><input type="file" multiple onChange={e=>setFileNames(Array.from(e.target.files||[]).map(f=>f.name))}/></label><div><button type="button" className="ga-icon-btn" aria-label="Microphone" onClick={()=>window.dispatchEvent(new CustomEvent('chat:voice'))}><Mic size={17}/></button><button type="submit" className="ga-send" disabled={!message.trim()} aria-label="Send"><ArrowUp size={17}/></button></div></div>
-      </form>
-    </section>
     <p className="ga-hint">click to scatter</p>
     <button className="ga-tweaks-open" onClick={()=>setPanel(v=>!v)}><SlidersHorizontal size={15}/> Tweaks</button>
     {panel&&<aside className="ga-panel"><header><b>Tweaks</b><div><button onClick={copy}><Copy size={12}/>{copied?'Copied':'Copy'}</button><button onClick={reset}><RotateCcw size={12}/>Reset</button><button className="ga-close" onClick={()=>setPanel(false)} aria-label="Close tweaks"><X size={15}/></button></div></header><div className="ga-panel-body">
