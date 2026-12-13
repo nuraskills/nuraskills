@@ -121,12 +121,12 @@ export default function GlyphAnimals() {
     {panel&&<aside className="ga-panel"><header><b>Tweaks</b><div><button onClick={copy}><Copy size={12}/>{copied?'Copied':'Copy'}</button><button onClick={reset}><RotateCcw size={12}/>Reset</button><button className="ga-close" onClick={()=>setPanel(false)} aria-label="Close tweaks"><X size={15}/></button></div></header><div className="ga-panel-body">
       <h3>MOVEMENT</h3>{slider('Density','density',.1,4,.05,'Number of animals in the field.')}{slider('Direction','direction',0,360,1,'Direction of travel in degrees.')}{slider('Speed','speed',.1,3,.05,'Travel speed.')}{slider('Sway','sway',0,.6,.01,'Gentle variation in the flock heading.')}{slider('Size','size',.3,2.5,.05,'Scale of each animal.')}
       {active==='moth'&&<><h3>FLIGHT</h3>{slider('Flutter','flutter',0,2,.05,'Random flutter intensity.')}{slider('Glide','glide',0,3,.05,'Time spent gliding.')}{slider('Flap rate','flap',.1,3,.05,'Wingbeat rate.')}</>}
-      {active==='rabbit'&&<><h3>HOPPING</h3>{slider('Burst length','burst',0,3,.05,'Length of running bursts.')}{slider('Pause length','pause',0,3,.05,'Rest between runs.')}{slider('Hop speed','hop',.1,3,.05,'Hopping cadence.')}{slider('Scare','scare',0,2,.05,'Startle response.')}{/if}
-      {active==='turtle'&&<><h3>SWIMMING</h3>{slider('Meander','meander',0,2,.05,'Lazy swimming curves.')}{/if}
-      {active==='squid'&&<><h3>SWIMMING</h3>{slider('Pulse rate','pulse',.1,3,.05,'Jet propulsion pulse rate.')}{slider('Arm length','arms',.2,2,.05,'Tentacle length.')}{/if}
-      {active==='owl'&&<><h3>FLIGHT</h3>{slider('Hover time','hover',.1,3,.05,'Time spent hovering.')}{slider('Swoop speed','swoop',.2,3,.05,'Speed during a swoop.')}{/if}
-      {active==='fish'&&<><h3>LEAPING</h3>{slider('Leap length','leap',.1,2,.05,'Distance of each leap.')}{slider('Leap height','height',0,2,.05,'Height of the leap.')}{/if}
-      {active==='eagle'&&<><h3>FLIGHT</h3>{slider('Wingbeat','wingbeat',.1,2,.05,'Wingbeat frequency.')}{/if}
+      {active==='rabbit'&&<><h3>HOPPING</h3>{slider('Burst length','burst',0,3,.05,'Length of running bursts.')}{slider('Pause length','pause',0,3,.05,'Rest between runs.')}{slider('Hop speed','hop',.1,3,.05,'Hopping cadence.')}{slider('Scare','scare',0,2,.05,'Startle response.')}</>}
+      {active==='turtle'&&<><h3>SWIMMING</h3>{slider('Meander','meander',0,2,.05,'Lazy swimming curves.')}</>}
+      {active==='squid'&&<><h3>SWIMMING</h3>{slider('Pulse rate','pulse',.1,3,.05,'Jet propulsion pulse rate.')}{slider('Arm length','arms',.2,2,.05,'Tentacle length.')}</>}
+      {active==='owl'&&<><h3>FLIGHT</h3>{slider('Hover time','hover',.1,3,.05,'Time spent hovering.')}{slider('Swoop speed','swoop',.2,3,.05,'Speed during a swoop.')}</>}
+      {active==='fish'&&<><h3>LEAPING</h3>{slider('Leap length','leap',.1,2,.05,'Distance of each leap.')}{slider('Leap height','height',0,2,.05,'Height of the leap.')}</>}
+      {active==='eagle'&&<><h3>FLIGHT</h3>{slider('Wingbeat','wingbeat',.1,2,.05,'Wingbeat frequency.')}</>}
       <h3>LOOK</h3>{slider('Hue shift','hue',-180,180,1,'Rotate the animal palette.')}{slider('Sparkle','sparkle',0,1,.01,'Glyph shimmer amount.')}{slider('Distance fade','fade',0,1,.01,'Fade distant animals.')}{slider('Trail','trail',0,4,.05,'Trail intensity.')}{slider('Grid','grid',0,4,.05,'Background grid strength.')}{slider('ASCII detail','detail',.5,2,.05,'Character grid detail.')}
       <h3>CHAT GLASS</h3>{slider('Blur','blur',0,30,1,'Composer backdrop blur.')}{slider('Tint','tint',0,3,.05,'Glass tint amount.')}{slider('Edge','edge',0,2,.05,'Glass edge brightness.')}
     </div></aside>}
