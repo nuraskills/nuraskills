@@ -34,3 +34,13 @@
 .nav-wrap>.nav{margin-left:0;}
 .nav-wrap{justify-content:center;}
 @media(max-width:720px){.nav-wrap{justify-content:space-between;}}
+
+/* Quick actions inside the Glyph Animals canvas */
+.ga-actions{position:absolute;z-index:7;right:22px;top:14px;display:flex;align-items:center;gap:9px}
+.ga-action-link{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 15px;border:1px solid rgba(132,157,255,.5);border-radius:3px;background:#2859e8;color:#fff;text-decoration:none;text-transform:uppercase;font:600 11px Geist,sans-serif;letter-spacing:1.15px;transition:background .2s,border-color .2s,transform .2s}
+.ga-action-link:hover{background:#1747d2;border-color:#91aaff;transform:translateY(-1px)}
+.ga-theme-toggle{height:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border:1px solid rgba(255,255,255,.2);border-radius:3px;background:rgba(15,18,30,.78);color:#e9ecf7;cursor:pointer;backdrop-filter:blur(10px);font:500 11px Geist,sans-serif}
+.ga-theme-toggle:hover{border-color:#91aaff;color:#fff}
+@media(max-width:920px){.ga-actions{right:12px;top:12px;gap:6px}.ga-action-link,.ga-theme-toggle{height:34px;padding:0 10px}}
+@media(max-width:720px){.ga-actions{top:58px;left:12px;right:12px;justify-content:flex-end}.ga-action-link,.ga-theme-toggle{height:32px;padding:0 9px;font-size:10px}.ga-embedded .ga-topbar{top:104px}}
+@media(max-width:420px){.ga-theme-toggle span{display:none}.ga-action-link{gap:5px;padding:0 8px}.ga-actions{top:58px}}
