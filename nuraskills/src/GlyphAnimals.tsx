@@ -116,6 +116,7 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
     <canvas ref={canvasRef} className="ga-field" aria-hidden="true"/>
     <Link to="/" className="ga-home" aria-label="NuraSkills home"><span className="ga-brand-mark"><i/><i/><i/></span><span className="ga-brand-copy">nura<span>skills</span><small>ENGINEER THE NEXT.</small></span></Link>
     <div className="ga-actions">
+      <button className="ga-action-link ga-search-action" type="button" onClick={()=>window.dispatchEvent(new Event('nura:open-search'))}><Search size={15}/> Search <kbd>⌘ K</kbd></button>
       <Link className="ga-action-link" to="/roadmaps">Explore <ArrowUpRight size={15}/></Link>
       <Link className="ga-action-link" to="/account">Sign in <ArrowUpRight size={15}/></Link>
       <button className="ga-theme-toggle" type="button" aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'} title={theme==='dark'?'Light mode':'Dark mode'} onClick={()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('nura-theme',next);window.dispatchEvent(new CustomEvent('nura-theme-change',{detail:next}));}}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}<span>{theme==='dark'?'Light mode':'Dark mode'}</span></button>
