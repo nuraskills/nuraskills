@@ -225,6 +225,10 @@
 .ga-blueprint-workbench .mm-hero{gap:14px}
 .ga-blueprint-workbench .mm-hero h2{font-size:clamp(20px,2.2vw,28px);margin:7px 0}
 .ga-blueprint-workbench .mm-workbench{grid-template-columns:minmax(0,1.55fr) minmax(210px,.8fr);gap:10px}
+/* Keep the top Glyph Animals GIF focused on the architecture; DESIGN / 09 keeps its full controls and inspector. */
+.ga-blueprint-workbench .mm-workbench{grid-template-columns:minmax(0,1fr)}
+.ga-blueprint-workbench .mm-config-panel,
+.ga-blueprint-workbench .mm-inspector{display:none!important}
 .ga-blueprint-workbench .mm-canvas-scroll{overflow-x:auto}
 .ga-blueprint-workbench .mm-detailed-architecture{min-width:720px}
 .ga-blueprint-workbench .mm-inspector{padding:12px}
