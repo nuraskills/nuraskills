@@ -33,14 +33,10 @@ export default function BlueprintLiveShowcase(){
   <div className="ga-blueprint-stage">
    <div className={'ga-bp-branch image '+(p.image?'active':'inactive')}><div className="ga-bp-node-head"><span>IMAGE ENCODER</span><b>{p.image?'ON':'OFF'}</b></div><small>{p.vision}</small><div className="ga-bp-grid">{Array.from({length:12},(_,i)=><i key={i}/>)}</div><div className="ga-bp-foot">{p.resolution}² · {p.image?patches.toLocaleString()+' patches':'inactive'}</div></div>
    <div className={'ga-bp-branch text '+(p.text?'active':'inactive')}><div className="ga-bp-node-head"><span>TEXT ENCODER</span><b>{p.text?'ON':'OFF'}</b></div><small>{p.language}</small><div className="ga-bp-tokens">{sequence.map(i=><i key={i}/>)}</div><div className="ga-bp-foot">{p.tokens.toLocaleString()} tokens</div></div>
-   <div className="ga-bp-flow ga-bp-flow-input"><span>EMBEDDINGS</span><i/><i/></div>
    <div className="ga-bp-merge"><span>FUSION</span><b>{p.fusion}</b><div className="ga-bp-fusion-cells">{sequence.slice(0,9).map(i=><i key={i}/>)}</div><small>{total.toLocaleString()} combined tokens · d={p.dim}</small></div>
-   <div className="ga-bp-flow ga-bp-flow-fusion"><span>FUSED REPRESENTATION</span><i/></div>
    <div className="ga-bp-backbone"><div><span>SHARED TRANSFORMER</span><b>{p.layers} layers</b></div><div className="ga-bp-layer-stack">{Array.from({length:bars},(_,i)=><i key={i} className={i<bars?'lit':''}/>)}</div><small>Hidden dimension {p.dim}</small></div>
-   <div className="ga-bp-flow ga-bp-flow-output"><span>CONTEXTUAL FEATURES</span><i/></div>
    <div className="ga-bp-heads"><span>TASK HEADS / {activeHeads}</span><div>{['Caption','VQA','Classify','Retrieve','Match'].map(h=><i key={h} className={p.heads.includes(h)?'on':''} title={h}>{h.slice(0,1)}</i>)}</div></div>
   </div>
-  <div className="ga-blueprint-flowline"><span>RAW IMAGE</span><i/><span>VISION TOKENS</span><i/><span>FUSED TOKENS</span><i/><span>TRANSFORMER</span><i/><span>PREDICTIONS</span></div>
   <div className="ga-blueprint-metrics"><div><span>IMAGE PATCHES</span><b>{p.image?patches.toLocaleString():'—'}</b></div><div><span>TEXT TOKENS</span><b>{p.text?p.tokens.toLocaleString():'—'}</b></div><div><span>FUSED LENGTH</span><b>{total.toLocaleString()}</b></div></div>
   <div className="ga-blueprint-controls"><span>LIVE CONTROL SWEEP</span><div>{['Resolution','Token length','Fusion mode','Encoder depth','Hidden size','Modalities','Task heads'].map((x,i)=><b key={x} className={i===(step%7)?'current':''}>{x}</b>)}</div></div>
   <div className="ga-blueprint-actions"><span>{playing?'AUTO-CYCLING ALL CONTROL GROUPS':'DEMO PAUSED'}</span><div><button type="button" onClick={()=>setPlaying(v=>!v)} aria-label={playing?'Pause demo':'Play demo'}>{playing?<Pause size={13}/>:<Play size={13}/>} {playing?'Pause':'Play'}</button><button type="button" onClick={advance} aria-label="Next configuration"><SkipForward size={13}/> Next</button></div></div>
