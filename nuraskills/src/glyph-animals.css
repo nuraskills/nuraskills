@@ -88,3 +88,31 @@
 .ga-actions .ga-icon-only svg,.ga-actions .ga-theme-toggle svg{width:18px;height:18px}
 @media(max-width:920px){.ga-actions .ga-icon-only,.ga-actions .ga-theme-toggle{width:36px;min-width:36px;height:34px;padding:0}}
 @media(max-width:720px){.ga-actions .ga-icon-only,.ga-actions .ga-theme-toggle{width:34px;min-width:34px;height:32px;padding:0}}
+
+
+/* Translucent interactive example lab docked on the right side of the Labs canvas */
+.ga-lab-glass{position:absolute;z-index:6;top:112px;right:24px;width:min(356px,calc(100% - 48px));padding:19px 20px 17px;border:1px solid rgba(190,207,255,.24);border-radius:15px;background:rgba(10,16,35,.48);color:#eef2ff;box-shadow:0 18px 60px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%)}
+.ga-lab-kicker{display:flex;align-items:center;gap:8px;color:#aebfff;font:600 9px Geist,sans-serif;letter-spacing:1.5px}
+.ga-live-dot{width:6px;height:6px;border-radius:50%;background:#8de3c2;box-shadow:0 0 10px #8de3c2}
+.ga-lab-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:13px 0 10px}
+.ga-lab-title-row h2{margin:0;color:#f4f6ff;font:600 19px Comfortaa,sans-serif;letter-spacing:-.5px}
+.ga-lab-title-row p{margin:6px 0 0;color:rgba(229,235,255,.68);font:12px/1.5 Geist,sans-serif}
+.ga-lab-tag{padding:5px 7px;border:1px solid rgba(171,190,255,.22);border-radius:5px;color:#b8c7ff;font:600 9px Geist,sans-serif;letter-spacing:.8px}
+.ga-lab-equation{margin:12px 0 0;padding:9px 11px;border-radius:7px;background:rgba(130,154,255,.09);color:#dce5ff;font:500 15px ui-monospace,monospace}
+.ga-lab-graph{margin:10px 0 3px;padding:5px 4px 0;border:1px solid rgba(192,207,255,.1);border-radius:8px;background:rgba(5,10,24,.18)}
+.ga-lab-graph svg{display:block;width:100%;height:auto;overflow:visible}
+.ga-lab-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.ga-lab-metrics div{padding:8px 9px;border:1px solid rgba(192,207,255,.13);border-radius:7px;background:rgba(255,255,255,.035)}
+.ga-lab-metrics span{display:block;color:rgba(211,222,255,.55);font:600 8px Geist,sans-serif;letter-spacing:1px}
+.ga-lab-metrics b{display:block;margin-top:5px;color:#f2f5ff;font:600 15px ui-monospace,monospace}
+.ga-lab-rate{display:block;margin-top:12px;color:#c8d3f5;font:11px Geist,sans-serif}
+.ga-lab-rate span{display:flex;justify-content:space-between;margin-bottom:7px}
+.ga-lab-rate b{color:#fff;font-variant-numeric:tabular-nums}
+.ga-lab-rate input{width:100%;accent-color:#9eafff}
+.ga-lab-buttons{display:flex;gap:8px;margin-top:12px}
+.ga-lab-buttons button{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid rgba(174,194,255,.25);border-radius:6px;background:rgba(137,160,255,.15);color:#f2f5ff;font:600 10px Geist,sans-serif;cursor:pointer}
+.ga-lab-buttons button:hover{background:rgba(137,160,255,.27)}
+.ga-lab-buttons button+button{background:rgba(255,255,255,.045)}
+.ga-lab-note{margin:12px 0 0;color:rgba(222,230,255,.66);font:10px/1.6 Geist,sans-serif}
+@media(max-width:900px){.ga-lab-glass{top:150px;right:14px;width:min(320px,calc(100% - 28px));padding:15px}}
+@media(max-width:620px){.ga-lab-glass{top:196px;right:10px;width:min(290px,calc(100% - 20px));padding:13px 14px}.ga-lab-title-row h2{font-size:16px}.ga-lab-note{font-size:9px}}
