@@ -100,9 +100,9 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
       flock.sort((a,b)=>a.depth-b.depth);for(const b of flock)drawAnimal(b,elapsed);
       if(!reduced)raf.current=requestAnimationFrame(frame);
     };
-    resize();const observer=new ResizeObserver(resize);observer.observe(canvas);canvas.addEventListener('pointerdown',pointer);canvas.addEventListener('wheel',wheel,{passive:true});
+    resize();const observer=new ResizeObserver(resize);observer.observe(canvas);canvas.addEventListener('pointermove',pointer);canvas.addEventListener('wheel',wheel,{passive:true});
     if(reduced){document.fonts?.ready.then(()=>frame(16));}else raf.current=requestAnimationFrame(frame);
-    return()=>{cancelAnimationFrame(raf.current);observer.disconnect();canvas.removeEventListener('pointerdown',pointer);canvas.removeEventListener('wheel',wheel)};
+    return()=>{cancelAnimationFrame(raf.current);observer.disconnect();canvas.removeEventListener('pointermove',pointer);canvas.removeEventListener('wheel',wheel)};
   },[active,current,selected]);
   useEffect(()=>draw(),[draw]);
   useEffect(()=>()=>cancelAnimationFrame(raf.current),[]);
@@ -119,7 +119,7 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
       <button className="ga-theme-toggle" type="button" aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'} title={theme==='dark'?'Light mode':'Dark mode'} onClick={()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('nura-theme',next);window.dispatchEvent(new CustomEvent('nura-theme-change',{detail:next}));}}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
     </div>
     <div className="ga-topbar"><div className="ga-choices" role="radiogroup" aria-label="Animal">{speciesButtons}</div></div>
-    <p className="ga-hint">scroll to scatter</p>
+    <p className="ga-hint">move cursor to scatter</p>
     <button className="ga-tweaks-open" onClick={()=>setPanel(v=>!v)}><SlidersHorizontal size={15}/> Tweaks</button>
     {panel&&<aside className="ga-panel"><header><b>Tweaks</b><div><button onClick={copy}><Copy size={12}/>{copied?'Copied':'Copy'}</button><button onClick={reset}><RotateCcw size={12}/>Reset</button><button className="ga-close" onClick={()=>setPanel(false)} aria-label="Close tweaks"><X size={15}/></button></div></header><div className="ga-panel-body">
       <h3>MOVEMENT</h3>{slider('Density','density',.1,4,.05,'Number of animals in the field.')}{slider('Direction','direction',0,360,1,'Direction of travel in degrees.')}{slider('Speed','speed',.1,3,.05,'Travel speed.')}{slider('Sway','sway',0,.6,.01,'Gentle variation in the flock heading.')}{slider('Size','size',.3,2.5,.05,'Scale of each animal.')}
