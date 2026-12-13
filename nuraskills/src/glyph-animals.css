@@ -21,7 +21,7 @@
 
 /* Embedded presentation within the existing NuraSkills homepage */
 .glyph-animals.ga-embedded{position:relative;inset:auto;z-index:1;width:100%;height:760px;min-height:620px;max-height:82vh;margin:34px 0 78px;border:1px solid rgba(120,145,210,.22);border-radius:18px;overflow:hidden}
-.ga-embedded .ga-home{display:none}
+.ga-embedded .ga-home{display:inline-flex;left:18px;top:18px}
 .ga-embedded .ga-topbar{top:18px}
 .ga-embedded .ga-stage{top:52%}
 .ga-embedded .ga-tweaks-open{top:18px;right:18px}
