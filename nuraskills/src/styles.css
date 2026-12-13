@@ -4832,3 +4832,15 @@ p,li,dt,dd { color:var(--muted); }
 :root[data-theme="light"] .ga-blueprint-stage{background:rgba(255,255,255,.48)}
 :root[data-theme="light"] .ga-bp-branch,:root[data-theme="light"] .ga-bp-merge,:root[data-theme="light"] .ga-bp-backbone,:root[data-theme="light"] .ga-bp-heads{background:rgba(255,255,255,.56)}
 @media(max-width:600px){.ga-blueprint-glass{padding:12px}.ga-blueprint-stage{padding:8px;gap:6px}.ga-blueprint-flowline{flex-wrap:wrap;justify-content:center}.ga-blueprint-flowline i{max-width:15px}.ga-bp-heads{align-items:flex-start;flex-direction:column}.ga-blueprint-actions{align-items:flex-start;flex-direction:column}}
+
+
+/* Keep an expanded blueprint and its live architecture preview full-width on desktop */
+.blueprints-grid>.blueprint-card.is-expanded{grid-column:1/-1;width:100%;min-width:0}
+.blueprint-card.is-expanded>.blueprint-expanded-content{grid-column:1/-1;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.blueprint-expanded-content>.ga-blueprint-glass{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.blueprint-expanded-content>.multimodal-ai-pipeline-simulator,
+.blueprint-expanded-content>.multimodal-pipeline-simulator{width:100%;max-width:100%;min-width:0}
+@media(max-width:760px){
+ .blueprints-grid>.blueprint-card.is-expanded{grid-column:1/-1}
+ .ga-blueprint-stage{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}
+}
