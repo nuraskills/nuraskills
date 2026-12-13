@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap');
 .glyph-animals{--ga-bg:#06070c;--ga-text:#e8ebf7;--ga-soft:rgba(232,235,247,.72);--ga-muted:rgba(232,235,247,.4);position:fixed;inset:0;z-index:1000;overflow:hidden;background:var(--ga-bg);color:var(--ga-text);font-family:Geist,ui-sans-serif,system-ui,sans-serif;isolation:isolate}
 .ga-field{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.ga-home{position:absolute;z-index:4;left:18px;top:17px;color:#f1efff;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:-.5px}.ga-home span{color:#9d9bff}.ga-home small{display:block;margin-top:2px;color:#777d9c;font:7px 'Geist Mono',monospace;letter-spacing:1.1px}
+.ga-home{position:absolute;z-index:6;left:22px;top:16px;display:inline-flex;align-items:center;gap:9px;color:#f1efff;text-decoration:none;font:700 18px/1 Inter,Geist,sans-serif;letter-spacing:-.8px}.ga-brand-mark{width:27px;height:27px;display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid #8ea4ff;border-radius:3px;background:#10172b}.ga-brand-mark i{display:block;width:3px;border-radius:1px;background:#91a9ff}.ga-brand-mark i:nth-child(1){height:10px}.ga-brand-mark i:nth-child(2){height:17px}.ga-brand-mark i:nth-child(3){height:13px}.ga-brand-copy>span{color:#9d9bff}.ga-brand-copy small{display:block;margin-top:4px;color:#8990a9;font:600 7px 'Geist Mono',monospace;letter-spacing:1.35px}
 .ga-topbar{position:absolute;z-index:5;top:16px;left:50%;transform:translateX(-50%);max-width:calc(100% - 300px)}
 .ga-choices{position:relative;display:flex;gap:2px;padding:4px;max-width:max(240px,calc(100vw - 300px));overflow-x:auto;scrollbar-width:none;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:inset 1px 1px 0 rgba(255,255,255,.12),0 16px 48px #0009;backdrop-filter:blur(12px) saturate(180%)}
 .ga-choices::-webkit-scrollbar{display:none}.ga-choices button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;height:32px;padding:0 13px 0 11px;border:0;border-radius:999px;background:transparent;color:var(--ga-muted);font:500 13px Geist,sans-serif;cursor:pointer;white-space:nowrap;transition:color .25s,background .25s}.ga-choices button:hover{color:var(--ga-soft)}.ga-choices button.is-active{color:var(--ga-text);background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 8px #0003}.ga-choices i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--swatch),white 50%),var(--swatch) 72%);box-shadow:0 0 9px color-mix(in srgb,var(--swatch),transparent 55%)}
@@ -29,3 +29,8 @@
 .ga-embedded .ga-panel{top:18px;right:18px;max-height:calc(100% - 36px)}
 @media(max-width:920px){.ga-embedded .ga-topbar{top:64px}.ga-embedded .ga-tweaks-open{top:18px}}
 @media(max-width:720px){.glyph-animals.ga-embedded{height:720px;min-height:620px;max-height:none;margin:26px 0 54px}.ga-embedded .ga-panel{top:auto;bottom:12px;left:12px;right:12px;max-height:65%}.ga-embedded .ga-tweaks-open{top:auto;bottom:12px}.ga-embedded .ga-stage{top:52%}}
+
+/* Branding now lives inside the Glyph Animals canvas; header retains navigation and actions. */
+.nav-wrap>.nav{margin-left:0;}
+.nav-wrap{justify-content:center;}
+@media(max-width:720px){.nav-wrap{justify-content:space-between;}}
