@@ -85,14 +85,6 @@ function TransformerArchitectureDiagram(){
    <rect x="555" y="45" width="160" height="30" rx="5" fill="#263b31" stroke="#9fc9a9"/>
    <text x="635" y="65" fill="#234b31" fontFamily="Inter, sans-serif" fontSize="13" textAnchor="middle">Next-token probabilities</text>
   </svg>
-  <div className="ga-transformer-notes">
-   <article><h3>Multi-head attention</h3><p>Instead of using one attention pattern, the model runs several attention heads in parallel. Each head can learn different relationships between tokens, such as syntax, context and long-range dependencies.</p></article>
-   <article><h3>Feed-forward networks</h3><p>After attention mixes information across tokens, each position is processed independently by the same two-layer neural network, with a non-linear activation such as ReLU.</p></article>
-   <article><h3>Positional encoding</h3><p>Attention alone has no built-in sense of token order. Positional information is added to embeddings so the model can distinguish sequences such as “the cat chased the dog” from “the dog chased the cat”.</p></article>
-   <article><h3>Residual connections &amp; layer normalization</h3><p>Each sub-layer is wrapped with a skip connection and normalization. This helps information and gradients flow through the stacked encoder and decoder layers.</p></article>
-   <article><h3>Encoder–decoder attention</h3><p>The decoder uses its current states as queries and the encoder outputs as keys and values, allowing each generated token to focus on relevant parts of the input.</p></article>
-   <article><h3>Masked decoder attention</h3><p>A causal mask prevents a position from seeing future output tokens. The decoder therefore predicts the next token using only earlier generated tokens.</p></article>
-  </div>
   <div className="ga-transformer-legend"><span><i className="attention"/>Attention operations</span><span><i className="feedforward"/>Feed-forward layers</span><span><i className="residual"/>Residual / normalization</span><span><i className="embedding"/>Embeddings</span></div>
  </div>;
 }
