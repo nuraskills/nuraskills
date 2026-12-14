@@ -522,3 +522,11 @@
 @media(max-width:900px){.ga-paper-workbench{top:105px;right:10px;width:calc(100% - 20px);height:calc(100% - 125px)}}
 @media(max-width:620px){.ga-paper-workbench{top:142px;right:7px;width:calc(100% - 14px);height:calc(100% - 162px);padding:8px;gap:7px}.ga-paper-body{grid-template-columns:1fr;overflow:auto}.ga-paper-stages{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.ga-paper-stages button{padding:7px;gap:6px}.ga-paper-stages button small{font-size:6px}.ga-paper-stages button b{font-size:9px}.ga-paper-workspace{min-height:300px}.ga-paper-title h2{font-size:16px}.ga-paper-kicker{font-size:7px}.ga-paper-footer>span{font-size:6px}.ga-paper-meta{font-size:7px;gap:5px 10px}}
 @media(prefers-reduced-motion:reduce){.ga-paper-workspace pre{animation:none}.ga-paper-progress>i u{transition:none}}
+
+
+/* Inline Transformer architecture diagram for the Papers research stage */
+.ga-transformer-diagram{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:auto;padding:10px 8px;background:radial-gradient(ellipse at 50% 45%,rgba(105,126,150,.09),transparent 68%);scrollbar-width:thin;scrollbar-color:rgba(210,214,220,.3) transparent}
+.ga-transformer-diagram svg{display:block;width:100%;height:auto;max-height:100%;min-height:260px;overflow:visible}
+.ga-transformer-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 14px;padding:7px 4px;border-top:1px solid rgba(255,255,255,.1);color:#c6cbd3;font:7px 'IBM Plex Mono',monospace}
+.ga-transformer-legend span{display:flex;align-items:center;gap:5px}.ga-transformer-legend i{width:7px;height:7px;border-radius:2px;display:inline-block}.ga-transformer-legend i.attention{background:#75c9dc}.ga-transformer-legend i.feedforward{background:#e2b77d}.ga-transformer-legend i.residual{background:#d8c477}.ga-transformer-legend i.embedding{background:#d99da7}
+@media(max-width:620px){.ga-transformer-diagram{min-height:270px;padding:4px}.ga-transformer-diagram svg{min-height:260px;width:780px;max-width:none}.ga-transformer-legend{justify-content:flex-start;font-size:6px}}
