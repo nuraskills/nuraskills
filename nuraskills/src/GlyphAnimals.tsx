@@ -5,6 +5,7 @@ import { ArrowUpRight, Search, SlidersHorizontal, X, RotateCcw, Copy, Moon, Sun 
 import './glyph-animals.css';
 import LogisticRegressionLab from './LogisticRegressionLab';
 import BlueprintLiveShowcase from './BlueprintLiveShowcase';
+import RoadmapLiveShowcase from './RoadmapLiveShowcase';
 
 type SpeciesKey = 'moth' | 'rabbit' | 'turtle' | 'squid' | 'owl' | 'fish' | 'eagle' | 'resources';
 type PageKey = 'home' | 'labs' | 'roadmaps' | 'learning-paths' | 'projects' | 'papers' | 'blueprints' | 'resources';
@@ -127,6 +128,7 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
     <div className="ga-topbar"><div className="ga-choices" role="radiogroup" aria-label="Animal">{speciesButtons}</div></div>
     {page==='labs'&&<LogisticRegressionLab/>}
     {page==='blueprints'&&<BlueprintLiveShowcase/>}
+    {page==='roadmaps'&&<RoadmapLiveShowcase/>}
     <p className="ga-hint">move cursor to scatter</p>
     <button className="ga-tweaks-open" onClick={()=>setPanel(v=>!v)}><SlidersHorizontal size={15}/> Tweaks</button>
     {panel&&<aside className="ga-panel"><header><b>Tweaks</b><div><button onClick={copy}><Copy size={12}/>{copied?'Copied':'Copy'}</button><button onClick={reset}><RotateCcw size={12}/>Reset</button><button className="ga-close" onClick={()=>setPanel(false)} aria-label="Close tweaks"><X size={15}/></button></div></header><div className="ga-panel-body">
