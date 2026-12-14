@@ -812,3 +812,48 @@
  opacity:.62;
  filter:drop-shadow(-1px -1px 1px rgba(0,0,0,.12));
 }
+
+
+/* Physical white research sheet: irregular cut edge, paper grain and folded corner */
+.ga-paper-architecture-only .ga-paper-sheet{
+ position:relative!important;
+ isolation:isolate!important;
+ background:#fff!important;
+ border:0!important;
+ border-radius:0!important;
+ clip-path:polygon(
+  1.1% .7%, 8% .45%, 16% .8%, 25% .35%, 34% .65%, 43% .35%, 52% .7%, 61% .35%, 70% .7%, 79% .4%, 88% .65%, 98.8% .35%,
+  99.25% 7%, 98.9% 15%, 99.35% 24%, 99% 33%, 99.35% 42%, 98.95% 51%, 99.3% 60%, 98.9% 69%, 99.3% 78%, 98.9% 87%, 99.2% 96%,
+  92% 99.25%, 83% 99%, 74% 99.4%, 65% 99%, 56% 99.35%, 47% 99%, 38% 99.4%, 29% 99%, 20% 99.35%, 11% 99%, .8% 99.3%,
+  .45% 91%, .8% 82%, .4% 73%, .75% 64%, .4% 55%, .8% 46%, .45% 37%, .8% 28%, .4% 19%, .8% 10%
+ )!important;
+ box-shadow:none!important;
+ filter:drop-shadow(0 3px 3px rgba(0,0,0,.20)) drop-shadow(0 16px 24px rgba(0,0,0,.25))!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet::before{
+ content:""!important;
+ position:absolute!important;
+ inset:0!important;
+ z-index:2!important;
+ pointer-events:none!important;
+ background:
+  radial-gradient(ellipse at 18% 12%,rgba(150,145,132,.075),transparent 34%),
+  radial-gradient(ellipse at 82% 78%,rgba(150,145,132,.055),transparent 38%),
+  repeating-linear-gradient(0deg,rgba(55,55,55,.018) 0,rgba(55,55,55,.018) 1px,transparent 1px,transparent 5px),
+  repeating-linear-gradient(90deg,rgba(55,55,55,.012) 0,rgba(55,55,55,.012) 1px,transparent 1px,transparent 6px)!important;
+ opacity:.5!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet::after{
+ content:""!important;
+ position:absolute!important;
+ z-index:4!important;
+ right:0!important;
+ bottom:0!important;
+ width:58px!important;
+ height:58px!important;
+ pointer-events:none!important;
+ background:linear-gradient(135deg,transparent 0 46%,#dededb 47%,#fff 59%,#f4f4f1 78%,#d7d7d2 100%)!important;
+ clip-path:polygon(100% 0,100% 100%,0 100%)!important;
+ filter:drop-shadow(-2px -2px 2px rgba(0,0,0,.16))!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet>*{position:relative;z-index:1}
