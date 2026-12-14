@@ -418,28 +418,3 @@
 .ga-learning-progress>div:first-child b{color:#e5e7eb}
 .ga-learning-footer button{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.055);color:#eceef1}
 .ga-learning-footer button:hover{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
-
-
-/* Center and narrow the complete Roadmaps GIF panel */
-.ga-roadmap-workbench{
-  left:50%;
-  right:auto;
-  transform:translateX(-50%);
-  width:min(660px,calc(100% - 40px));
-}
-@media(max-width:900px){
-  .ga-roadmap-workbench{
-    left:50%;
-    right:auto;
-    transform:translateX(-50%);
-    width:min(620px,calc(100% - 40px));
-  }
-}
-@media(max-width:620px){
-  .ga-roadmap-workbench{
-    left:50%;
-    right:auto;
-    transform:translateX(-50%);
-    width:calc(100% - 28px);
-  }
-}
