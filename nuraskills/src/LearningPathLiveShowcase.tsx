@@ -9,10 +9,10 @@ const journey = [
 ];
 
 const hikerPositions = [
-  { x:76, y:232 },
-  { x:210, y:180 },
-  { x:350, y:119 },
-  { x:478, y:48 },
+  { x:92, y:266 },
+  { x:218, y:204 },
+  { x:350, y:132 },
+  { x:478, y:54 },
 ];
 
 export default function LearningPathLiveShowcase() {
@@ -39,16 +39,16 @@ export default function LearningPathLiveShowcase() {
     </header>
     <div className="ga-learning-mountain-scene">
       <div className="ga-learning-scene-top"><span><Mountain size={12}/> THE LEARNING SUMMIT</span><span>{journey[active].duration}</span></div>
-      <svg className="ga-learning-mountain-art" viewBox="0 0 560 330" role="img" aria-label="A hiker climbing a mountain trail from foundations to the advanced summit">
+      <svg className="ga-learning-mountain-art" viewBox="18 0 524 330" role="img" aria-label="A hiker climbing a mountain trail from foundations to the advanced summit">
         <defs>
           <linearGradient id="learningMountainFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d9dce2" stopOpacity=".28"/><stop offset="1" stopColor="#777b83" stopOpacity=".05"/></linearGradient>
           <linearGradient id="learningTrail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#d8dce2"/><stop offset="1" stopColor="#f1f2f4"/></linearGradient>
           <filter id="learningGlow"><feGaussianBlur stdDeviation="5"/></filter>
         </defs>
-        <path d="M0 230 L75 170 L125 210 L225 105 L280 145 L385 65 L430 100 L505 12 L560 65 L560 330 L0 330Z" fill="url(#learningMountainFill)" stroke="#d0d3d9" strokeOpacity=".28" strokeWidth="1.2"/>
-        <path d="M0 230 L75 170 L125 210 L225 105 L280 145 L385 65 L430 100 L505 12 L560 65" fill="none" stroke="#c8cbd1" strokeOpacity=".38" strokeWidth="1.2"/>
-        <path d="M385 65 L405 84 L430 100 L455 63 L505 12 L530 43 L560 65" fill="none" stroke="#eceef1" strokeOpacity=".38" strokeWidth="1.1"/>
-        <path d="M18 300 C42 280 48 248 76 232 S150 208 170 190 S195 183 210 180 S300 142 350 119 S430 75 478 48 S495 35 505 32" fill="none" stroke="#d9dce2" strokeOpacity=".22" strokeWidth="12" filter="url(#learningGlow)"/>
+        <path d="M0 304 L78 245 L132 260 L230 164 L280 194 L390 76 L428 112 L505 20 L560 74 L560 330 L0 330Z" fill="url(#learningMountainFill)" stroke="#d0d3d9" strokeOpacity=".28" strokeWidth="1.2"/>
+        <path d="M0 304 L78 245 L132 260 L230 164 L280 194 L390 76 L428 112 L505 20 L560 74" fill="none" stroke="#c8cbd1" strokeOpacity=".38" strokeWidth="1.2"/>
+        <path d="M390 76 L405 96 L428 112 L448 76 L505 20 L526 51 L560 74" fill="none" stroke="#eceef1" strokeOpacity=".38" strokeWidth="1.1"/>
+        <path d="M34 300 C84 286 80 254 118 249 S173 238 185 207 S229 187 247 180 S293 176 308 143 S359 122 376 105 S425 105 438 76 S477 72 505 42" fill="none" stroke="#d9dce2" strokeOpacity=".22" strokeWidth="12" filter="url(#learningGlow)"/>
         <path d="M34 300 C84 286 80 254 118 249 S173 238 185 207 S229 187 247 180 S293 176 308 143 S359 122 376 105 S425 105 438 76 S477 72 505 42" fill="none" stroke="url(#learningTrail)" strokeWidth="3" strokeLinecap="round" strokeDasharray="5 5"/>
         {hikerPositions.map((point,index)=><g key={index}>
           <circle cx={point.x} cy={point.y+2} r={index===active?13:8} fill={index<=active?'#c4c8ce':'#8d929a'} opacity={index===active?.17:.1}/>
