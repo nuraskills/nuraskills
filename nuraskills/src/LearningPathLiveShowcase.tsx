@@ -41,29 +41,29 @@ export default function LearningPathLiveShowcase() {
       <div className="ga-learning-scene-top"><span><Mountain size={12}/> THE LEARNING SUMMIT</span><span>{journey[active].duration}</span></div>
       <svg className="ga-learning-mountain-art" viewBox="0 0 560 330" role="img" aria-label="A hiker climbing a mountain trail from foundations to the advanced summit">
         <defs>
-          <linearGradient id="learningMountainFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#9cafff" stopOpacity=".28"/><stop offset="1" stopColor="#7669bd" stopOpacity=".05"/></linearGradient>
-          <linearGradient id="learningTrail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#73d7ff"/><stop offset="1" stopColor="#c1aaff"/></linearGradient>
+          <linearGradient id="learningMountainFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d9dce2" stopOpacity=".28"/><stop offset="1" stopColor="#777b83" stopOpacity=".05"/></linearGradient>
+          <linearGradient id="learningTrail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#d8dce2"/><stop offset="1" stopColor="#f1f2f4"/></linearGradient>
           <filter id="learningGlow"><feGaussianBlur stdDeviation="5"/></filter>
         </defs>
-        <path d="M0 304 L78 245 L132 260 L230 164 L280 194 L390 76 L428 112 L505 20 L560 74 L560 330 L0 330Z" fill="url(#learningMountainFill)" stroke="#a8b8ff" strokeOpacity=".28" strokeWidth="1.2"/>
-        <path d="M0 304 L78 245 L132 260 L230 164 L280 194 L390 76 L428 112 L505 20 L560 74" fill="none" stroke="#b6c5ff" strokeOpacity=".38" strokeWidth="1.2"/>
-        <path d="M390 76 L405 96 L428 112 L448 76 L505 20 L526 51 L560 74" fill="none" stroke="#d8dcff" strokeOpacity=".38" strokeWidth="1.1"/>
-        <path d="M34 300 C84 286 80 254 118 249 S173 238 185 207 S229 187 247 180 S293 176 308 143 S359 122 376 105 S425 105 438 76 S477 72 505 42" fill="none" stroke="#a99bff" strokeOpacity=".22" strokeWidth="12" filter="url(#learningGlow)"/>
+        <path d="M0 304 L78 245 L132 260 L230 164 L280 194 L390 76 L428 112 L505 20 L560 74 L560 330 L0 330Z" fill="url(#learningMountainFill)" stroke="#d0d3d9" strokeOpacity=".28" strokeWidth="1.2"/>
+        <path d="M0 304 L78 245 L132 260 L230 164 L280 194 L390 76 L428 112 L505 20 L560 74" fill="none" stroke="#c8cbd1" strokeOpacity=".38" strokeWidth="1.2"/>
+        <path d="M390 76 L405 96 L428 112 L448 76 L505 20 L526 51 L560 74" fill="none" stroke="#eceef1" strokeOpacity=".38" strokeWidth="1.1"/>
+        <path d="M34 300 C84 286 80 254 118 249 S173 238 185 207 S229 187 247 180 S293 176 308 143 S359 122 376 105 S425 105 438 76 S477 72 505 42" fill="none" stroke="#d9dce2" strokeOpacity=".22" strokeWidth="12" filter="url(#learningGlow)"/>
         <path d="M34 300 C84 286 80 254 118 249 S173 238 185 207 S229 187 247 180 S293 176 308 143 S359 122 376 105 S425 105 438 76 S477 72 505 42" fill="none" stroke="url(#learningTrail)" strokeWidth="3" strokeLinecap="round" strokeDasharray="5 5"/>
         {hikerPositions.map((point,index)=><g key={index}>
-          <circle cx={point.x} cy={point.y+2} r={index===active?13:8} fill={index<=active?'#9f96ff':'#8d9bc8'} opacity={index===active?.17:.1}/>
-          <circle cx={point.x} cy={point.y+2} r={index===active?5:3.5} fill={index<=active?'#c7c1ff':'#7886ad'} stroke="#e3e7ff" strokeOpacity=".55"/>
-          <text x={point.x} y={point.y+24} textAnchor="middle" fill={index===active?'#e7e5ff':'#98a4c8'} fontSize="8" fontFamily="monospace">{['01 · START','02 · LEARN','03 · BUILD','04 · MASTER'][index]}</text>
+          <circle cx={point.x} cy={point.y+2} r={index===active?13:8} fill={index<=active?'#c4c8ce':'#8d929a'} opacity={index===active?.17:.1}/>
+          <circle cx={point.x} cy={point.y+2} r={index===active?5:3.5} fill={index<=active?'#e5e7eb':'#9297a0'} stroke="#f1f2f4" strokeOpacity=".55"/>
+          <text x={point.x} y={point.y+24} textAnchor="middle" fill={index===active?'#f1f2f4':'#aeb3bb'} fontSize="8" fontFamily="monospace">{['01 · START','02 · LEARN','03 · BUILD','04 · MASTER'][index]}</text>
         </g>)}
         <g transform={`translate(${hiker.x} ${hiker.y-20})`} className="ga-learning-hiker">
-          <circle cx="0" cy="-10" r="5" fill="#f0edff"/>
-          <path d="M-1 -4 L-4 10 L5 15 M-3 2 L-13 8 M-2 1 L8 5 M-4 10 L-10 21 M-4 10 L7 19" fill="none" stroke="#e6e3ff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M-8 -4 Q-2 -10 4 -4 L5 7 L-7 7Z" fill="#9b8cff" stroke="#e6e3ff" strokeWidth="1"/>
-          <path d="M-10 -3 L-14 14" stroke="#9fdfff" strokeWidth="1.5" strokeLinecap="round"/>
+          <circle cx="0" cy="-10" r="5" fill="#ffffff"/>
+          <path d="M-1 -4 L-4 10 L5 15 M-3 2 L-13 8 M-2 1 L8 5 M-4 10 L-10 21 M-4 10 L7 19" fill="none" stroke="#f1f2f4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M-8 -4 Q-2 -10 4 -4 L5 7 L-7 7Z" fill="#c9cdd3" stroke="#f1f2f4" strokeWidth="1"/>
+          <path d="M-10 -3 L-14 14" stroke="#dfe2e6" strokeWidth="1.5" strokeLinecap="round"/>
         </g>
-        <path d="M505 20 L505 5 M497 5 H513" stroke="#d7d6ff" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M505 5 L518 10 L505 15Z" fill="#a99bff"/>
-        <text x="522" y="24" fill="#d9d5ff" fontSize="8" fontFamily="monospace">SUMMIT</text>
+        <path d="M505 20 L505 5 M497 5 H513" stroke="#e8eaed" strokeWidth="1.5" strokeLinecap="round"/>
+        <path d="M505 5 L518 10 L505 15Z" fill="#d9dce2"/>
+        <text x="522" y="24" fill="#e1e3e7" fontSize="8" fontFamily="monospace">SUMMIT</text>
       </svg>
       <div className="ga-learning-current">
         <div><span className="ga-learning-current-dot"/><span>NOW ON THE TRAIL</span></div>
