@@ -540,3 +540,14 @@
 .ga-paper-architecture-stage .ga-transformer-diagram{width:100%;min-height:0;padding:14px;overflow:auto}
 .ga-paper-architecture-stage .ga-transformer-diagram svg{width:100%;max-height:100%;min-height:360px}
 @media(max-width:620px){.ga-paper-architecture-stage .ga-transformer-diagram svg{width:780px;max-width:none;min-height:420px}}
+
+
+/* Explanatory callouts matching the detailed reference architecture */
+.ga-transformer-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.018)}
+.ga-transformer-notes article{min-width:0;padding:10px 11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.025)}
+.ga-transformer-notes h3{margin:0 0 6px;color:#e5c1c6;font:600 10px Comfortaa,Inter,sans-serif}
+.ga-transformer-notes p{margin:0;color:#c7cbd2;font:9px/1.55 Inter,system-ui,sans-serif}
+.ga-paper-architecture-stage{display:block;overflow:auto}
+.ga-paper-architecture-stage .ga-transformer-diagram{min-height:0}
+.ga-paper-architecture-stage .ga-transformer-diagram svg{max-height:none;min-height:340px}
+@media(max-width:760px){.ga-transformer-notes{grid-template-columns:1fr}.ga-paper-architecture-stage .ga-transformer-diagram svg{width:760px;max-width:none}}
