@@ -279,4 +279,5 @@
 :root[data-theme="light"] .ga-blueprint-workbench .mm-hero p,
 :root[data-theme="light"] .ga-blueprint-workbench .mm-kicker,
 :root[data-theme="light"] .ga-blueprint-workbench .mm-workbench-foot{color:#66708d}
-
+/* Hide the stream legend beneath the architecture in the top GIF only; DESIGN / 09 retains it. */
+.ga-blueprint-workbench .mm-canvas-legend{display:none!important}
