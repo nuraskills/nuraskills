@@ -530,3 +530,13 @@
 .ga-transformer-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 14px;padding:7px 4px;border-top:1px solid rgba(255,255,255,.1);color:#c6cbd3;font:7px 'IBM Plex Mono',monospace}
 .ga-transformer-legend span{display:flex;align-items:center;gap:5px}.ga-transformer-legend i{width:7px;height:7px;border-radius:2px;display:inline-block}.ga-transformer-legend i.attention{background:#75c9dc}.ga-transformer-legend i.feedforward{background:#e2b77d}.ga-transformer-legend i.residual{background:#d8c477}.ga-transformer-legend i.embedding{background:#d99da7}
 @media(max-width:620px){.ga-transformer-diagram{min-height:270px;padding:4px}.ga-transformer-diagram svg{min-height:260px;width:780px;max-width:none}.ga-transformer-legend{justify-content:flex-start;font-size:6px}}
+
+
+/* Papers now presents only the Architecture view */
+.ga-paper-architecture-only{gap:8px}
+.ga-paper-architecture-only .ga-paper-head{padding:2px 2px 10px;border-bottom:1px solid rgba(255,255,255,.14)}
+.ga-paper-architecture-only .ga-paper-title{margin:8px 0 0}
+.ga-paper-architecture-stage{flex:1;min-height:0;display:flex;overflow:auto;border:1px solid rgba(255,255,255,.14);background:rgba(8,10,13,.58)}
+.ga-paper-architecture-stage .ga-transformer-diagram{width:100%;min-height:0;padding:14px;overflow:auto}
+.ga-paper-architecture-stage .ga-transformer-diagram svg{width:100%;max-height:100%;min-height:360px}
+@media(max-width:620px){.ga-paper-architecture-stage .ga-transformer-diagram svg{width:780px;max-width:none;min-height:420px}}
