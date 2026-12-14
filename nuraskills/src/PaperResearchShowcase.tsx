@@ -1,6 +1,6 @@
 function TransformerArchitectureDiagram(){
  return <div className="ga-transformer-diagram" aria-label="Detailed Transformer encoder-decoder architecture with explanatory notes">
-  <svg viewBox="0 0 900 590" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 900 590" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
    <defs>
     <marker id="ga-t-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#5d6878" strokeWidth="1.2"/></marker>
     <marker id="ga-t-cyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#75c9dc" strokeWidth="1.2"/></marker>
