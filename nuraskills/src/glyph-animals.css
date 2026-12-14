@@ -1006,3 +1006,42 @@
 }
 .ga-paper-architecture-only .ga-paper-sheet>*{position:relative;z-index:1}
 .ga-paper-architecture-only .ga-paper-sheet>.ga-paper-top-roll{position:absolute!important;z-index:6!important}
+
+
+/* Crisp white handmade paper: replace the stretched, soft-focus texture with
+   fine paper grain and a sharply defined organic edge. */
+.ga-paper-architecture-only .ga-paper-sheet{
+  background-color:#fff!important;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(65,61,52,.018) 0,rgba(65,61,52,.018) 1px,transparent 1px,transparent 3px),
+    repeating-linear-gradient(90deg,rgba(65,61,52,.012) 0,rgba(65,61,52,.012) 1px,transparent 1px,transparent 4px),
+    linear-gradient(164deg,transparent 0 18%,rgba(110,105,94,.035) 18.12%,rgba(255,255,255,.45) 18.35%,transparent 18.7%),
+    linear-gradient(24deg,transparent 0 76%,rgba(110,105,94,.028) 76.12%,rgba(255,255,255,.4) 76.35%,transparent 76.7%)!important;
+  background-size:100% 100%!important;
+  background-repeat:repeat!important;
+  clip-path:polygon(
+    1.1% .7%,3.8% .35%,6.2% .8%,9.1% .4%,12.4% .75%,15.6% .3%,19% .7%,22.3% .35%,25.7% .8%,29.1% .35%,32.5% .7%,35.8% .3%,39.2% .75%,42.6% .35%,46% .8%,49.3% .3%,52.7% .7%,56.1% .35%,59.5% .8%,62.8% .3%,66.2% .7%,69.6% .35%,73% .8%,76.3% .3%,79.7% .7%,83.1% .35%,86.5% .8%,89.8% .3%,93.2% .7%,96.6% .35%,99% 1%,
+    99.35% 4%,98.9% 7%,99.4% 10%,98.95% 13%,99.35% 16%,98.9% 19%,99.4% 22%,98.95% 25%,99.35% 28%,98.9% 31%,99.4% 34%,98.95% 37%,99.35% 40%,98.9% 43%,99.4% 46%,98.95% 49%,99.35% 52%,98.9% 55%,99.4% 58%,98.95% 61%,99.35% 64%,98.9% 67%,99.4% 70%,98.95% 73%,99.35% 76%,98.9% 79%,99.4% 82%,98.95% 85%,99.35% 88%,98.9% 91%,99.35% 94%,98.9% 97.5%,
+    96% 99.2%,93% 98.8%,90% 99.35%,87% 98.9%,84% 99.3%,81% 98.85%,78% 99.35%,75% 98.9%,72% 99.3%,69% 98.85%,66% 99.35%,63% 98.9%,60% 99.3%,57% 98.85%,54% 99.35%,51% 98.9%,48% 99.3%,45% 98.85%,42% 99.35%,39% 98.9%,36% 99.3%,33% 98.85%,30% 99.35%,27% 98.9%,24% 99.3%,21% 98.85%,18% 99.35%,15% 98.9%,12% 99.3%,9% 98.85%,6% 99.35%,3% 98.9%,.8% 97.5%,
+    .45% 94%,.95% 91%,.5% 88%,1% 85%,.45% 82%,.95% 79%,.5% 76%,1% 73%,.45% 70%,.95% 67%,.5% 64%,1% 61%,.45% 58%,.95% 55%,.5% 52%,1% 49%,.45% 46%,.95% 43%,.5% 40%,1% 37%,.45% 34%,.95% 31%,.5% 28%,1% 25%,.45% 22%,.95% 19%,.5% 16%,1% 13%,.45% 10%,.95% 7%,.5% 4%
+  )!important;
+  border:0!important;
+  border-radius:0!important;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.2)) drop-shadow(0 14px 20px rgba(0,0,0,.22))!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet::before{
+  background:
+    repeating-linear-gradient(0deg,rgba(55,52,45,.022) 0,rgba(55,52,45,.022) .6px,transparent .6px,transparent 3px),
+    repeating-linear-gradient(90deg,rgba(55,52,45,.014) 0,rgba(55,52,45,.014) .6px,transparent .6px,transparent 4px),
+    linear-gradient(153deg,transparent 0 14%,rgba(105,100,90,.045) 14.12%,rgba(255,255,255,.55) 14.3%,transparent 14.65%),
+    linear-gradient(21deg,transparent 0 73%,rgba(105,100,90,.035) 73.12%,rgba(255,255,255,.5) 73.3%,transparent 73.65%)!important;
+  opacity:.42!important;
+  filter:none!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet::after{
+  filter:none!important;
+  box-shadow:-2px -2px 3px rgba(0,0,0,.12)!important;
+}
+.ga-paper-architecture-only .ga-paper-top-roll{
+  filter:none!important;
+}
