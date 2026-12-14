@@ -771,3 +771,44 @@
 @media(min-width:921px){
  .ga-paper-architecture-only{overflow-y:hidden!important}
 }
+
+
+/* Physical white-paper finish for the research sheet */
+.ga-paper-architecture-only .ga-paper-sheet{
+ position:relative!important;
+ isolation:isolate;
+ background-color:#fffefa!important;
+ background-image:
+  radial-gradient(ellipse at 12% 8%,rgba(190,184,168,.075),transparent 38%),
+  radial-gradient(ellipse at 88% 92%,rgba(190,184,168,.055),transparent 34%),
+  repeating-linear-gradient(0deg,rgba(90,82,66,.012) 0,rgba(90,82,66,.012) 1px,transparent 1px,transparent 4px),
+  repeating-linear-gradient(90deg,rgba(90,82,66,.009) 0,rgba(90,82,66,.009) 1px,transparent 1px,transparent 5px)!important;
+ border:1px solid #e7e4dc!important;
+ border-radius:2px 3px 2px 1px!important;
+ box-shadow:
+  0 2px 3px rgba(0,0,0,.12),
+  0 12px 28px rgba(0,0,0,.22),
+  0 28px 60px rgba(0,0,0,.16),
+  inset 0 0 0 1px rgba(255,255,255,.92),
+  inset 0 1px 0 rgba(255,255,255,.98)!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet::before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:3px -3px -3px 3px;
+ border-radius:2px;
+ background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(225,222,214,.7));
+ box-shadow:0 2px 5px rgba(0,0,0,.12);
+}
+.ga-paper-architecture-only .ga-paper-sheet::after{
+ content:"";
+ position:absolute;
+ right:0;bottom:0;
+ width:34px;height:34px;
+ pointer-events:none;
+ background:linear-gradient(135deg,transparent 0 48%,#eeece5 49%,#fff 67%,#e5e1d8 100%);
+ clip-path:polygon(100% 0,100% 100%,0 100%);
+ opacity:.62;
+ filter:drop-shadow(-1px -1px 1px rgba(0,0,0,.12));
+}
