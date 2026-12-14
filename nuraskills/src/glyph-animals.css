@@ -223,6 +223,27 @@
   scrollbar-color:rgba(174,194,255,.32) transparent;
 }
 .ga-blueprint-workbench .mm-hero{gap:14px}
+/* Compact only the top GIF's title and automation-control bar. */
+.ga-blueprint-workbench .mm-hero{
+  align-items:center;
+  gap:10px;
+  padding:2px 2px 10px;
+}
+.ga-blueprint-workbench .mm-hero h2{
+  font-size:clamp(19px,2vw,25px);
+  line-height:1.12;
+  margin:4px 0 0;
+}
+.ga-blueprint-workbench .mm-hero>div:last-child{gap:6px!important}
+.ga-blueprint-workbench .mm-hero .mm-reset{
+  padding:6px 9px;
+  font-size:10px;
+  line-height:1.2;
+}
+.ga-blueprint-workbench .mm-hero .mm-kicker{
+  font-size:8px;
+  line-height:1.35;
+}
 .ga-blueprint-workbench .mm-hero h2{font-size:clamp(20px,2.2vw,28px);margin:7px 0}
 .ga-blueprint-workbench .mm-workbench{grid-template-columns:minmax(0,1.55fr) minmax(210px,.8fr);gap:10px}
 /* Keep the top Glyph Animals GIF focused on the architecture; DESIGN / 09 keeps its full controls and inspector. */
