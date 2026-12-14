@@ -660,3 +660,43 @@
  .ga-paper-architecture-only .ga-paper-sheet{padding:18px 14px!important}
  .ga-paper-figure-section .ga-transformer-diagram svg{width:680px;min-width:680px}
 }
+
+
+/* Fit the complete paper page inside the right-hand showcase viewport */
+.ga-paper-architecture-only{
+ top:68px!important;
+ right:14px!important;
+ bottom:14px!important;
+ left:auto!important;
+ width:min(900px,calc(100% - 28px))!important;
+ height:auto!important;
+ overflow:hidden!important;
+ padding:0!important;
+ display:block!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet{
+ width:156.25%!important;
+ max-width:none!important;
+ min-height:0!important;
+ margin:0 0 0 auto!important;
+ padding:clamp(22px,2.5vw,34px)!important;
+ zoom:.64;
+}
+@media(max-height:820px) and (min-width:921px){
+ .ga-paper-architecture-only .ga-paper-sheet{zoom:.58;width:172.42%!important}
+}
+@media(max-width:920px){
+ .ga-paper-architecture-only{
+  top:112px!important;right:10px!important;bottom:10px!important;
+  left:10px!important;width:auto!important;height:auto!important;
+  overflow:auto!important;padding:8px!important;
+ }
+ .ga-paper-architecture-only .ga-paper-sheet{
+  width:100%!important;max-width:100%!important;zoom:1;
+  margin:0 auto!important;padding:20px 16px!important;
+ }
+}
+@media(max-width:620px){
+ .ga-paper-architecture-only{left:8px!important;right:8px!important;top:112px!important;bottom:8px!important}
+ .ga-paper-figure-section .ga-transformer-diagram svg{width:680px;min-width:680px}
+}
