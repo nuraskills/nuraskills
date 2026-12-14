@@ -857,3 +857,61 @@
  filter:drop-shadow(-2px -2px 2px rgba(0,0,0,.16))!important;
 }
 .ga-paper-architecture-only .ga-paper-sheet>*{position:relative;z-index:1}
+
+
+/* White physical-paper treatment: organic torn edge, rolled top corner, creases */
+.ga-paper-architecture-only .ga-paper-sheet{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:visible!important;
+ background-color:#fff!important;
+ background-image:
+  radial-gradient(ellipse at 22% 9%,rgba(120,120,115,.10),transparent 25%),
+  radial-gradient(ellipse at 76% 86%,rgba(120,120,115,.07),transparent 30%),
+  linear-gradient(164deg,transparent 0 16%,rgba(130,130,125,.055) 16.2%,transparent 17.3% 61%,rgba(130,130,125,.045) 62%,transparent 63%),
+  linear-gradient(24deg,transparent 0 32%,rgba(130,130,125,.04) 32.3%,transparent 33.4%),
+  repeating-linear-gradient(0deg,rgba(55,55,55,.012) 0,rgba(55,55,55,.012) 1px,transparent 1px,transparent 5px)!important;
+ clip-path:polygon(
+  1.8% .9%,3.4% .45%,5.2% .8%,7.1% .35%,9.4% .75%,12% .35%,14.5% .7%,17% .3%,19.6% .65%,22.2% .25%,25% .7%,28% .3%,31% .65%,34% .28%,37% .7%,40% .25%,43% .65%,46% .3%,49% .7%,52% .25%,55% .65%,58% .3%,61% .7%,64% .3%,67% .65%,70% .25%,73% .7%,76% .3%,79% .65%,82% .28%,85% .7%,88% .3%,91% .65%,94% .3%,97% .7%,98.8% 1.2%,
+  99.2% 4%,98.7% 7%,99.25% 10%,98.8% 13%,99.3% 16%,98.75% 19%,99.2% 22%,98.7% 25%,99.25% 28%,98.8% 31%,99.3% 34%,98.75% 37%,99.2% 40%,98.7% 43%,99.25% 46%,98.8% 49%,99.3% 52%,98.75% 55%,99.2% 58%,98.7% 61%,99.25% 64%,98.8% 67%,99.3% 70%,98.75% 73%,99.2% 76%,98.7% 79%,99.25% 82%,98.8% 85%,99.3% 88%,98.75% 91%,99.2% 94%,98.6% 97.8%,
+  96% 99.1%,93% 98.7%,90% 99.35%,87% 98.85%,84% 99.3%,81% 98.8%,78% 99.35%,75% 98.85%,72% 99.3%,69% 98.8%,66% 99.35%,63% 98.85%,60% 99.3%,57% 98.8%,54% 99.35%,51% 98.85%,48% 99.3%,45% 98.8%,42% 99.35%,39% 98.85%,36% 99.3%,33% 98.8%,30% 99.35%,27% 98.85%,24% 99.3%,21% 98.8%,18% 99.35%,15% 98.85%,12% 99.3%,9% 98.8%,6% 99.3%,3% 98.85%,.9% 97.5%,
+  .55% 94%,1.05% 91%,.55% 88%,1% 85%,.5% 82%,1.05% 79%,.55% 76%,1% 73%,.5% 70%,1.05% 67%,.55% 64%,1% 61%,.5% 58%,1.05% 55%,.55% 52%,1% 49%,.5% 46%,1.05% 43%,.55% 40%,1% 37%,.5% 34%,1.05% 31%,.55% 28%,1% 25%,.5% 22%,1.05% 19%,.55% 16%,1% 13%,.5% 10%,1.05% 7%,.6% 4%
+ )!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ filter:drop-shadow(0 4px 4px rgba(0,0,0,.24)) drop-shadow(0 18px 25px rgba(0,0,0,.26))!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet::before{
+ z-index:0!important;
+ opacity:.72!important;
+ background:
+  radial-gradient(ellipse at 18% 13%,rgba(110,110,105,.10),transparent 22%),
+  radial-gradient(ellipse at 84% 72%,rgba(110,110,105,.07),transparent 24%),
+  linear-gradient(13deg,transparent 0 43%,rgba(110,110,105,.055) 43.2%,rgba(255,255,255,.55) 44%,transparent 46%),
+  linear-gradient(168deg,transparent 0 73%,rgba(110,110,105,.045) 73.2%,rgba(255,255,255,.5) 74%,transparent 76%),
+  repeating-linear-gradient(0deg,rgba(60,60,60,.018) 0,rgba(60,60,60,.018) 1px,transparent 1px,transparent 6px)!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet>*:not(.ga-paper-top-roll){position:relative;z-index:1}
+.ga-paper-architecture-only .ga-paper-top-roll{
+ position:absolute!important;z-index:5!important;
+ top:-9px!important;left:3.5%!important;
+ display:block!important;width:19%!important;height:27px!important;
+ border-radius:20px 5px 5px 20px!important;
+ transform:rotate(-7deg)!important;transform-origin:left center!important;
+ background:
+  linear-gradient(176deg,rgba(255,255,255,.98) 0%,#f5f5f2 23%,#d8d8d3 47%,#fff 57%,#f3f3ef 78%,#c9c9c3 100%)!important;
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -3px 4px rgba(75,75,70,.22),0 3px 4px rgba(0,0,0,.18)!important;
+}
+.ga-paper-architecture-only .ga-paper-top-roll::after{
+ content:"";position:absolute;left:1px;top:2px;width:10px;height:22px;
+ border-radius:50%;background:linear-gradient(90deg,#bdbdb7,#fff 42%,#e3e3de);
+ box-shadow:inset -2px 0 3px rgba(0,0,0,.18);
+}
+.ga-paper-architecture-only .ga-paper-sheet::after{
+ z-index:5!important;right:0!important;bottom:0!important;
+ width:76px!important;height:76px!important;
+ background:linear-gradient(137deg,transparent 0 43%,#d5d5d0 44%,#fff 53%,#f3f3ef 70%,#c8c8c2 100%)!important;
+ clip-path:polygon(100% 0,100% 100%,0 100%)!important;
+ filter:drop-shadow(-3px -3px 3px rgba(0,0,0,.2))!important;
+}
