@@ -752,3 +752,22 @@
  .ga-paper-sheet .ga-paper-figure-section .ga-transformer-diagram svg{height:auto!important;min-height:250px!important}
  .ga-paper-sheet .ga-paper-notes-section .ga-transformer-notes p{font-size:10px!important;line-height:1.5!important}
 }
+
+
+/* Remove unused paper-sheet height and bottom void; let content define page height */
+.ga-paper-architecture-only{overflow-y:auto!important;overflow-x:hidden!important}
+.ga-paper-architecture-only .ga-paper-sheet{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ display:block!important;overflow:visible!important;
+}
+.ga-paper-sheet .ga-paper-page-number{margin-top:12px!important}
+.ga-paper-sheet .ga-paper-references{margin-bottom:0!important}
+.ga-paper-sheet .ga-paper-figure-section .ga-paper-architecture-stage{
+ width:100%!important;overflow:hidden!important;
+}
+.ga-paper-sheet .ga-paper-figure-section .ga-transformer-diagram svg{
+ width:100%!important;height:auto!important;aspect-ratio:840 / 590!important;
+}
+@media(min-width:921px){
+ .ga-paper-architecture-only{overflow-y:hidden!important}
+}
