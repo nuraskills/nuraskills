@@ -915,3 +915,19 @@
  clip-path:polygon(100% 0,100% 100%,0 100%)!important;
  filter:drop-shadow(-3px -3px 3px rgba(0,0,0,.2))!important;
 }
+
+
+/* Use the real handmade-paper image as the Papers page surface */
+.ga-paper-architecture-only .ga-paper-sheet{
+ background:#fff url("/nuraskills/paper-white-texture.webp") center center / 100% 100% no-repeat!important;
+ clip-path:none!important;
+ border:0!important;
+ border-radius:0!important;
+ filter:drop-shadow(0 12px 22px rgba(0,0,0,.28))!important;
+ padding:7.5% 8% 6.5%!important;
+ box-shadow:none!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet::before,
+.ga-paper-architecture-only .ga-paper-sheet::after,
+.ga-paper-architecture-only .ga-paper-top-roll{display:none!important}
+.ga-paper-architecture-only .ga-paper-sheet>*{position:relative;z-index:1}
