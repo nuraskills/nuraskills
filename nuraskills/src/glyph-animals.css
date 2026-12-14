@@ -381,3 +381,22 @@
 @media(max-width:900px){.ga-learning-workbench{top:105px;right:10px;width:calc(100% - 20px);height:calc(100% - 125px)}}
 @media(max-width:620px){.ga-learning-workbench{top:142px;right:7px;width:calc(100% - 14px);height:calc(100% - 162px);padding:8px}.ga-learning-body{grid-template-columns:1fr}.ga-learning-side{display:grid;grid-template-columns:1fr 1fr}.ga-learning-side-label{grid-column:1/-1}.ga-learning-next{margin-top:0}.ga-learning-topics{grid-template-columns:1fr 1fr}.ga-learning-title h2{font-size:16px}.ga-learning-kicker{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.ga-learning-stage-marker .pulse{animation:none}.ga-learning-progress-track i{transition:none}}
+
+
+/* Learning Paths: animated mountain ascent */
+.ga-learning-workbench{gap:9px}
+.ga-learning-mountain-scene{position:relative;display:flex;flex:1;min-height:230px;flex-direction:column;overflow:hidden;border:1px solid rgba(145,157,218,.17);background:radial-gradient(ellipse at 78% 12%,rgba(139,126,255,.13),transparent 42%),linear-gradient(155deg,rgba(19,25,52,.48),rgba(8,12,28,.34))}
+.ga-learning-scene-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:9px 11px;color:#aeb9df;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.7px}
+.ga-learning-scene-top span:first-child{display:flex;align-items:center;gap:6px;color:#c6c0ff}
+.ga-learning-mountain-art{display:block;width:100%;height:clamp(190px,34vh,330px);flex:1;min-height:190px;overflow:visible}
+.ga-learning-hiker{transition:transform 1.2s cubic-bezier(.2,.75,.25,1)}
+.ga-learning-current{position:absolute;left:12px;bottom:10px;max-width:min(390px,76%);padding:9px 12px;border:1px solid rgba(169,155,255,.25);background:rgba(10,14,32,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ga-learning-current>div{display:flex;align-items:center;gap:7px;color:#aeb9df;font:7px 'IBM Plex Mono',monospace;letter-spacing:.8px}
+.ga-learning-current-dot{width:6px;height:6px;border-radius:50%;background:#8ce0ba;box-shadow:0 0 9px #8ce0ba}
+.ga-learning-current>b{display:block;margin-top:5px;color:#f0efff;font:600 11px Comfortaa,Inter,sans-serif;letter-spacing:.35px}
+.ga-learning-current>p{margin:4px 0 0;color:#aeb8d6;font-size:8px;line-height:1.5}
+.ga-learning-milestone{flex:none;margin:0;padding:8px 10px;border:1px solid rgba(145,157,218,.16);border-left:2px solid #9b8cff;background:rgba(169,155,255,.055)}
+.ga-learning-milestone>span{color:#a99bff;font:600 7px 'IBM Plex Mono',monospace;letter-spacing:.8px}
+.ga-learning-milestone p{margin:4px 0 0;color:#cbd0e4;font-size:9px;line-height:1.5}
+@media(max-width:620px){.ga-learning-mountain-scene{min-height:210px}.ga-learning-mountain-art{min-height:175px}.ga-learning-current{max-width:82%;padding:7px 9px}.ga-learning-current>b{font-size:9px}.ga-learning-current>p{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.ga-learning-hiker{transition:none}}
