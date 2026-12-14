@@ -619,3 +619,10 @@
  .ga-paper-notes-section .ga-transformer-notes{grid-template-columns:1fr}
  .ga-paper-notes-section .ga-transformer-notes p{font-size:12px}
 }
+
+
+/* Give the academic paper the full readable canvas width */
+.ga-paper-architecture-only{left:clamp(18px,4vw,64px)!important;right:clamp(18px,4vw,64px)!important;width:auto!important;max-width:none!important;padding:clamp(12px,2vw,26px)!important}
+.ga-paper-sheet{width:min(100%,1320px)!important;max-width:1320px;margin-left:auto;margin-right:auto}
+.ga-paper-figure-section .ga-paper-architecture-stage{width:100%}
+.ga-paper-figure-section .ga-transformer-diagram svg{display:block;width:100%;height:auto}
