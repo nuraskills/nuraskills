@@ -418,3 +418,57 @@
 .ga-learning-progress>div:first-child b{color:#e5e7eb}
 .ga-learning-footer button{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.055);color:#eceef1}
 .ga-learning-footer button:hover{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
+
+ 
+/* Projects glyph: automated project lifecycle showcase */
+.ga-project-workbench{position:absolute;z-index:7;top:68px;right:14px;width:min(820px,calc(100% - 28px));height:calc(100% - 88px);display:flex;flex-direction:column;gap:10px;overflow:hidden;padding:13px;border:1px solid rgba(255,255,255,.16);border-radius:3px;background:rgba(255,255,255,.025);color:#edf0ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 36px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);font-family:Geist,Inter,system-ui,sans-serif}
+.ga-project-head,.ga-project-footer{flex:none}
+.ga-project-kicker,.ga-project-title,.ga-project-progress>div:first-child,.ga-project-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ga-project-kicker{color:#d2d5da;font:600 9px 'IBM Plex Mono',monospace;letter-spacing:1px}
+.ga-project-kicker>span{display:flex;align-items:center;gap:7px}
+.ga-project-kicker i,.ga-project-preview-top i{width:6px;height:6px;border-radius:50%;background:#aeb4bd;box-shadow:0 0 8px #aeb4bd}
+.ga-project-kicker>b,.ga-project-counter{padding:4px 7px;border:1px solid rgba(255,255,255,.2);border-radius:4px;color:#e0e2e6;background:rgba(255,255,255,.06);font:600 8px 'IBM Plex Mono',monospace}
+.ga-project-title{margin:8px 0;color:#e5e7eb}
+.ga-project-title h2{margin:0;color:#f3f4f6;font:600 clamp(17px,2vw,23px) Comfortaa,Inter,sans-serif;letter-spacing:-.5px}
+.ga-project-title h2 em{color:#d0d3d9;font-style:normal}
+.ga-project-title p{margin:5px 0 0;color:#aeb3bc;font:8px 'IBM Plex Mono',monospace;letter-spacing:.8px}
+.ga-project-progress{padding:8px 10px;border:1px solid rgba(255,255,255,.15);background:rgba(12,14,18,.38)}
+.ga-project-progress>div:first-child{color:#b7bbc3;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.8px}
+.ga-project-progress>div:first-child b{color:#e5e7eb}
+.ga-project-track{height:4px;margin-top:8px;background:#ffffff12}
+.ga-project-track i{display:block;height:100%;background:linear-gradient(90deg,#aeb4bd,#f0f1f3);transition:width .5s ease}
+.ga-project-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(210,214,220,.45) transparent}
+.ga-project-stages{display:grid;align-content:start;gap:7px}
+.ga-project-stage{display:grid;grid-template-columns:25px minmax(0,1fr);gap:9px;padding:9px;border:1px solid rgba(255,255,255,.12);background:rgba(12,14,18,.32);opacity:.56;transition:opacity .35s,border-color .35s,background .35s}
+.ga-project-stage.active{border-color:rgba(220,224,230,.62);background:rgba(255,255,255,.075);opacity:1;box-shadow:0 0 22px rgba(255,255,255,.045)}
+.ga-project-stage.complete{opacity:.82}
+.ga-project-marker{display:grid;place-items:center;width:23px;height:23px;border:1px solid rgba(255,255,255,.26);border-radius:50%;color:#e0e2e6;background:rgba(255,255,255,.06);font:8px 'IBM Plex Mono',monospace}
+.ga-project-stage.complete .ga-project-marker{color:#f0f1f3;border-color:#cbd0d766}
+.ga-project-stage-meta{display:flex;justify-content:space-between;gap:6px;color:#aeb3bc;font:7px 'IBM Plex Mono',monospace;letter-spacing:.5px}
+.ga-project-stage-meta b{color:#f0f1f3}
+.ga-project-stage h3{margin:4px 0 3px;color:#f0f1f3;font:600 10px Comfortaa,Inter,sans-serif}
+.ga-project-stage p{margin:0;color:#c0c4cb;font-size:8px;line-height:1.45}
+.ga-project-stage small{display:block;margin-top:5px;color:#aeb4bd;font:7px 'IBM Plex Mono',monospace}
+.ga-project-preview{display:flex;min-width:0;flex-direction:column;border:1px solid rgba(255,255,255,.14);background:rgba(8,10,13,.66);overflow:hidden}
+.ga-project-preview-top,.ga-project-preview-tabs,.ga-project-preview-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;color:#b7bbc3;font:7px 'IBM Plex Mono',monospace;letter-spacing:.5px}
+.ga-project-preview-top{border-bottom:1px solid rgba(255,255,255,.1)}
+.ga-project-preview-top>span:first-child{display:flex;align-items:center;gap:6px;color:#e1e3e7}
+.ga-project-preview-top i{width:5px;height:5px}
+.ga-project-preview-tabs{justify-content:flex-start;background:rgba(255,255,255,.035);border-bottom:1px solid rgba(255,255,255,.08)}
+.ga-project-preview-tabs .selected{color:#f0f1f3}
+.ga-project-code{display:grid;align-content:center;flex:1;min-height:150px;gap:8px;padding:14px 12px;animation:gaProjectReveal .35s ease both}
+.ga-project-code>div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;min-width:0}
+.ga-project-code i{color:#747b86;font:8px 'IBM Plex Mono',monospace;font-style:normal}
+.ga-project-code code{overflow-wrap:anywhere;color:#d8dbe0;font:clamp(8px,1vw,10px)/1.55 'IBM Plex Mono',monospace;white-space:pre-wrap}
+.ga-project-preview-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.1);color:#aeb4bd}
+.ga-project-preview-foot b{color:#e4e6e9;font-weight:500}
+.ga-project-footer{margin-top:0;padding-top:8px;border-top:1px solid rgba(255,255,255,.15)}
+.ga-project-footer>span{color:#c0c4cb;font:8px 'IBM Plex Mono',monospace;letter-spacing:.45px}
+.ga-project-footer>span b{color:#888e98;padding:0 2px}
+.ga-project-footer>div{display:flex;gap:5px}
+.ga-project-footer button{display:flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid rgba(255,255,255,.2);border-radius:4px;background:rgba(255,255,255,.055);color:#eceef1;font:500 9px Geist,sans-serif;cursor:pointer}
+.ga-project-footer button:hover{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
+@keyframes gaProjectReveal{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.ga-project-workbench{top:105px;right:10px;width:calc(100% - 20px);height:calc(100% - 125px)}.ga-project-body{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+@media(max-width:620px){.ga-project-workbench{top:142px;right:7px;width:calc(100% - 14px);height:calc(100% - 162px);padding:8px;gap:7px}.ga-project-body{grid-template-columns:1fr}.ga-project-stages{grid-template-columns:1fr 1fr}.ga-project-stage{grid-template-columns:20px minmax(0,1fr);gap:6px;padding:7px}.ga-project-marker{width:19px;height:19px}.ga-project-stage p{font-size:7px}.ga-project-stage small{font-size:6px}.ga-project-preview{min-height:190px}.ga-project-code{min-height:125px}.ga-project-title h2{font-size:16px}.ga-project-kicker{font-size:7px}.ga-project-footer>span{font-size:6px}}
+@media(prefers-reduced-motion:reduce){.ga-project-code{animation:none}.ga-project-track i{transition:none}}
