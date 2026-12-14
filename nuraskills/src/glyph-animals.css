@@ -1045,3 +1045,26 @@
 .ga-paper-architecture-only .ga-paper-top-roll{
   filter:none!important;
 }
+
+/* Papers GIF: remove the blurred photographic texture and faux paper effects.
+   Keep the research sheet clean, crisp and readable. */
+.ga-paper-architecture-only .ga-paper-sheet{
+  background:#fff!important;
+  background-image:none!important;
+  clip-path:none!important;
+  border:1px solid #e5e5e5!important;
+  border-radius:0!important;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.18))!important;
+  box-shadow:none!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet::before,
+.ga-paper-architecture-only .ga-paper-sheet::after,
+.ga-paper-architecture-only .ga-paper-top-roll,
+.ga-paper-architecture-only .ga-paper-top-roll::after{
+  display:none!important;
+  content:none!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet>*{
+  position:relative;
+  z-index:1;
+}
