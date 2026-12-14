@@ -626,3 +626,37 @@
 .ga-paper-sheet{width:min(100%,1320px)!important;max-width:1320px;margin-left:auto;margin-right:auto}
 .ga-paper-figure-section .ga-paper-architecture-stage{width:100%}
 .ga-paper-figure-section .ga-transformer-diagram svg{display:block;width:100%;height:auto}
+
+
+/* Papers showcase: keep the research sheet docked on the right and inside the GIF canvas */
+.ga-paper-architecture-only{
+ position:absolute!important;
+ top:68px!important;
+ right:14px!important;
+ bottom:14px!important;
+ left:auto!important;
+ width:min(900px,calc(100% - 28px))!important;
+ height:auto!important;
+ max-width:900px!important;
+ padding:12px!important;
+ overflow:auto!important;
+ display:block!important;
+}
+.ga-paper-architecture-only .ga-paper-sheet{
+ width:100%!important;
+ max-width:100%!important;
+ min-height:0!important;
+ margin:0 0 0 auto!important;
+ padding:clamp(20px,2.5vw,34px)!important;
+}
+.ga-paper-figure-section .ga-paper-architecture-stage{max-width:100%;overflow:auto}
+.ga-paper-figure-section .ga-transformer-diagram{min-width:0}
+.ga-paper-figure-section .ga-transformer-diagram svg{width:100%;min-width:0;height:auto}
+@media(max-width:920px){
+ .ga-paper-architecture-only{top:112px!important;right:10px!important;bottom:10px!important;width:min(760px,calc(100% - 20px))!important;padding:8px!important}
+}
+@media(max-width:620px){
+ .ga-paper-architecture-only{left:8px!important;right:8px!important;width:auto!important;top:112px!important;bottom:8px!important}
+ .ga-paper-architecture-only .ga-paper-sheet{padding:18px 14px!important}
+ .ga-paper-figure-section .ga-transformer-diagram svg{width:680px;min-width:680px}
+}
