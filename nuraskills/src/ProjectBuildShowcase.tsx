@@ -153,7 +153,7 @@ export default function ProjectBuildShowcase() {
   return <section className="ga-project-workbench" aria-label="Real-world AI support copilot project build showcase">
     <div className="ga-project-head">
       <div className="ga-project-kicker"><span><i/> NURA BUILD LAB / REAL-WORLD CASE STUDY</span><b>PROJECT / 0{active + 1}</b></div>
-      <div className="ga-project-title"><div><h2>AI support <em>operations copilot.</em></h2><p>PRODUCTION-STYLE PROJECT · END-TO-END ENGINEERING</p></div><span className="ga-project-counter">0{active + 1} / 05</span></div>
+      <div className="ga-project-title"><div><h2>AI support operations.</h2></div><span className="ga-project-counter">0{active + 1} / 05</span></div>
       <div className="ga-project-context"><span><b>USE CASE</b> SaaS customer support automation</span><span><b>STACK</b> Python · FastAPI · PostgreSQL · pgvector · Redis</span></div>
       <div className="ga-project-progress"><div><span>PROJECT LIFECYCLE</span><b>{stage.status}</b></div><div className="ga-project-track"><i style={{width: `${((active + 1) / buildStages.length) * 100}%`}}/></div></div>
     </div>
