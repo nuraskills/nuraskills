@@ -93,6 +93,7 @@ function TransformerArchitectureDiagram(){
 export default function PaperResearchShowcase(){
  return <section className="ga-paper-workbench ga-paper-architecture-only" aria-label="Transformer architecture research paper">
   <article className="ga-paper-sheet">
+   <span className="ga-paper-top-roll" aria-hidden="true"/>
    <header className="ga-paper-academic-header">
     <div className="ga-paper-journal-line"><span>NURA RESEARCH NOTES</span><span>DEEP LEARNING · NLP</span></div>
     <h1>Attention Is All You Need: The Transformer Architecture</h1>
