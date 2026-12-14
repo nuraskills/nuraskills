@@ -5,6 +5,24 @@ type ProjectStage = {
   file: string; language: string; code: string[]; terminal: string;
 };
 
+const renderProjectCodeLine = (line: string) => {
+  if (!line.trim()) return ' ';
+  if (/^\\s*(#|[-*] )/.test(line)) return <span className="ga-code-comment">{line}</span>;
+  const tokenPattern = /(#[^\\n]*|"(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*'|\\b(?:async|def|await|return|if|else|for|in|from|import|class|try|except|raise|True|False|None|and|or|not)\\b|\\b(?:true|false|null)\\b|\\b\\d+(?:\\.\\d+)?\\b|\\b[A-Z_]{2,}\\b)/g;
+  const parts = line.split(tokenPattern);
+  return parts.map((part, index) => {
+    if (!part) return null;
+    let className = '';
+    if (/^#/.test(part)) className = 'ga-code-comment';
+    else if (/^(["']).*\\1$/.test(part)) className = 'ga-code-string';
+    else if (/^(async|def|await|return|if|else|for|in|from|import|class|try|except|raise|True|False|None|and|or|not)$/.test(part)) className = 'ga-code-keyword';
+    else if (/^(true|false|null)$/.test(part)) className = 'ga-code-boolean';
+    else if (/^\\d/.test(part)) className = 'ga-code-number';
+    else if (/^[A-Z_]{2,}$/.test(part)) className = 'ga-code-constant';
+    return className ? <span className={className} key={index}>{part}</span> : part;
+  });
+};
+
 const buildStages: ProjectStage[] = [
   {
     name: 'Discover', label: '01 / PRODUCT BRIEF',
@@ -167,7 +185,7 @@ export default function ProjectBuildShowcase() {
       <div className="ga-project-preview">
         <div className="ga-project-preview-top"><span><i/> LIVE WORKSPACE</span><span>nura / support-ops-copilot</span></div>
         <div className="ga-project-preview-tabs"><span className="selected">◫ {stage.file}</span><span>⌁ {stage.language}</span></div>
-        <div className="ga-project-code" key={active}>{stage.code.map((line, index) => <div key={index}><i>{String(index + 1).padStart(2, '0')}</i><code>{line || ' '}</code></div>)}</div>
+        <div className="ga-project-code" key={active}>{stage.code.map((line, index) => <div key={index}><i>{String(index + 1).padStart(2, '0')}</i><code>{renderProjectCodeLine(line)}</code></div>)}</div>
         <div className="ga-project-terminal"><span>TERMINAL / OUTPUT</span><code>{stage.terminal}</code></div>
         <div className="ga-project-preview-foot"><span>{stage.output.toUpperCase()}</span><b>{stage.status}</b></div>
       </div>
