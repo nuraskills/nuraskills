@@ -551,3 +551,26 @@
 .ga-paper-architecture-stage .ga-transformer-diagram{min-height:0}
 .ga-paper-architecture-stage .ga-transformer-diagram svg{max-height:none;min-height:340px}
 @media(max-width:760px){.ga-transformer-notes{grid-template-columns:1fr}.ga-paper-architecture-stage .ga-transformer-diagram svg{width:760px;max-width:none}}
+
+
+/* Academic paper presentation for the Papers architecture page */
+.ga-paper-architecture-only{position:absolute;inset:68px 14px 14px;width:auto;height:auto;max-width:none;display:block;overflow:auto;padding:clamp(12px,2.5vw,28px);border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#20242a}
+.ga-paper-sheet{width:min(100%,920px);min-height:100%;margin:0 auto;padding:clamp(22px,4vw,48px);background:#fbfaf6;color:#20242a;border:1px solid #d7d3ca;box-shadow:0 14px 42px rgba(0,0,0,.22);font-family:Georgia,'Times New Roman',serif}
+.ga-paper-academic-header{text-align:center}.ga-paper-journal-line{display:flex;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid #b9b5ac;color:#66665f;font:600 8px 'IBM Plex Mono',monospace;letter-spacing:1px}
+.ga-paper-academic-header h1{max-width:720px;margin:24px auto 10px;color:#1c2733;font:700 clamp(22px,3.2vw,34px)/1.16 Georgia,'Times New Roman',serif;letter-spacing:-.5px}
+.ga-paper-byline{margin:0;color:#65645f;font:italic 12px Georgia,serif}.ga-paper-rule{height:3px;margin:20px 0 22px;background:#273849}
+.ga-paper-sheet section{margin:0 0 22px}.ga-paper-sheet section h2,.ga-paper-references h2{margin:0 0 8px;color:#263b50;font:700 16px Georgia,serif}
+.ga-paper-abstract{max-width:780px;margin:0 auto 24px!important;padding:0 4px}.ga-paper-abstract p,.ga-paper-intro{margin:0;color:#333a42;font:12px/1.7 Georgia,serif;text-align:justify}
+.ga-paper-figure-section{margin-top:22px!important}.ga-paper-figure-section h2,.ga-paper-notes-section h2{border-bottom:1px solid #c9c5bb;padding-bottom:7px}
+.ga-paper-figure-section .ga-paper-architecture-stage{display:block;overflow:auto;margin:14px 0 8px;padding:12px;border:1px solid #d8d4ca;background:#fff}
+.ga-paper-figure-section .ga-transformer-diagram{display:flex;min-height:0;padding:0;background:#fff;overflow:visible}
+.ga-paper-figure-section .ga-transformer-diagram svg{width:100%;min-width:0;min-height:0;max-height:none}
+.ga-paper-figure-section .ga-transformer-legend{color:#4c5661;border-color:#e4e0d8}
+.ga-paper-caption{margin:8px 0 0;color:#5a5c5c;font:italic 10px/1.5 Georgia,serif;text-align:center}
+.ga-paper-notes-section{margin-top:24px!important}.ga-paper-notes-section .ga-transformer-notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;padding:4px 0;border:0;background:transparent}
+.ga-paper-notes-section .ga-transformer-notes article{padding:11px 0;border:0;border-bottom:1px solid #e0ddd5;background:transparent}
+.ga-paper-notes-section .ga-transformer-notes h3{margin:0 0 5px;color:#263b50;font:700 12px Georgia,serif}
+.ga-paper-notes-section .ga-transformer-notes p{color:#343a40;font:11px/1.65 Georgia,serif;text-align:justify}
+.ga-paper-references{margin-top:20px;padding-top:12px;border-top:1px solid #bdb9b0}.ga-paper-references h2{font-size:13px}.ga-paper-references p{margin:0;color:#41464a;font:11px/1.6 Georgia,serif}
+.ga-paper-page-number{display:flex;justify-content:center;gap:7px;margin-top:26px;padding-top:10px;border-top:1px solid #d7d3ca;color:#77756e;font:7px 'IBM Plex Mono',monospace;letter-spacing:1px}
+@media(max-width:760px){.ga-paper-architecture-only{inset:105px 8px 8px;padding:8px}.ga-paper-sheet{padding:20px 16px}.ga-paper-notes-section .ga-transformer-notes{grid-template-columns:1fr}.ga-paper-journal-line{font-size:7px}.ga-paper-figure-section .ga-transformer-diagram svg{width:680px;max-width:none}}
