@@ -484,3 +484,13 @@
 .ga-project-terminal code{color:#e0e3e8;font:8px/1.5 'IBM Plex Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .ga-project-preview-foot{flex-wrap:wrap}
 @media(max-width:620px){.ga-project-context{font-size:7px;gap:5px 10px}.ga-project-terminal{padding:7px}.ga-project-terminal code{font-size:7px}}
+
+/* Syntax highlighting for the Projects live code workspace */
+.ga-project-code .ga-code-comment{color:#84919b}
+.ga-project-code .ga-code-keyword{color:#c7a6ff}
+.ga-project-code .ga-code-string{color:#b8d99a}
+.ga-project-code .ga-code-number{color:#e6bd82}
+.ga-project-code .ga-code-boolean{color:#f0a6b8}
+.ga-project-code .ga-code-constant{color:#83c9df}
+.ga-project-code code{color:#dce2ea}
+.ga-project-terminal code{color:#a9d7a0}
