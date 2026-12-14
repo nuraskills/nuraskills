@@ -7,17 +7,17 @@ type ProjectStage = {
 
 const renderProjectCodeLine = (line: string) => {
   if (!line.trim()) return ' ';
-  if (/^\\s*(#|[-*] )/.test(line)) return <span className="ga-code-comment">{line}</span>;
-  const tokenPattern = /(#[^\\n]*|"(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*'|\\b(?:async|def|await|return|if|else|for|in|from|import|class|try|except|raise|True|False|None|and|or|not)\\b|\\b(?:true|false|null)\\b|\\b\\d+(?:\\.\\d+)?\\b|\\b[A-Z_]{2,}\\b)/g;
+  if (/^\s*(#|[-*] )/.test(line)) return <span className="ga-code-comment">{line}</span>;
+  const tokenPattern = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|#[^\n]*|\b(?:async|def|await|return|if|else|for|in|from|import|class|try|except|raise|True|False|None|and|or|not)\b|\b(?:true|false|null)\b|\b\d+(?:\.\d+)?\b|\b[A-Z_]{2,}\b)/g;
   const parts = line.split(tokenPattern);
   return parts.map((part, index) => {
     if (!part) return null;
     let className = '';
     if (/^#/.test(part)) className = 'ga-code-comment';
-    else if (/^(["']).*\\1$/.test(part)) className = 'ga-code-string';
+    else if (/^(["']).*\1$/.test(part)) className = 'ga-code-string';
     else if (/^(async|def|await|return|if|else|for|in|from|import|class|try|except|raise|True|False|None|and|or|not)$/.test(part)) className = 'ga-code-keyword';
     else if (/^(true|false|null)$/.test(part)) className = 'ga-code-boolean';
-    else if (/^\\d/.test(part)) className = 'ga-code-number';
+    else if (/^\d/.test(part)) className = 'ga-code-number';
     else if (/^[A-Z_]{2,}$/.test(part)) className = 'ga-code-constant';
     return className ? <span className={className} key={index}>{part}</span> : part;
   });
