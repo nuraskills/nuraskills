@@ -39,7 +39,7 @@ export default function LearningPathLiveShowcase() {
     </header>
     <div className="ga-learning-mountain-scene">
       <div className="ga-learning-scene-top"><span><Mountain size={12}/> THE LEARNING SUMMIT</span><span>{journey[active].duration}</span></div>
-      <svg className="ga-learning-mountain-art" viewBox="0 0 560 330" role="img" aria-label="A hiker climbing a mountain trail from foundations to the advanced summit">
+      <svg className="ga-learning-mountain-art" viewBox="18 0 524 330" role="img" aria-label="A hiker climbing a mountain trail from foundations to the advanced summit">
         <defs>
           <linearGradient id="learningMountainFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d9dce2" stopOpacity=".28"/><stop offset="1" stopColor="#777b83" stopOpacity=".05"/></linearGradient>
           <linearGradient id="learningTrail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#d8dce2"/><stop offset="1" stopColor="#f1f2f4"/></linearGradient>
