@@ -400,3 +400,21 @@
 .ga-learning-milestone p{margin:4px 0 0;color:#cbd0e4;font-size:9px;line-height:1.5}
 @media(max-width:620px){.ga-learning-mountain-scene{min-height:210px}.ga-learning-mountain-art{min-height:175px}.ga-learning-current{max-width:82%;padding:7px 9px}.ga-learning-current>b{font-size:9px}.ga-learning-current>p{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.ga-learning-hiker{transition:none}}
+
+
+/* Neutral monochrome treatment: Learning Paths mountain showcase */
+.ga-learning-mountain-scene{background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.ga-learning-scene-top,.ga-learning-scene-top span:first-child{color:#d7d9de}
+.ga-learning-current{border-color:rgba(255,255,255,.2);background:rgba(12,14,18,.72)}
+.ga-learning-current>div{color:#c2c5cb}
+.ga-learning-current>b{color:#f3f4f6}
+.ga-learning-current>p{color:#c0c3c9}
+.ga-learning-milestone{border-color:rgba(255,255,255,.15);border-left-color:#c6c9cf;background:rgba(255,255,255,.035)}
+.ga-learning-milestone>span{color:#d2d5da}
+.ga-learning-progress-track i{background:linear-gradient(90deg,#bfc3ca,#f0f1f3)}
+.ga-learning-title,.ga-learning-title h2 em{color:#e5e7eb}
+.ga-learning-kicker{color:#d2d5da}
+.ga-learning-kicker>b{border-color:rgba(255,255,255,.2);color:#e0e2e6;background:rgba(255,255,255,.06)}
+.ga-learning-progress>div:first-child b{color:#e5e7eb}
+.ga-learning-footer button{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.055);color:#eceef1}
+.ga-learning-footer button:hover{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
