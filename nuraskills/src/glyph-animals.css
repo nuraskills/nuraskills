@@ -1068,3 +1068,11 @@
   position:relative;
   z-index:1;
 }
+
+
+/* Papers page — parchment artwork positioned in the right-hand hero space */
+.ga-paper-scroll{position:absolute;z-index:2;top:15.5%;right:2.1%;width:min(31vw,520px);height:78%;object-fit:contain;object-position:center;pointer-events:none;user-select:none;filter:drop-shadow(0 16px 22px rgba(0,0,0,.28));animation:ga-paper-float 8s ease-in-out infinite}
+@keyframes ga-paper-float{0%,100%{transform:translateY(0) rotate(-.25deg)}50%{transform:translateY(-7px) rotate(.35deg)}}
+@media(max-width:920px){.ga-paper-scroll{top:23%;right:2%;width:min(38vw,420px);height:68%}}
+@media(max-width:720px){.ga-paper-scroll{top:32%;right:3%;width:68vw;height:58%;max-height:470px}}
+@media(prefers-reduced-motion:reduce){.ga-paper-scroll{animation:none}}
