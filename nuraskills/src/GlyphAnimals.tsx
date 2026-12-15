@@ -8,7 +8,6 @@ import BlueprintLiveShowcase from './BlueprintLiveShowcase';
 import RoadmapLiveShowcase from './RoadmapLiveShowcase';
 import LearningPathLiveShowcase from './LearningPathLiveShowcase';
 import ProjectBuildShowcase from './ProjectBuildShowcase';
-import PaperResearchShowcase from './PaperResearchShowcase';
 
 type SpeciesKey = 'moth' | 'rabbit' | 'turtle' | 'squid' | 'owl' | 'fish' | 'eagle' | 'resources';
 type PageKey = 'home' | 'labs' | 'roadmaps' | 'learning-paths' | 'projects' | 'papers' | 'blueprints' | 'resources';
