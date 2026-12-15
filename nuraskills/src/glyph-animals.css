@@ -1101,3 +1101,50 @@
 .ga-roadmap-intro h1 br{display:block}
 @media(max-width:1050px){.ga-roadmap-intro{left:24px;width:calc(100% - 790px)}.ga-roadmap-intro h1{font-size:clamp(27px,3vw,38px);letter-spacing:-1.5px}}
 @media(max-width:760px){.ga-roadmap-intro{display:none}}
+
+
+/* Roadmaps GIF: place the direction headline beside the roadmap visual. */
+.glyph-animals.ga-embedded .ga-roadmap-intro {
+  display: block !important;
+  position: absolute !important;
+  z-index: 8 !important;
+  left: clamp(28px, 5vw, 76px) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: min(390px, 30vw) !important;
+  max-width: 390px !important;
+  pointer-events: none;
+}
+.glyph-animals.ga-embedded .ga-roadmap-intro h1 {
+  margin: 0 !important;
+  color: #f3f5ff !important;
+  font-family: Comfortaa, Inter, sans-serif !important;
+  font-size: clamp(34px, 3.3vw, 54px) !important;
+  font-weight: 700 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -2px !important;
+}
+.glyph-animals.ga-embedded .ga-roadmap-workbench {
+  right: clamp(16px, 2vw, 28px) !important;
+  left: auto !important;
+  width: min(700px, 52vw) !important;
+  top: 76px !important;
+  max-height: calc(100% - 112px) !important;
+}
+@media (max-width: 900px) {
+  .glyph-animals.ga-embedded .ga-roadmap-intro { left: 24px !important; width: 28vw !important; }
+  .glyph-animals.ga-embedded .ga-roadmap-intro h1 { font-size: clamp(27px, 3.5vw, 38px) !important; }
+  .glyph-animals.ga-embedded .ga-roadmap-workbench { width: 58vw !important; }
+}
+@media (max-width: 700px) {
+  .glyph-animals.ga-embedded .ga-roadmap-intro {
+    position: relative !important; top: auto !important; left: auto !important;
+    transform: none !important; width: auto !important; max-width: none !important;
+    margin: 82px 20px 16px !important;
+  }
+  .glyph-animals.ga-embedded .ga-roadmap-intro h1 { font-size: clamp(30px, 8vw, 42px) !important; }
+  .glyph-animals.ga-embedded .ga-roadmap-workbench {
+    position: relative !important; inset: auto !important; width: calc(100% - 32px) !important;
+    max-height: 54vh !important; margin: 0 16px 72px !important;
+  }
+}
