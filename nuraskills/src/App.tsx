@@ -8,6 +8,7 @@ import { useAuth } from './auth/AuthContext';
 import { supabase } from './lib/supabase';
 import { getTopicLearningContent } from './data/learningContent';
 import GlyphAnimals from './GlyphAnimals';
+import RoadmapLiveShowcase from './RoadmapLiveShowcase';
 
 
 function AccountNav(){const {user}=useAuth();return <Link className="button button-small account-nav-button" to={user?'/dashboard':'/account'}>{user?'My learning':'Sign in'} <ArrowUpRight size={14}/></Link>}
@@ -228,8 +229,11 @@ function Paths(){
  const categories=Array.from(new Set(technologies.map(t=>t.category).filter(Boolean))) as string[];
  const filtered=technologies.filter(t=>(kind==='ALL'||t.kind===kind)&&(category==='ALL'||t.category===category)&&(!query.trim()||(t.name+' '+t.description+' '+t.tag+' '+t.modules.join(' ')).toLowerCase().includes(query.toLowerCase().trim())));
  return <main className="page container">
-  <PageIntro eyebrow="THE KNOWLEDGE UNIVERSE" title={<>Find your<br/><span className="gradient-text">next direction.</span></>} desc="Explore role-based roadmaps, individual technologies, beginner guides and engineering practices. Choose a roadmap and build your skills step by step."/>
-  <div className="paths-toolbar">
+  <section className="paths-direction-showcase">
+   <div className="paths-direction-copy"><Eyebrow>THE KNOWLEDGE UNIVERSE</Eyebrow><h1>Find your<br/><span className="gradient-text">next direction.</span></h1><p>Explore role-based roadmaps, individual technologies, beginner guides and engineering practices. Choose a roadmap and build your skills step by step.</p><Link className="button button-small" to="#roadmap-catalogue">Explore all roadmaps <ArrowDown size={14}/></Link></div>
+   <div className="paths-direction-visual"><RoadmapLiveShowcase/></div>
+  </section>
+  <div id="roadmap-catalogue" className="paths-toolbar">
    <label className="paths-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search roadmaps, technologies and skills..." aria-label="Search roadmaps"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search"><X size={15}/></button>}</label>
    <label className="paths-category"><span>CATEGORY</span><select value={category} onChange={e=>setCategory(e.target.value)}><option value="ALL">All categories</option>{categories.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
   </div>
