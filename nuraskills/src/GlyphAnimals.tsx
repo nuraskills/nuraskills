@@ -131,6 +131,7 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
     <div className="ga-topbar"><div className="ga-choices" role="radiogroup" aria-label="Animal">{speciesButtons}</div></div>
     {page==='labs'&&<LogisticRegressionLab/>}
     {page==='blueprints'&&<BlueprintLiveShowcase/>}
+    {page==='roadmaps'&&<div className="ga-roadmap-intro"><h1>Find your<br/>next direction.</h1></div>}
     {page==='roadmaps'&&<RoadmapLiveShowcase/>}
     {page==='learning-paths'&&<LearningPathLiveShowcase/>}
     {page==='projects'&&<ProjectBuildShowcase/>}
