@@ -120,7 +120,7 @@ export default function GlyphAnimals({ embedded = false, page = 'home' }: { embe
 
   return <main className={embedded ? 'glyph-animals ga-embedded' : 'glyph-animals'}>
     <canvas ref={canvasRef} className="ga-field" aria-hidden="true"/>
-    {page==='papers'&&<img className="ga-paper-scroll" src={`${import.meta.env.BASE_URL}parchment-scroll.webp`} alt="Aged parchment sheet with torn edges and rolled corners"/>}
+    {page==='papers'&&<img className="ga-paper-scroll" src="/nuraskills/parchment-scroll.webp" alt="Aged parchment sheet with torn edges and rolled corners"/>}
     <Link to="/" className="ga-home" aria-label="NuraSkills home"><span className="ga-brand-mark"><i/><i/><i/></span><span className="ga-brand-copy">nura<span>skills</span><small>ENGINEER THE NEXT.</small></span></Link>
     <div className="ga-actions">
       <button className="ga-action-link ga-search-action ga-icon-only" type="button" onClick={()=>window.dispatchEvent(new Event('nura:open-search'))} aria-label="Search" title="Search"><Search size={18}/></button>
