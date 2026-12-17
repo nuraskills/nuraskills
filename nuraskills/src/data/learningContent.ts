@@ -18,7 +18,6 @@ const profiles: Record<string, { focus: string; resource: LearningResource[] }> 
     {kind:'ENGINEERING',title:'Anthropic Engineering',url:'https://www.anthropic.com/engineering',note:'Research-backed patterns for building reliable AI systems'}
   ]},
   ml: { focus: 'machine learning', resource: [
-    {kind:'DOCUMENTATION',title:'Scikit-learn User Guide',url:'https://scikit-learn.org/stable/user_guide.html',note:'Preprocessing, estimators, pipelines and model evaluation'},
     {kind:'COURSE',title:'Google Machine Learning Crash Course',url:'https://developers.google.com/machine-learning/crash-course',note:'Practical lessons and interactive exercises'},
     {kind:'DOCUMENTATION',title:'PyTorch Tutorials',url:'https://pytorch.org/tutorials/',note:'Training and evaluating neural networks'}
   ]},
