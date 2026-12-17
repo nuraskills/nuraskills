@@ -20,7 +20,8 @@ const profiles: Record<string, { focus: string; resource: LearningResource[] }> 
   ml: { focus: 'machine learning', resource: [
     {kind:'DOCUMENTATION',title:'Scikit-learn User Guide',url:'https://scikit-learn.org/stable/user_guide.html',note:'Preprocessing, estimators, pipelines and model evaluation'},
     {kind:'COURSE',title:'Google Machine Learning Crash Course',url:'https://developers.google.com/machine-learning/crash-course',note:'Practical lessons and interactive exercises'},
-    {kind:'DOCUMENTATION',title:'PyTorch Tutorials',url:'https://pytorch.org/tutorials/',note:'Training and evaluating neural networks'}
+    {kind:'DOCUMENTATION',title:'PyTorch Tutorials',url:'https://pytorch.org/tutorials/',note:'Training and evaluating neural networks'},
+    {kind:'COURSE',title:'Coddy — Supervised Learning syllabus',url:'https://coddy.tech/landing/supervised-learning',note:'Reference syllabus for supervised learning concepts, challenges and knowledge checks'}
   ]},
   kubernetes: { focus: 'cloud-native infrastructure', resource: [
     {kind:'DOCUMENTATION',title:'Kubernetes Documentation',url:'https://kubernetes.io/docs/home/',note:'Concepts, tasks and API references'},
