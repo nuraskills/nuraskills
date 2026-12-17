@@ -125,22 +125,12 @@ const allGuidedLearningPaths=technologies.map((tech)=>{
  return {id:dbSlug,roadmap:tech.id,title:curated?.title||tech.name,category:tech.category||tech.tag,level:tech.level||'Beginner to Advanced',duration:curated?.duration||`${Math.max(2,Math.ceil(modules.length*1.2))} weeks`,commitment:curated?.commitment||'5–8 hours / week',description:curated?.description||tech.description,outcome:curated?.outcome||`A practical ${tech.name} portfolio project demonstrating the complete roadmap curriculum.`,phases:curated?.phases||phases};
 });
 
-const mlRoadmapPhases = [
- {name:'Data, mathematics & statistics',range:'MODULES 01–05',focus:'Build the foundations: Python, mathematical reasoning, data exploration, cleaning and feature preparation.',start:0,end:5},
- {name:'Supervised learning',range:'MODULES 06–09',focus:'Learn to predict from labelled examples with regression, classification, decision trees and ensemble methods.',start:5,end:9},
- {name:'Unsupervised learning & model evaluation',range:'MODULES 10–13',focus:'Discover structure without labels, reduce dimensionality, validate models and understand prediction errors.',start:9,end:13},
- {name:'Deep learning & ML systems',range:'MODULES 14–18',focus:'Move into neural networks, applied AI, reproducible experiments, model operations and an end-to-end capstone.',start:13,end:18}
-] as const;
-
 type MLLinkedItem = {id:string;title:string;source_key:string;node_type:string;status:string;progress_percent:number};
 function MachineLearningModuleJourney({items,selectedTopic,onSelect}:{items:MLLinkedItem[];selectedTopic:{id:string;index:number}|null;onSelect:(index:number)=>void}){
  const tech=technologies.find(t=>t.id==='ml')!;
  return <div className="ml-module-journey">
-  <div className="ml-module-journey-intro"><Eyebrow>ONE CONTINUOUS LEARNING JOURNEY</Eyebrow><h3>Four phases. Eighteen roadmap modules.</h3><p>Each phase groups the existing roadmap modules into a clear progression. Open any module to continue into its lessons, concepts and practice.</p></div>
-  {mlRoadmapPhases.map((phase,phaseIndex)=><section className="ml-roadmap-phase" key={phase.name}>
-   <div className="ml-roadmap-phase-heading"><span>{String(phaseIndex+1).padStart(2,'0')} / 04 · {phase.range}</span><h4>{phase.name}</h4><p>{phase.focus}</p></div>
-   <div className="ml-roadmap-module-list">{tech.modules.slice(phase.start,phase.end).map((title,offset)=>{const index=phase.start+offset;const item=items.find(x=>x.source_key==='topic:ml:'+index);const status=item?.status||'not_started';const active=selectedTopic?.id==='ml'&&selectedTopic.index===index;return <button type="button" className={'ml-roadmap-module'+(active?' active':'')} key={index} onClick={()=>onSelect(index)}><span className="ml-roadmap-module-number">{String(index+1).padStart(2,'0')}</span><span className="ml-roadmap-module-title">{title}<small>{status.replace('_',' ')} · {item?.progress_percent??0}%</small></span><span className="ml-roadmap-module-state">{status==='completed'?'✓':status==='in_progress'?'◌':'○'}</span><ArrowUpRight size={15}/></button>})}</div>
-  </section>)}
+  <div className="ml-module-journey-intro"><Eyebrow>ONE CONTINUOUS LEARNING JOURNEY</Eyebrow><h3>18 roadmap modules.</h3><p>Every lesson, challenge and assessment belongs inside the module where you need it. Open a module to explore its curriculum and continue through concepts, practice and mastery.</p></div>
+  <div className="ml-roadmap-module-list">{tech.modules.map((title,index)=>{const item=items.find(x=>x.source_key==='topic:ml:'+index);const status=item?.status||'not_started';const active=selectedTopic?.id==='ml'&&selectedTopic.index===index;return <button type="button" className={'ml-roadmap-module'+(active?' active':'')} key={index} onClick={()=>onSelect(index)}><span className="ml-roadmap-module-number">{String(index+1).padStart(2,'0')}</span><span className="ml-roadmap-module-title">{title}<small>{status.replace('_',' ')} · {item?.progress_percent??0}%</small></span><span className="ml-roadmap-module-state">{status==='completed'?'✓':status==='in_progress'?'◌':'○'}</span><ArrowUpRight size={15}/></button>})}</div>
  </div>
 }
 
