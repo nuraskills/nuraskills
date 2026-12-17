@@ -8,7 +8,6 @@ import { useAuth } from './auth/AuthContext';
 import { supabase } from './lib/supabase';
 import { getTopicLearningContent } from './data/learningContent';
 import { getDetailedLessons } from './data/detailedLessons';
-import { mlSyllabus, mlSyllabusTotals } from './data/mlSyllabus';
 import GlyphAnimals from './GlyphAnimals';
 
 
@@ -125,17 +124,23 @@ const allGuidedLearningPaths=technologies.map((tech)=>{
  return {id:dbSlug,roadmap:tech.id,title:curated?.title||tech.name,category:tech.category||tech.tag,level:tech.level||'Beginner to Advanced',duration:curated?.duration||`${Math.max(2,Math.ceil(modules.length*1.2))} weeks`,commitment:curated?.commitment||'5–8 hours / week',description:curated?.description||tech.description,outcome:curated?.outcome||`A practical ${tech.name} portfolio project demonstrating the complete roadmap curriculum.`,phases:curated?.phases||phases};
 });
 
-function MachineLearningSyllabus(){
- const [activeSection,setActiveSection]=useState(0);
- const [activeUnit,setActiveUnit]=useState('0-0');
- return <section className="ml-syllabus">
-  <div className="ml-syllabus-heading"><div><Eyebrow>THE COMPLETE MACHINE LEARNING CURRICULUM</Eyebrow><h2>From raw data to intelligent systems.</h2><p>Four connected stages take you from exploring data through statistical reasoning, supervised prediction and unsupervised discovery.</p></div><div className="ml-syllabus-total"><b>{mlSyllabusTotals.lessons}</b><span>LESSONS</span><small>{mlSyllabusTotals.challenges} CHALLENGES · {mlSyllabusTotals.questions} QUIZ QUESTIONS</small></div></div>
-  <div className="ml-syllabus-stages">{mlSyllabus.map((section,index)=><button type="button" key={section.title} className={activeSection===index?'ml-syllabus-stage active':'ml-syllabus-stage'} onClick={()=>{setActiveSection(index);setActiveUnit(index+'-0')}}><span>0{index+1}</span><b>{section.title}</b><small>{section.lessons} lessons</small></button>)}</div>
-  <div className="ml-syllabus-section"><div className="ml-syllabus-section-head"><div><span>SECTION 0{activeSection+1} / 04</span><h3>{mlSyllabus[activeSection].title}</h3><p>{mlSyllabus[activeSection].description}</p></div><div><b>{mlSyllabus[activeSection].lessons}</b><small>LESSONS</small><small>{mlSyllabus[activeSection].challenges} CHALLENGES · {mlSyllabus[activeSection].questions} QUESTIONS</small></div></div>
-   <div className="ml-syllabus-units">{mlSyllabus[activeSection].units.map((unit,unitIndex)=>{const key=activeSection+'-'+unitIndex;const open=activeUnit===key;return <section className={'ml-syllabus-unit'+(open?' open':'')} key={unit.title}><button type="button" className="ml-syllabus-unit-toggle" onClick={()=>setActiveUnit(open?'':key)}><span>{String(unitIndex+1).padStart(2,'0')}</span><b>{unit.title}</b><small>{unit.lessons.length} LESSONS · {unit.challenges} CHALLENGES · {unit.questions} QUESTIONS</small><ChevronDown size={16}/></button>{open&&<ol className="ml-syllabus-lessons">{unit.lessons.map((lesson,lessonIndex)=><li key={lesson}><span>{String(lessonIndex+1).padStart(2,'0')}</span><b>{lesson}</b></li>)}</ol>}</section>})}</div>
-  </div>
-  <p className="ml-syllabus-note">This is the complete curriculum map. NuraSkills lesson explanations, worked examples, interactive visualizations, original challenges and quiz banks are being authored as dedicated learning material—not copied from third-party courses.</p>
- </section>
+const mlRoadmapPhases = [
+ {name:'Data, mathematics & statistics',range:'MODULES 01–05',focus:'Build the foundations: Python, mathematical reasoning, data exploration, cleaning and feature preparation.',start:0,end:5},
+ {name:'Supervised learning',range:'MODULES 06–09',focus:'Learn to predict from labelled examples with regression, classification, decision trees and ensemble methods.',start:5,end:9},
+ {name:'Unsupervised learning & model evaluation',range:'MODULES 10–13',focus:'Discover structure without labels, reduce dimensionality, validate models and understand prediction errors.',start:9,end:13},
+ {name:'Deep learning & ML systems',range:'MODULES 14–18',focus:'Move into neural networks, applied AI, reproducible experiments, model operations and an end-to-end capstone.',start:13,end:18}
+] as const;
+
+type MLLinkedItem = {id:string;title:string;source_key:string;node_type:string;status:string;progress_percent:number};
+function MachineLearningModuleJourney({items,selectedTopic,onSelect}:{items:MLLinkedItem[];selectedTopic:{id:string;index:number}|null;onSelect:(index:number)=>void}){
+ const tech=technologies.find(t=>t.id==='ml')!;
+ return <div className="ml-module-journey">
+  <div className="ml-module-journey-intro"><Eyebrow>ONE CONTINUOUS LEARNING JOURNEY</Eyebrow><h3>Four phases. Eighteen roadmap modules.</h3><p>Each phase groups the existing roadmap modules into a clear progression. Open any module to continue into its lessons, concepts and practice.</p></div>
+  {mlRoadmapPhases.map((phase,phaseIndex)=><section className="ml-roadmap-phase" key={phase.name}>
+   <div className="ml-roadmap-phase-heading"><span>{String(phaseIndex+1).padStart(2,'0')} / 04 · {phase.range}</span><h4>{phase.name}</h4><p>{phase.focus}</p></div>
+   <div className="ml-roadmap-module-list">{tech.modules.slice(phase.start,phase.end).map((title,offset)=>{const index=phase.start+offset;const item=items.find(x=>x.source_key==='topic:ml:'+index);const status=item?.status||'not_started';const active=selectedTopic?.id==='ml'&&selectedTopic.index===index;return <button type="button" className={'ml-roadmap-module'+(active?' active':'')} key={index} onClick={()=>onSelect(index)}><span className="ml-roadmap-module-number">{String(index+1).padStart(2,'0')}</span><span className="ml-roadmap-module-title">{title}<small>{status.replace('_',' ')} · {item?.progress_percent??0}%</small></span><span className="ml-roadmap-module-state">{status==='completed'?'✓':status==='in_progress'?'◌':'○'}</span><ArrowUpRight size={15}/></button>})}</div>
+  </section>)}
+ </div>
 }
 
 function LearningPaths(){
@@ -221,11 +226,10 @@ function LearningPaths(){
    <div className="guided-path-outcome"><span>YOUR DESTINATION</span><p>{path.outcome}</p></div>
    {user&&remote&&<div className="guided-path-cloud-progress"><span>{done} / {items.length} modules completed</span><div className="progress-track"><i style={{width:(items.length?done/items.length*100:0)+'%'}}/></div></div>}
    {focusedPathId===path.id&&new URLSearchParams(loc.search).get('curriculum')==='1'&&<details className="guided-path-details" open><summary>Explore the step-by-step curriculum <ChevronDown size={16}/></summary>
-    <div className="guided-path-curriculum-layout">
+    {path.roadmap==='ml'?<MachineLearningModuleJourney items={items} selectedTopic={selectedTopic} onSelect={index=>{setSelectedTopic({id:'ml',index});setTimeout(()=>document.getElementById('learning-path-topic-detail')?.scrollIntoView({behavior:'smooth',block:'start'}),80)}}/>:<div className="guided-path-curriculum-layout">
      <div className="guided-path-phases">{path.phases.map((phase,i)=><section className="guided-phase" key={phase.name}><div className="guided-phase-number">{String(i+1).padStart(2,'0')}</div><div className="guided-phase-content"><span className="guided-phase-weeks">{phase.weeks}</span><h3>{phase.name}</h3><p>{phase.focus}</p><b>Focus areas</b><ul>{phase.topics.map(topic=><li key={topic}>{topic}</li>)}</ul><div className="guided-phase-deliverable"><b>Milestone</b><p>{phase.deliverable}</p></div></div></section>)}</div>
      {items.length>0&&<aside className="guided-path-linked-items"><b>ROADMAP MODULES · {items.length}</b>{items.map(item=>{const parts=item.source_key.split(':');const target=parts.length===3&&parts[0]==='topic'?{id:parts[1],index:Number(parts[2])}:null;const active=!!target&&selectedTopic?.id===target.id&&selectedTopic.index===target.index;return <button type="button" key={item.id} onClick={()=>{if(target){setSelectedTopic(target);setTimeout(()=>document.getElementById('learning-path-topic-detail')?.scrollIntoView({behavior:'smooth',block:'start'}),80)}}} className={'guided-path-linked-item'+(active?' active':'')}><span>{item.status==='completed'?'✓':item.status==='in_progress'?'◌':'○'}</span><span>{item.title}<small>{item.status.replace('_',' ')} · {item.progress_percent}%</small></span><ArrowUpRight size={14}/></button>})}</aside>}
-    </div>
-    {path.roadmap==='ml'&&<MachineLearningSyllabus/>}
+    </div>}
    </details>}
    {!focusedPathId&&<div className="guided-path-actions">{remote&&user?<button className="button button-small" disabled={working===path.id} onClick={()=>void enroll(path.id)}>{enrolled.includes(remote.id)?'Continue Learning':'Enroll in Path'} <ArrowUpRight size={14}/></button>:<button className="button button-small" disabled={!remote||busy||working===path.id} onClick={()=>void enroll(path.id)}>{user?'Start Learning':'Sign in to track progress'} <ArrowUpRight size={14}/></button>}<Link to={path.roadmap?'/roadmaps/'+path.roadmap:'/roadmaps'} className="text-link">Open related roadmap</Link></div>}
   </motion.article>})}</div>
