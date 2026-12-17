@@ -129,7 +129,7 @@ type MLLinkedItem = {id:string;title:string;source_key:string;node_type:string;s
 function MachineLearningModuleJourney({items,selectedTopic,onSelect}:{items:MLLinkedItem[];selectedTopic:{id:string;index:number}|null;onSelect:(index:number)=>void}){
  const tech=technologies.find(t=>t.id==='ml')!;
  return <div className="ml-module-journey">
-  <div className="ml-module-journey-intro"><Eyebrow>ONE CONTINUOUS LEARNING JOURNEY</Eyebrow><h3>18 roadmap modules.</h3><p>Every lesson, challenge and assessment belongs inside the module where you need it. Open a module to explore its curriculum and continue through concepts, practice and mastery.</p></div>
+  <div className="ml-module-journey-intro"><Eyebrow>ONE CONTINUOUS LEARNING JOURNEY</Eyebrow><h3>18 roadmap modules.</h3><p>18 roadmap modules → detailed lessons → exercises → assessments → mastery. The existing modules stay as the main structure; add another module only if the curriculum needs a dedicated place for new material.</p></div>
   <div className="ml-roadmap-module-list">{tech.modules.map((title,index)=>{const item=items.find(x=>x.source_key==='topic:ml:'+index);const status=item?.status||'not_started';const active=selectedTopic?.id==='ml'&&selectedTopic.index===index;return <button type="button" className={'ml-roadmap-module'+(active?' active':'')} key={index} onClick={()=>onSelect(index)}><span className="ml-roadmap-module-number">{String(index+1).padStart(2,'0')}</span><span className="ml-roadmap-module-title">{title}<small>{status.replace('_',' ')} · {item?.progress_percent??0}%</small></span><span className="ml-roadmap-module-state">{status==='completed'?'✓':status==='in_progress'?'◌':'○'}</span><ArrowUpRight size={15}/></button>})}</div>
  </div>
 }
