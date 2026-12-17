@@ -11,11 +11,11 @@ const aligned: Record<string, SectionInput[]> = {
   javascript: [
     [0, 'Fundamentals', 77, ['runtime and syntax','variables and values','operators and expressions']],
     [1, 'Logic & Flow', 65, ['conditions and loops','functions and scope','arrays and objects']],
-    [1, 'TypeScript Foundations', 73, ['static types','interfaces and generics','typed application boundaries']],
+    [9, 'TypeScript Foundations', 73, ['static types','interfaces and generics','typed application boundaries']],
     [3, 'Object-Oriented Programming', 56, ['prototypes and classes','encapsulation and composition','object-oriented design']]
   ],
   typescript: [
-    [9, 'TypeScript Foundations', 73, ['type annotations and inference','interfaces and unions','generics and typed APIs']]
+    [1, 'TypeScript Foundations', 73, ['type annotations and inference','interfaces and unions','generics and typed APIs']]
   ],
   react: [
     [0, 'React Fundamentals', 42, ['components and JSX','props and state','hooks and component lifecycle']],
@@ -30,7 +30,7 @@ const aligned: Record<string, SectionInput[]> = {
     [1, 'Styling with CSS', 76, ['selectors and cascade','box model and layout','responsive styling']],
     [1, 'CSS Mastery', 43, ['flexbox and grid','transitions and animation','maintainable styling systems']],
     [2, 'Practical Frontend', 35, ['accessible page composition','responsive interface implementation']],
-    [4, 'JavaScript in Action', 27, ['DOM interaction','events and browser behavior']]
+    [2, 'JavaScript in Action', 27, ['DOM interaction','events and browser behavior']]
   ],
   java: [
     [0, 'Java Fundamentals', 73, ['program structure and types','expressions and methods','arrays and strings']],
