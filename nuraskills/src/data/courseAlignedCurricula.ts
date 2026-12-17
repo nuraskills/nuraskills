@@ -11,7 +11,7 @@ const aligned: Record<string, SectionInput[]> = {
   javascript: [
     [0, 'Fundamentals', 77, ['runtime and syntax','variables and values','operators and expressions']],
     [1, 'Logic & Flow', 65, ['conditions and loops','functions and scope','arrays and objects']],
-    [9, 'TypeScript Foundations', 73, ['static types','interfaces and generics','typed application boundaries']],
+    [1, 'TypeScript Foundations', 73, ['static types','interfaces and generics','typed application boundaries']],
     [3, 'Object-Oriented Programming', 56, ['prototypes and classes','encapsulation and composition','object-oriented design']]
   ],
   typescript: [
