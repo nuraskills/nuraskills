@@ -270,7 +270,6 @@ function roadmapTopicResources(techId:string,topic:string):RoadmapResource[]{
   {kind:'ARTICLE',title:'Anthropic Engineering',url:'https://www.anthropic.com/engineering',note:'Practical research and engineering articles on AI systems'}
  ];
  if(techId==='ml')return [
-  {kind:'DOCUMENTATION',title:'Scikit-learn User Guide',url:'https://scikit-learn.org/stable/user_guide.html'},
   {kind:'LEARNING',title:'Google Machine Learning Crash Course',url:'https://developers.google.com/machine-learning/crash-course'},
   {kind:'DOCUMENTATION',title:'PyTorch Tutorials',url:'https://pytorch.org/tutorials/'}
  ];
