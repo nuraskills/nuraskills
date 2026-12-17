@@ -1,5 +1,6 @@
 import type { Tech } from './content';
 import type { TopicLearningContent } from './learningContent';
+import { getAIModuleLessons } from './aiCurriculum';
 
 export type InteractiveLesson = {
   title: string;
@@ -150,5 +151,6 @@ function genericLessons(tech: Tech, topic: string, base: TopicLearningContent): 
 
 export function getDetailedLessons(tech: Tech, topic: string, base: TopicLearningContent): InteractiveLesson[] {
   if (tech.id === 'ml' && moduleLessons[topic]) return moduleLessons[topic];
+  if (tech.id === 'ai') return getAIModuleLessons(topic) ?? genericLessons(tech, topic, base);
   return genericLessons(tech, topic, base);
 }
