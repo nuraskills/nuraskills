@@ -10,7 +10,7 @@ import { getTopicLearningContent } from './data/learningContent';
 import { getDetailedLessons } from './data/detailedLessons';
 import { getMLModuleCurriculum, getMLModuleCurriculumTotals } from './data/mlModuleCurriculum';
 import { getPythonModuleCurriculum, getPythonModuleCurriculumTotals } from './data/pythonCurriculum';
-import { getCourseAlignedUnits, getCourseAlignedTotals, courseAlignedPathIds } from './data/courseAlignedCurricula';
+import { getCourseAlignedUnits, courseAlignedPathIds } from './data/courseAlignedCurricula';
 import GlyphAnimals from './GlyphAnimals';
 
 
@@ -528,7 +528,6 @@ function TopicDetail({embedded=false,topicId,topicIndex,onNavigateTopic}:{embedd
  const pythonUnits=tech.id==='python'?getPythonModuleCurriculum(i):[];
  const pythonUnitTotals=tech.id==='python'?getPythonModuleCurriculumTotals(i):{lessons:0,challenges:0,questions:0};
  const alignedUnits=courseAlignedPathIds.includes(tech.id)?getCourseAlignedUnits(tech.id,i):[];
- const alignedTotals=courseAlignedPathIds.includes(tech.id)?getCourseAlignedTotals(tech.id):{sections:0,lessons:0};
  const alignedModuleTotals=alignedUnits.reduce((total,unit)=>total+unit.lessons,0);
  const currentLesson=lessons[activeLesson];
  async function saveProgress(nextStatus:typeof status){if(!user){window.location.hash='#/account';return;}setSaving(true);setProgressError('');setSaved(false);try{const {data,error}=await supabase.from('curriculum_nodes').select('id').eq('source_key',sourceKey).maybeSingle();if(error)throw error;if(!data)throw new Error('This topic is not in the published curriculum yet.');const now=new Date().toISOString();const {error:writeError}=await supabase.from('user_learning_progress').upsert({user_id:user.id,curriculum_node_id:data.id,status:nextStatus,progress_percent:nextStatus==='completed'?100:nextStatus==='in_progress'?25:0,started_at:nextStatus==='not_started'?null:now,completed_at:nextStatus==='completed'?now:null,last_activity_at:now},{onConflict:'user_id,curriculum_node_id'});if(writeError)throw writeError;setStatus(nextStatus);setSaved(true);}catch(e){setProgressError(e instanceof Error?e.message:'Could not save progress.');}finally{setSaving(false);}}
