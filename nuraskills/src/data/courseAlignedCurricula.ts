@@ -46,7 +46,87 @@ const aligned: Record<string, SectionInput[]> = {
     [0, 'Rust Fundamentals', 75, ['ownership and values','variables, functions and data types','collections and error handling']],
     [1, 'Logic & Flow', 66, ['control flow and pattern matching','borrowing and lifetimes','iterators and functional patterns']],
     [5, 'Rust Abstraction and Design', 61, ['structs and enums','traits and generics','safe systems design']]
-  ]
+  ],
+  nodejs: [
+    [1, 'Node.js Basics', 33, ['runtime and modules','asynchronous server code','processes and configuration']],
+    [2, 'Express Basics', 23, ['routing and middleware','request validation and error handling']],
+    [2, 'REST APIs', 25, ['resource-oriented API design','status codes and API contracts']],
+    [3, 'Databases with MongoDB', 29, ['document data modeling','queries and persistence']],
+    [4, 'Auth and Security', 24, ['authentication and authorization','secure session and token handling']],
+    [5, 'TypeScript and NestJS', 24, ['typed server applications','dependency injection and modular services']]
+  ],
+  nextjs: [
+    [1, 'Next.js Essentials', 47, ['routing and layouts','server rendering and data loading','server and client component boundaries']]
+  ],
+  php: [
+    [0, 'PHP Fundamentals', 71, ['syntax, values and expressions','functions and data structures']],
+    [1, 'Logic & Flow', 68, ['conditions and iteration','errors, files and practical problem solving']],
+    [5, 'Object-Oriented PHP', 91, ['classes and objects','inheritance and interfaces','composition and application design']]
+  ],
+  ruby: [
+    [0, 'Ruby Fundamentals', 88, ['syntax and dynamic values','collections and methods']],
+    [1, 'Logic & Flow', 56, ['conditions and iteration','blocks and enumerable workflows']],
+    [5, 'Object-Oriented Ruby', 57, ['classes and objects','modules and composition','object-oriented design']]
+  ],
+  kotlin: [
+    [0, 'Kotlin Fundamentals', 93, ['types and expressions','functions and null safety']],
+    [1, 'Logic & Flow', 63, ['conditions and loops','collections and functional patterns']],
+    [5, 'Object-Oriented Kotlin', 57, ['classes and interfaces','inheritance and data classes']]
+  ],
+  'swift-and-swiftui': [
+    [0, 'Swift Fundamentals', 86, ['values and types','functions and collections']],
+    [1, 'Logic & Flow', 56, ['control flow and optionals','collections and error handling']],
+    [5, 'Object-Oriented Swift', 57, ['structures, classes and protocols','composition and value semantics']],
+    [3, 'SwiftUI Foundations', 50, ['declarative views and state','navigation and data-driven interfaces']]
+  ],
+  dart: [
+    [0, 'Dart Fundamentals', 94, ['types and expressions','functions and collections']],
+    [1, 'Logic & Flow', 65, ['conditions and iteration','asynchronous programming']],
+    [5, 'Object-Oriented Dart', 110, ['classes and constructors','mixins and interfaces','generics and application design']]
+  ],
+  flutter: [
+    [1, 'Your First App', 32, ['project structure and widgets','running and inspecting an app']],
+    [2, 'Making It Interactive', 34, ['events and user input','stateful interactions']],
+    [2, 'Lists and Screens', 33, ['lists and navigation','screen composition']],
+    [3, 'Layout That Fits', 30, ['responsive layout','constraints and adaptive composition']],
+    [4, 'State Management', 27, ['local and shared state','state lifecycle and data flow']],
+    [4, 'Data and the Network', 27, ['HTTP requests and serialization','loading and error states']],
+    [6, 'Projects', 36, ['integrated app architecture','testing and release preparation']]
+  ],
+  'c-programming': [
+    [0, 'C Fundamentals', 63, ['program structure and types','operators, arrays and strings']],
+    [1, 'Logic & Flow', 63, ['conditions and loops','functions and pointers']],
+    [5, 'C Structures and Design', 61, ['structs and memory layout','modular program design','safe resource handling']]
+  ],
+  c: [
+    [0, 'C++ Fundamentals', 74, ['types and expressions','functions, arrays and strings']],
+    [1, 'Logic & Flow', 56, ['conditions and iteration','pointers and algorithms']],
+    [5, 'Object-Oriented C++', 104, ['classes and object lifetime','inheritance and polymorphism','templates and standard library']]
+  ],
+  'c-and-asp-net-core': [
+    [0, 'C# Fundamentals', 70, ['types and expressions','methods, strings and collections']],
+    [1, 'Logic & Flow', 66, ['conditions and iteration','exceptions and files']],
+    [5, 'Object-Oriented C#', 70, ['classes and objects','interfaces and inheritance','encapsulation and design']]
+  ],
+  'r-programming': [
+    [0, 'R Fundamentals', 78, ['vectors and data types','functions and data structures']],
+    [1, 'Logic & Flow', 64, ['control flow and iteration','data transformation and analysis']],
+    [5, 'R Programming Design', 57, ['functions and reusable analysis','object systems and package workflows']]
+  ],
+  'power-bi': [
+    [1, 'Power BI Basics', 28, ['data import and modeling','reports and visual encoding']],
+    [3, 'DAX with CALCULATE', 24, ['filter context','measures and reusable calculations']],
+    [4, 'Time Intelligence', 17, ['date tables and time periods','period comparisons and trend analysis']]
+  ],
+  'git-and-github': [
+    [1, 'Version Control with Git', 58, ['repositories and commits','branches and merges','remote collaboration and conflict resolution']]
+  ],
+  docker: [
+    [1, 'Introduction to Docker', 40, ['images and containers','Dockerfiles and build context','volumes, networks and compose']]
+  ],
+  kubernetes: [
+    [1, 'Introduction to Kubernetes', 45, ['cluster architecture and workloads','deployments and services','configuration and operational basics']]
+  ],
 };
 
 export function getCourseAlignedUnits(pathId: string, moduleIndex: number): CourseAlignedUnit[] {
