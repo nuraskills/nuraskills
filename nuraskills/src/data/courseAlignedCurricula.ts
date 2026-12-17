@@ -47,7 +47,7 @@ const aligned: Record<string, SectionInput[]> = {
     [1, 'Logic & Flow', 66, ['control flow and pattern matching','borrowing and lifetimes','iterators and functional patterns']],
     [5, 'Rust Abstraction and Design', 61, ['structs and enums','traits and generics','safe systems design']]
   ],
-  nodejs: [
+  'node-js': [
     [1, 'Node.js Basics', 33, ['runtime and modules','asynchronous server code','processes and configuration']],
     [2, 'Express Basics', 23, ['routing and middleware','request validation and error handling']],
     [2, 'REST APIs', 25, ['resource-oriented API design','status codes and API contracts']],
@@ -55,7 +55,7 @@ const aligned: Record<string, SectionInput[]> = {
     [4, 'Auth and Security', 24, ['authentication and authorization','secure session and token handling']],
     [5, 'TypeScript and NestJS', 24, ['typed server applications','dependency injection and modular services']]
   ],
-  nextjs: [
+  'next-js': [
     [1, 'Next.js Essentials', 47, ['routing and layouts','server rendering and data loading','server and client component boundaries']]
   ],
   php: [
